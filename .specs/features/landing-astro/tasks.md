@@ -93,7 +93,7 @@ Gate: pnpm run build
 
 ### Phase 3: Home Page Sections
 
-### T5: Implement Hero Section with Global Footprint & B2 English Pill
+### T5: Implement Hero Section with Global Footprint & B2 English Pill [DONE]
 Depends on: T4
 Where: src/components/sections/Hero.astro
 Tests: pnpm run check

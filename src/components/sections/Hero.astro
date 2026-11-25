@@ -1,0 +1,130 @@
+---
+---
+
+<header class="sticky top-4 z-30 mb-8 bg-blueprint-900/90 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
+  <div class="flex items-center gap-4">
+    <a href="/#top" class="flex items-center gap-2 group" data-astro-prefetch="hover">
+      <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
+        AM
+      </span>
+      <span class="font-mono text-xs text-slate-400 tracking-tight hidden sm:inline">ariel.mello<span class="text-sky-500">_</span></span>
+    </a>
+
+    <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
+
+    <nav class="hidden sm:flex items-center gap-1 font-mono text-xs text-slate-400">
+      <a href="/#projects" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">01 // Projects</a>
+      <a href="/#experience" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">02 // Experience</a>
+      <a href="/#books" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">03 // Books</a>
+      <a href="/#stack" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">04 // Stack</a>
+      <a href="/#contact" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">05 // Contact</a>
+    </nav>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <!-- Live Availability Status Pill -->
+    <div class="flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px]">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      <span class="hidden sm:inline">Online & Available</span>
+      <span class="sm:hidden">Available</span>
+    </div>
+
+    <!-- Contact Button -->
+    <a href="mailto:arielmell0@gmail.com" class="btn-tactile rounded-full bg-slate-100 text-slate-950 px-3.5 py-1 font-sans text-xs font-semibold hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+      <span>Contact</span>
+      <svg class="w-3 h-3 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- HERO BLUEPRINT GRID -->
+<section class="relative border border-[#1F2438] bg-[#0C0E15] shadow-xl">
+  <!-- CAD 4 Corner Crosshairs -->
+  <span class="crosshair -left-[5px] -top-[6px]">+</span>
+  <span class="crosshair -right-[5px] -top-[6px]">+</span>
+  <span class="crosshair -left-[5px] -bottom-[6px]">+</span>
+  <span class="crosshair -right-[5px] -bottom-[6px]">+</span>
+
+  <div class="flex flex-col sm:flex-row items-stretch">
+    <!-- Profile Picture Box with Zero-CLS aspect ratio -->
+    <div class="p-6 sm:w-48 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-[#1F2438] bg-[#11141E]/60 relative group">
+      <div class="relative">
+        <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-slate-700/80 p-0.5 bg-slate-900 shadow-2xl">
+          <img
+            src="/portfolio-assets/ariel-avatar.jpg"
+            alt="Ariel Mello"
+            width="112"
+            height="112"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-full object-cover rounded-full filter grayscale hover:grayscale-0 transition-all duration-500"
+          />
+        </div>
+        <!-- Mini Wi-Fi pet badge peeking on the corner -->
+        <div class="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-[#0C0E15] border border-[#1F2438] flex items-center justify-center shadow-md p-1" title="Wireless pet beacon active">
+          <img src="/portfolio-assets/setup/pet-card-wifi.png" alt="Wi-Fi Pet" width="28" height="28" class="w-full h-full object-contain filter drop-shadow" />
+        </div>
+      </div>
+      <span class="mt-3 font-mono text-[10px] text-slate-500 uppercase tracking-widest">Ariel Mello</span>
+    </div>
+
+    <!-- Center Identity Column -->
+    <div class="p-6 flex-1 flex flex-col justify-center">
+      <div class="flex items-baseline gap-2 mb-1.5 flex-wrap">
+        <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-white tracking-tight">Ariel Mello</h1>
+        <span class="font-mono text-xs text-sky-400/90 bg-sky-950/40 px-2 py-0.5 rounded border border-sky-900/40">@arielmell0</span>
+      </div>
+
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-slate-400 mb-4">
+        Distributed Systems · Fintech & Ledger Architectures · AI Retrieval
+      </p>
+
+      <!-- Social & Professional Action Links -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://github.com/arielmell0" target="_blank" rel="noopener noreferrer" class="btn-tactile h-8 px-3 rounded-full border border-[#1F2438] bg-[#11141E] hover:bg-[#171B28] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://linkedin.com/in/arielmell0" target="_blank" rel="noopener noreferrer" class="btn-tactile h-8 px-3 rounded-full border border-[#1F2438] bg-[#11141E] hover:bg-[#171B28] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://upwork.com/freelancers/~01777d13ebbfdae4ec" target="_blank" rel="noopener noreferrer" class="btn-tactile h-8 px-3 rounded-full border border-emerald-900/50 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+          <span class="text-amber-400">★</span>
+          <span>5.0 Upwork</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Telemetry & Global Delivery Footprint Column -->
+    <div class="p-6 sm:w-56 border-t sm:border-t-0 sm:border-l border-[#1F2438] flex sm:flex-col justify-between sm:justify-center gap-4 bg-[#11141E]/30">
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block">Footprint</span>
+        <span class="font-mono text-xs text-white font-medium mt-0.5 block">Brazil (UTC-3) → UK · US · AU · BR</span>
+      </div>
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block">English</span>
+        <span class="font-mono text-xs text-emerald-400 mt-0.5 block font-semibold">B2 · Professional</span>
+      </div>
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block">Delivery Focus</span>
+        <span class="font-mono text-xs text-sky-400 mt-0.5 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          End-to-End Ownership
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Positioning Statement Narrative -->
+<div class="border-x border-b border-[#1F2438] p-5 bg-[#0C0E15]/60 text-[14.5px] leading-relaxed text-slate-300">
+  Engineering end-to-end software solutions — distributed ledgers, multi-tenant SaaS, and AI retrieval architectures for companies across London, New York, Sydney, and São Paulo. Currently building core fintech ledgers and virtual card spend streams at <a href="https://sideup.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-sky-300 underline underline-offset-4 font-medium transition-colors">SideUp</a> (London remote).
+</div>
+
+<!-- Diagonal Technical Hatch Strip -->
+<div class="h-6 w-full border-x border-b border-[#1F2438] blueprint-hatch"></div>
