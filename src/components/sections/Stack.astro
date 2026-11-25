@@ -1,0 +1,77 @@
+---
+const stackCategories = [
+  {
+    title: 'Architecture & Systems',
+    concepts: [
+      'Microservices',
+      'Domain-Driven Design (DDD)',
+      'Clean Architecture',
+      'SOLID Principles',
+      'APIs & HTTP Protocols',
+      'Event-Driven Choreography',
+      'Distributed Ledgers',
+      'Double-Entry Accounting',
+    ],
+  },
+  {
+    title: 'Cloud & Infrastructure',
+    concepts: [
+      'Azure Container Apps',
+      'AWS Infrastructure',
+      'Docker & Containerization',
+      'Kubernetes Orchestration',
+      'DNS & CDN Edge Routing',
+      'Linux Server Administration',
+      'CI/CD Automated Pipelines',
+      'Observability & Distributed Tracing',
+    ],
+  },
+  {
+    title: 'Data & Storage',
+    concepts: [
+      'Relational DBs (PostgreSQL)',
+      'Non-Relational DBs (Document/Key)',
+      'Vectorial Databases (Embeddings)',
+      'Redis In-Memory Caching',
+      'Zero-Downtime Schema Migrations',
+      'Strict Concurrency & Locks',
+    ],
+  },
+  {
+    title: 'AI & Engineering Tooling',
+    concepts: [
+      'Semantic Search & RAG Pipelines',
+      'Autonomous Agent Orchestration',
+      'N8N Automation Workflows',
+      'E2E Verification Testing',
+      'Stripe Issuing & Payment APIs',
+      'Clerk Auth Federation',
+    ],
+  },
+];
+---
+
+<section id="stack" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]">
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] flex items-baseline justify-between flex-wrap gap-2">
+    <div>
+      <h2 class="font-editorial text-2xl font-normal text-white">Engineering Foundations & Systems</h2>
+      <p class="font-mono text-xs text-slate-400 mt-0.5">Core concepts over framework version numbers</p>
+    </div>
+    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">04 // Technical Core</span>
+  </header>
+
+  <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {stackCategories.map((cat) => (
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-3">// {cat.title}</span>
+        <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+          {cat.concepts.map((concept) => (
+            <span class="px-2.5 py-1 rounded border border-[#1F2438] bg-[#11141E] hover:border-sky-500/50 hover:text-white transition-colors">
+              {concept}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

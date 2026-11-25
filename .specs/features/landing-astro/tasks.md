@@ -105,7 +105,7 @@ Where: src/components/sections/Projects.astro
 Tests: pnpm run check
 Gate: pnpm run build
 
-### T7: Implement Experience, Stack, Bookshelf, and Footer Sections
+### T7: Implement Experience, Stack, Bookshelf, and Footer Sections [DONE]
 Depends on: T6
 Where: src/pages/index.astro
 Tests: pnpm run check

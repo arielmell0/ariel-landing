@@ -1,0 +1,80 @@
+---
+---
+
+<footer id="contact" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]/90 p-8 sm:p-12 text-center">
+  <!-- CAD Corner Crosshairs -->
+  <span class="crosshair -left-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+  <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+
+  <div class="max-w-xl mx-auto">
+    <h3 class="font-editorial text-3xl sm:text-4xl text-white mb-3">Open to new systems and technical challenges.</h3>
+    <p class="text-sm text-slate-400 mb-8 leading-relaxed">
+      Available for full-time engineering roles, microservice architectures, and full-stack product systems. Based in Brazil (UTC-3), delivering software for global teams in London, New York, Sydney, and São Paulo.
+    </p>
+
+    <!-- Interactive Contact Action Strip -->
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="mailto:arielmell0@gmail.com"
+        class="btn-tactile px-6 py-3 rounded-full bg-slate-100 text-slate-950 font-sans text-sm font-semibold hover:bg-white hover:shadow-lg min-h-[44px]"
+      >
+        arielmell0@gmail.com ↗
+      </a>
+
+      <!-- Quick Copy Button -->
+      <button
+        id="copy-email-btn"
+        type="button"
+        class="btn-tactile px-4 py-3 rounded-full border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs min-h-[44px]"
+        aria-label="Copy email address"
+      >
+        <span id="copy-email-text">Copy Email</span>
+      </button>
+
+      <a
+        href="https://linkedin.com/in/arielmell0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-tactile px-5 py-3 rounded-full border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs min-h-[44px]"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href="https://github.com/arielmell0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-tactile px-5 py-3 rounded-full border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs min-h-[44px]"
+      >
+        GitHub ↗
+      </a>
+    </div>
+
+    <!-- Client-side tiny micro-interaction script for copy email -->
+    <script>
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyText = document.getElementById('copy-email-text');
+      if (copyBtn && copyText) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('arielmell0@gmail.com');
+            const original = copyText.textContent;
+            copyText.textContent = '✓ Copied!';
+            copyText.classList.add('text-emerald-400');
+            setTimeout(() => {
+              copyText.textContent = original;
+              copyText.classList.remove('text-emerald-400');
+            }, 2000);
+          } catch (e) {
+            console.error('Clipboard copy failed:', e);
+          }
+        });
+      }
+    </script>
+
+    <!-- Telemetry & Companion footer note -->
+    <div class="mt-10 pt-6 border-t border-[#1F2438] flex flex-col sm:flex-row items-center justify-between font-mono text-[11px] text-slate-500 gap-3">
+      <span>© 2026 Ariel Mello · All systems operational</span>
+      <span>Desk Companions: Elder Wire 🦯 · Chip Muncher 🧀 · Beacon 📡</span>
+    </div>
+  </div>
+</footer>
