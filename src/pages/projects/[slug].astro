@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// @ts-ignore
+import { curatedProjects } from '../../../curated-projects-data.mjs';
+import type { CuratedProject, ProjectPrint } from '../../types/project';
+
+export function getStaticPaths() {
+  // @ts-ignore
+  const projects = curatedProjects as CuratedProject[];
+  return projects.map((project: CuratedProject, index: number) => {
+    const prevProject = index > 0 ? projects[index - 1] : projects[projects.length - 1];
+    const nextProject = index < projects.length - 1 ? projects[index + 1] : projects[0];
+    return {
+      params: { slug: project.slug.toLowerCase() },
+      props: { project, prevProject, nextProject },
+    };
+  });
+}
+
+interface Props {
+  project: CuratedProject;
+  prevProject: CuratedProject;
+  nextProject: CuratedProject;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+
+// Group prints by subsystem / app surface
+const groupedPrints = project.prints.reduce((acc: Record<string, ProjectPrint[]>, print: ProjectPrint) => {
+  const key = print.subsystem || 'Core Application';
+  if (!acc[key]) acc[key] = [];
+  acc[key].push(print);
+  return acc;
+}, {} as Record<string, ProjectPrint[]>);
+
+const stackPills: string[] = project.stack.split(' · ');
+---
+
+<BaseLayout
+  title={`${project.title} — Ariel Mello Case Study`}
+  description={project.subtitle}
+  image={`/${project.coverPath}`}
+>
+  <div class="relative z-[2] px-4 sm:px-6 py-8 max-w-4xl mx-auto">
+    <!-- Breadcrumbs Navigation -->
+    <nav class="mb-6 flex items-center justify-between text-xs font-mono text-slate-400">
+      <a
+        href="/#projects"
+        data-astro-prefetch="hover"
+        class="inline-flex items-center gap-2 hover:text-sky-400 transition-colors"
+      >
+        <span>←</span>
+        <span>Back to Systems Overview</span>
+      </a>
+      <span class="text-slate-600">// {project.id}</span>
+    </nav>
+
+    <!-- Case Study Header Spec Sheet -->
+    <article class="relative border border-[#1F2438] bg-[#0C0E15] rounded-xl overflow-hidden shadow-2xl mb-8">
+      <span class="crosshair -left-[5px] -top-[6px] text-[#3b4468]">+</span>
+      <span class="crosshair -right-[5px] -top-[6px] text-[#3b4468]">+</span>
+      <span class="crosshair -left-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+      <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+
+      <!-- Cover Thumbnail Hero (McMaster-Carr Zero-CLS Containment) -->
+      <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438]">
+        <img
+          src={`/${project.coverPath}`}
+          alt={project.title}
+          width="1280"
+          height="560"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-full object-cover object-top"
+        />
+        <div class="absolute bottom-3 left-3 z-10">
+          <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider px-3 py-1 rounded-full border border-sky-500/40 bg-sky-950/80 text-sky-300 backdrop-blur-md">
+            {project.badgeTitle} · {project.badgeCategory}
+          </span>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-white mb-2">
+          {project.title}
+        </h1>
+        <p class="font-mono text-xs uppercase tracking-widest text-slate-400 mb-6">
+          {project.subtitle}
+        </p>
+
+        <!-- Balanced 3-Column Metadata Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-lg border border-[#1F2438] bg-[#11141E]/40 font-mono text-xs mb-6">
+          <div>
+            <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Client / Team</span>
+            <span class="text-slate-200 font-medium block mt-0.5">{project.client}</span>
+          </div>
+          <div>
+            <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Timeline & Duration</span>
+            <span class="text-slate-200 font-medium block mt-0.5">{project.timeline}</span>
+          </div>
+          <div>
+            <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Engineering Role</span>
+            <span class="text-sky-300 font-medium block mt-0.5">{project.role}</span>
+          </div>
+        </div>
+
+        <!-- Outcome Accent Strip -->
+        <div class="pl-4 border-l-2 border-emerald-500 bg-emerald-950/10 p-3 rounded-r-lg mb-6">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 block mb-0.5">Delivered Value</span>
+          <p class="text-sm text-emerald-200 font-mono">{project.outcome}</p>
+        </div>
+
+        <!-- Full-Width Wrapping Core Stack Pills -->
+        <div class="mb-6">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block mb-2">Core Technology Stack</span>
+          <div class="flex flex-wrap gap-2">
+            {stackPills.map((tech: string) => (
+              <span class="font-mono text-xs text-slate-300 bg-[#171B28] px-3 py-1 rounded-md border border-[#1F2438]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Architecture Narrative -->
+        <div class="border-t border-[#1F2438] pt-6 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+          {project.paragraphs.map((para: string) => (
+            <p>{para}</p>
+          ))}
+        </div>
+      </div>
+    </article>
+
+    <!-- Curated Product Screens (Max 4 per App/Surface) -->
+    <section class="space-y-8 mb-12">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1F2438] flex-wrap gap-2">
+        <div>
+          <h2 class="font-editorial text-2xl text-white">Curated Product Surfaces</h2>
+          <p class="font-mono text-xs text-slate-400 mt-0.5">Max 4 representative screens per application surface</p>
+        </div>
+        <span class="font-mono text-[11px] text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 px-2.5 py-1 rounded-full">
+          Recruiter-Curated & NDA-Safe
+        </span>
+      </div>
+
+      {Object.entries(groupedPrints).map(([subsystem, prints]) => (
+        <div class="border border-[#1F2438] rounded-xl bg-[#0C0E15] p-6 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-[#1F2438] pb-3">
+            <h3 class="font-editorial text-xl text-white">{subsystem}</h3>
+            <span class="font-mono text-xs text-sky-400">{prints.length} Curated Screens</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {prints.map((print: ProjectPrint) => (
+              <div class="border border-[#1F2438] rounded-lg bg-[#11141E] overflow-hidden flex flex-col justify-between group">
+                <!-- McMaster-Carr Strict Aspect-Ratio Image Containment -->
+                <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[#1F2438]">
+                  <img
+                    src={`/portfolio-assets${print.src}`}
+                    alt={print.caption}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-102"
+                  />
+                  <span class="crosshair top-2 left-2 text-[#3b4468]">+</span>
+                  <span class="crosshair top-2 right-2 text-[#3b4468]">+</span>
+                  <span class="crosshair bottom-2 left-2 text-[#3b4468]">+</span>
+                  <span class="crosshair bottom-2 right-2 text-[#3b4468]">+</span>
+                  <div class="absolute top-2.5 right-2.5">
+                    <span class="font-mono text-[10px] text-slate-300 bg-[#0C0E15]/90 border border-[#1F2438] px-2 py-0.5 rounded">
+                      {print.tag}
+                    </span>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <p class="text-xs text-slate-300 font-mono leading-relaxed">
+                    {print.caption}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <!-- NDA & Confidentiality Notice -->
+      <div class="p-4 rounded-lg border border-[#1F2438] bg-[#0C0E15] text-xs font-mono text-slate-400 flex items-center justify-between gap-4">
+        <span>🔒 {project.ndaNote}</span>
+      </div>
+    </section>
+
+    <!-- Previous / Next Case Study Navigation Strip -->
+    <nav class="border-t border-[#1F2438] pt-6 flex items-center justify-between font-mono text-xs flex-wrap gap-4">
+      <a
+        href={`/projects/${prevProject.slug.toLowerCase()}`}
+        data-astro-prefetch="hover"
+        class="btn-tactile p-3 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2"
+      >
+        <span>← Previous:</span>
+        <span class="text-sky-400 font-bold">{prevProject.title}</span>
+      </a>
+
+      <a
+        href={`/projects/${nextProject.slug.toLowerCase()}`}
+        data-astro-prefetch="hover"
+        class="btn-tactile p-3 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2"
+      >
+        <span>Next:</span>
+        <span class="text-sky-400 font-bold">{nextProject.title}</span>
+        <span>→</span>
+      </a>
+    </nav>
+  </div>
+</BaseLayout>

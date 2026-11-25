@@ -113,7 +113,7 @@ Gate: pnpm run build
 
 ### Phase 4: Dynamic Case Studies
 
-### T8: Implement Dynamic Case Study Routes
+### T8: Implement Dynamic Case Study Routes [DONE]
 Depends on: T7
 Where: src/pages/projects/[slug].astro
 Tests: pnpm run check
