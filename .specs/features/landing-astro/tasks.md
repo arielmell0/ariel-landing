@@ -1,6 +1,6 @@
 # Astro Technical Portfolio Tasks
 
-**Approved**: pending
+**Approved**: 2026-11-25 - user: "approve"
 **Mutations**: 0
 
 ---
@@ -65,7 +65,7 @@ T10
 
 ### Phase 1: Core Foundation & Layout
 
-### T1: Scaffold Astro Project & Configure Tailwind CSS v4
+### T1: Scaffold Astro Project & Configure Tailwind CSS v4 [DONE]
 Depends on: none
 Where: package.json
 Tests: pnpm run check

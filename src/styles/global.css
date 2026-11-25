@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blueprint-950: #07080c;
+  --color-blueprint-900: #0c0e15;
+  --color-blueprint-850: #11141e;
+  --color-blueprint-800: #171b28;
+  --color-blueprint-border: #1f2438;
+  --color-blueprint-sky: #38bdf8;
+  --color-blueprint-emerald: #34d399;
+  --color-blueprint-amber: #fbbf24;
+
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07080c;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #07080c;
+}
+
+/* Accessible focus visible */
+*:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* McMaster-Carr Zero-Jank Image Containment helper */
+.aspect-project-card {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+  background-color: #0c0e15;
+}
