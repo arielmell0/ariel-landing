@@ -85,7 +85,7 @@ Where: src/components/ui/ProjectCard.astro
 Tests: pnpm run check
 Gate: pnpm run build
 
-### T4: Implement Hardware-Accelerated Micro-UX and Tactile Physics
+### T4: Implement Hardware-Accelerated Micro-UX and Tactile Physics [DONE]
 Depends on: T3
 Where: src/styles/global.css
 Tests: pnpm run check

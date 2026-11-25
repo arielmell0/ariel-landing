@@ -43,3 +43,65 @@ body {
   position: relative;
   background-color: #0c0e15;
 }
+
+/* Tactile Button Press Physics (Hardware-Accelerated 120 FPS) */
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease, background-color 150ms ease, border-color 150ms ease;
+  will-change: transform;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn-tactile:active {
+  transform: translateY(0.5px) scale(0.98);
+  filter: brightness(0.92);
+}
+
+/* Blueprint Hairline Border Glow on Hover */
+.card-glow {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card-glow:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 15px -3px rgba(56, 189, 248, 0.08);
+}
+
+/* Accessible Blueprint Input & Focus States */
+.input-blueprint {
+  background-color: #0c0e15;
+  border: 1px solid #1f2438;
+  color: #f1f5f9;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-blueprint:focus,
+.input-blueprint:focus-visible {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+  outline: none;
+}
+
+/* Technical crosshairs */
+.crosshair {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: #3b4468;
+  user-select: none;
+  pointer-events: none;
+  z-index: 20;
+}
