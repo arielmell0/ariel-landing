@@ -79,7 +79,7 @@ Gate: pnpm run build
 
 ### Phase 2: McMaster Image Engine & Micro-UX
 
-### T3: Build Zero-CLS ProjectCard & Image Containment Component
+### T3: Build Zero-CLS ProjectCard & Image Containment Component [DONE]
 Depends on: T2
 Where: src/components/ui/ProjectCard.astro
 Tests: pnpm run check

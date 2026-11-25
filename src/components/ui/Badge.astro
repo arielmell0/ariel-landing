@@ -1,0 +1,29 @@
+---
+interface Props {
+  text: string;
+  variant?: 'sky' | 'emerald' | 'amber' | 'neutral';
+  class?: string;
+}
+
+const {
+  text,
+  variant = 'neutral',
+  class: className = '',
+} = Astro.props;
+
+const variantStyles = {
+  sky: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
+  emerald: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+  amber: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+  neutral: 'bg-[#11141E] text-slate-400 border-[#1F2438]',
+};
+---
+
+<span class:list={[
+  'inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider px-2.5 py-1 rounded border',
+  variantStyles[variant],
+  className,
+]}>
+  <slot />
+  {text}
+</span>

@@ -1,0 +1,107 @@
+---
+import Badge from './Badge.astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  badgeTitle: string;
+  badgeCategory?: string;
+  subtitle: string;
+  coverSrc: string;
+  stack: string;
+  outcome?: string;
+  client?: string;
+}
+
+const {
+  slug,
+  title,
+  badgeTitle,
+  subtitle,
+  coverSrc,
+  stack,
+  outcome,
+  client,
+} = Astro.props;
+
+const stackPills = stack.split(' · ').slice(0, 5);
+---
+
+<article class="group relative rounded-xl border border-[#1F2438] bg-[#0C0E15] transition-all duration-200 hover:border-sky-400/40 hover:bg-[#11141E] flex flex-col justify-between overflow-hidden shadow-lg shadow-black/40">
+  <!-- Invisible overlay link for whole-card clickability with McMaster hover prefetch -->
+  <a
+    href={`/projects/${slug.toLowerCase()}`}
+    data-astro-prefetch="hover"
+    class="absolute inset-0 z-20"
+    aria-label={`View ${title} Case Study`}
+  ></a>
+
+  <div>
+    <!-- Zero-CLS Image Containment (McMaster-Carr Architecture) -->
+    <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#0C0E15] border-b border-[#1F2438]">
+      <img
+        src={coverSrc}
+        alt={`Preview of ${title}`}
+        width="640"
+        height="400"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+      />
+      <!-- CAD Corner Crosshair Ticks -->
+      <span class="crosshair top-2 left-2 text-[#3b4468]">+</span>
+      <span class="crosshair top-2 right-2 text-[#3b4468]">+</span>
+      <span class="crosshair bottom-2 left-2 text-[#3b4468]">+</span>
+      <span class="crosshair bottom-2 right-2 text-[#3b4468]">+</span>
+
+      <!-- Floating Category Pill -->
+      <div class="absolute bottom-2.5 left-2.5 z-10 pointer-events-none">
+        <Badge text={badgeTitle} variant="sky" />
+      </div>
+    </div>
+
+    <!-- Card Content Body -->
+    <div class="p-5 sm:p-6 flex flex-col gap-3">
+      <div class="flex items-baseline justify-between gap-2">
+        <h3 class="text-xl font-editorial font-bold text-slate-100 group-hover:text-sky-300 transition-colors">
+          {title}
+        </h3>
+        {client && (
+          <span class="text-[11px] font-mono text-slate-500 whitespace-nowrap">
+            {client.split('(')[0].trim()}
+          </span>
+        )}
+      </div>
+
+      <p class="text-sm text-slate-400 leading-relaxed line-clamp-3">
+        {subtitle}
+      </p>
+
+      {outcome && (
+        <div class="mt-1 pl-3 border-l-2 border-emerald-500/40 bg-emerald-500/5 py-1 pr-2 rounded-r">
+          <p class="text-xs text-emerald-300 font-mono line-clamp-2">
+            ↳ {outcome}
+          </p>
+        </div>
+      )}
+
+      <!-- Technology Pills -->
+      <div class="flex flex-wrap gap-1.5 mt-2">
+        {stackPills.map((tech) => (
+          <span class="font-mono text-[10px] text-slate-400 bg-[#171B28] px-2 py-0.5 rounded border border-[#1F2438]">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Link Strip -->
+  <div class="p-4 sm:px-6 sm:py-3.5 bg-[#080A10] border-t border-[#1F2438] flex items-center justify-between text-xs font-mono text-slate-400">
+    <span class="text-sky-400 group-hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+      Explore Case Study
+      <span class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+    </span>
+    <span class="text-[11px] text-slate-500">4 Curated Screens</span>
+  </div>
+</article>
