@@ -1,6 +1,6 @@
 # Astro Technical Portfolio Specification
 
-**Approved**: pending
+**Approved**: 2026-11-25 - user: "approve"
 
 ## Problem Statement
 
