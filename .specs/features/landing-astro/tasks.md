@@ -99,7 +99,7 @@ Where: src/components/sections/Hero.astro
 Tests: pnpm run check
 Gate: pnpm run build
 
-### T6: Implement Curated Projects Section
+### T6: Implement Curated Projects Section [DONE]
 Depends on: T5
 Where: src/components/sections/Projects.astro
 Tests: pnpm run check
