@@ -71,7 +71,7 @@ Where: package.json
 Tests: pnpm run check
 Gate: pnpm run build
 
-### T2: Build BaseLayout with McMaster Hover Prefetch & View Transitions
+### T2: Build BaseLayout with McMaster Hover Prefetch & View Transitions [DONE]
 Depends on: T1
 Where: src/layouts/BaseLayout.astro
 Tests: pnpm run check
