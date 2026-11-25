@@ -1,0 +1,43 @@
+---
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ariel Mello',
+  jobTitle: 'Systems & AI Solutions Engineer',
+  description:
+    'Engineering end-to-end software solutions — distributed ledgers, multi-tenant SaaS, and AI retrieval architectures for companies across London, New York, Sydney, and São Paulo.',
+  url: 'https://arielmello.dev',
+  image: 'https://arielmello.dev/portfolio-assets/ariel-avatar.jpg',
+  sameAs: [
+    'https://github.com/arielmell0',
+    'https://linkedin.com/in/arielmell0',
+    'https://upwork.com/freelancers/~01777d13ebbfdae4ec',
+  ],
+  knowsLanguage: [
+    {
+      '@type': 'Language',
+      name: 'English',
+      alternateName: 'en',
+    },
+    {
+      '@type': 'Language',
+      name: 'Portuguese',
+      alternateName: 'pt',
+    },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Ariel Mello Portfolio',
+  url: 'https://arielmello.dev',
+  author: {
+    '@type': 'Person',
+    name: 'Ariel Mello',
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />

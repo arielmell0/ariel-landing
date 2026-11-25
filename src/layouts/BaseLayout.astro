@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import JsonLd from '../components/seo/JsonLd.astro';
 
 interface Props {
   title?: string;
@@ -53,6 +54,9 @@ const {
 
     <!-- Astro View Transitions with McMaster-Carr Predictive Prefetch -->
     <ClientRouter />
+
+    <!-- Structured Data Schemas -->
+    <JsonLd />
 
     <style>
       .crosshair {

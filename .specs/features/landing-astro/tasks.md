@@ -121,7 +121,7 @@ Gate: pnpm run build
 
 ### Phase 5: Agent Discovery & Machine SEO
 
-### T9: Implement Agent Discovery (llms.txt) and JSON-LD Schemas
+### T9: Implement Agent Discovery (llms.txt) and JSON-LD Schemas [DONE]
 Depends on: T8
 Where: src/pages/llms.txt.ts
 Tests: pnpm run check
