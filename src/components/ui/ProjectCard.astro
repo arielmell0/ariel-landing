@@ -11,6 +11,8 @@ interface Props {
   stack: string;
   outcome?: string;
   client?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'auto' | 'low';
 }
 
 const {
@@ -22,6 +24,8 @@ const {
   stack,
   outcome,
   client,
+  loading = 'lazy',
+  fetchpriority = 'auto',
 } = Astro.props;
 
 const stackPills = stack.split(' · ').slice(0, 5);
@@ -37,14 +41,15 @@ const stackPills = stack.split(' · ').slice(0, 5);
   ></a>
 
   <div>
-    <!-- Zero-CLS Image Containment: Eager loading for instant rendering -->
+    <!-- Zero-CLS Image Containment -->
     <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#07080C] border-b border-[#1F2438] flex items-center justify-center">
       <img
         src={coverSrc}
         alt={`Preview of ${title}`}
         width="640"
         height="400"
-        loading="eager"
+        loading={loading}
+        fetchpriority={fetchpriority}
         decoding="async"
         class="max-h-full max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
       />

@@ -5,7 +5,6 @@ import tailwind from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://arielmello.dev',
   prefetch: {
-    prefetchAll: true,
     defaultStrategy: 'hover',
   },
   vite: {

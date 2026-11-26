@@ -1,6 +1,5 @@
 ---
 // Section 01: Featured Projects
-// Clean, high-impact showcase without decorative pet tags in career headers
 import ProjectCard from '../ui/ProjectCard.astro';
 import { curatedProjects } from '../../../curated-projects-data.mjs';
 
@@ -33,13 +32,14 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
     <span class="font-mono text-xs uppercase tracking-wider text-sky-400 font-medium">01 · SELECTED WORKS (2022–2026)</span>
   </header>
 
-  <!-- 2-Column Curated Projects Grid with rich contrast -->
+  <!-- 2-Column Curated Projects Grid -->
   <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#07080C]">
-    {curatedProjects.map((project) => {
+    {curatedProjects.map((project, idx) => {
       const mapping = footprintBadges[project.slug] || {
         badge: project.badgeTitle,
         cover: `/${project.coverPath}`,
       };
+      const isTopTwo = idx < 2;
       return (
         <ProjectCard
           slug={project.slug}
@@ -50,6 +50,8 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
           stack={project.stack}
           outcome={project.outcome}
           client={project.client}
+          loading={isTopTwo ? 'eager' : 'lazy'}
+          fetchpriority={isTopTwo ? 'high' : 'auto'}
         />
       );
     })}
