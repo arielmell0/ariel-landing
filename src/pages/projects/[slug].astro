@@ -49,10 +49,8 @@ const stackPills: string[] = project.stack.split(' · ');
         data-astro-prefetch="hover"
         class="inline-flex items-center gap-2 hover:text-sky-400 transition-colors"
       >
-        <span>←</span>
-        <span>Back to Systems Overview</span>
+        <span>Overview</span>
       </a>
-      <span class="text-slate-600">// {project.id}</span>
     </nav>
 
     <!-- Case Study Header Spec Sheet -->
@@ -132,23 +130,16 @@ const stackPills: string[] = project.stack.split(' · ');
       </div>
     </article>
 
-    <!-- Curated Product Screens (Max 4 per App/Surface) -->
+    <!-- Curated Product Screens -->
     <section class="space-y-8 mb-12">
-      <div class="flex items-center justify-between pb-3 border-b border-[#1F2438] flex-wrap gap-2">
-        <div>
-          <h2 class="font-editorial text-2xl text-white">Curated Product Surfaces</h2>
-          <p class="font-mono text-xs text-slate-400 mt-0.5">Max 4 representative screens per application surface</p>
-        </div>
-        <span class="font-mono text-[11px] text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 px-2.5 py-1 rounded-full">
-          Recruiter-Curated & NDA-Safe
-        </span>
+      <div class="pb-3 border-b border-[#1F2438]">
+        <h2 class="font-editorial text-2xl text-white">Product Screens</h2>
       </div>
 
       {Object.entries(groupedPrints).map(([subsystem, prints]) => (
         <div class="border border-[#1F2438] rounded-xl bg-[#0C0E15] p-6 space-y-6">
-          <div class="flex items-baseline justify-between border-b border-[#1F2438] pb-3">
+          <div class="border-b border-[#1F2438] pb-3">
             <h3 class="font-editorial text-xl text-white">{subsystem}</h3>
-            <span class="font-mono text-xs text-sky-400">{prints.length} Curated Screens</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -199,7 +190,7 @@ const stackPills: string[] = project.stack.split(' · ');
         data-astro-prefetch="hover"
         class="btn-tactile p-3 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2"
       >
-        <span>← Previous:</span>
+        <span class="text-slate-400">Previous</span>
         <span class="text-sky-400 font-bold">{prevProject.title}</span>
       </a>
 
@@ -208,9 +199,8 @@ const stackPills: string[] = project.stack.split(' · ');
         data-astro-prefetch="hover"
         class="btn-tactile p-3 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2"
       >
-        <span>Next:</span>
         <span class="text-sky-400 font-bold">{nextProject.title}</span>
-        <span>→</span>
+        <span class="text-slate-400">Next</span>
       </a>
     </nav>
   </div>

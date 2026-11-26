@@ -10,15 +10,7 @@
       <span class="w-1 h-5 rounded bg-purple-400"></span>
       <h2 class="font-editorial text-2xl font-normal text-white">Curated Bookshelf</h2>
     </div>
-    <span class="font-mono text-xs uppercase tracking-wider text-purple-400 font-medium">04 · PHYSICAL BOOKSHELF COLLECTION</span>
   </header>
-
-  <!-- Editorial Subtitle (Concise, No Instructions) -->
-  <div class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#0E101B] text-xs sm:text-sm text-slate-300">
-    <p class="font-editorial text-base sm:text-lg text-white">
-      Real editions from my workspace: distributed systems, high-stakes communication, and enduring classics.
-    </p>
-  </div>
 
   <!-- ======================================================== -->
   <!-- DROPDOWN 01: SOFTWARE ARCHITECTURE & CRAFTSMANSHIP (OPEN)-->
@@ -34,8 +26,8 @@
         <span class="accordion-chevron font-mono text-xs text-sky-400 transition-transform duration-200">▼</span>
         <span class="font-mono text-xs sm:text-sm text-sky-400 font-bold tracking-wider">01 · Software Architecture & Craftsmanship</span>
       </div>
-      <span class="accordion-status px-2.5 py-0.5 rounded text-[11px] font-mono bg-sky-950 border border-sky-800 text-sky-300 font-medium">
-        6 Books · Open
+      <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-sky-950 border border-sky-800 text-sky-300 font-medium">
+        6 Volumes
       </span>
     </button>
 
@@ -164,8 +156,8 @@
         <span class="accordion-chevron font-mono text-xs text-amber-400 transition-transform duration-200">▶</span>
         <span class="font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-wider">02 · Agile & Team Communication</span>
       </div>
-      <span class="accordion-status px-2.5 py-0.5 rounded text-[11px] font-mono bg-amber-950/60 border border-amber-800 text-amber-300 font-medium">
-        3 Books · Expand
+      <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-amber-950/60 border border-amber-800 text-amber-300 font-medium">
+        3 Volumes
       </span>
     </button>
 
@@ -240,8 +232,8 @@
         <span class="accordion-chevron font-mono text-xs text-purple-400 transition-transform duration-200">▶</span>
         <span class="font-mono text-xs sm:text-sm text-purple-400 font-bold tracking-wider">03 · World Literature & Enduring Classics</span>
       </div>
-      <span class="accordion-status px-2.5 py-0.5 rounded text-[11px] font-mono bg-purple-950/60 border border-purple-800 text-purple-300 font-medium">
-        6 Classics · Expand
+      <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-purple-950/60 border border-purple-800 text-purple-300 font-medium">
+        6 Volumes
       </span>
     </button>
 
@@ -384,22 +376,15 @@
 
         const isExpanded = btn.getAttribute('aria-expanded') === 'true';
         const chevron = btn.querySelector('.accordion-chevron');
-        const status = btn.querySelector('.accordion-status');
 
         if (isExpanded) {
           content.classList.add('hidden');
           btn.setAttribute('aria-expanded', 'false');
           if (chevron) chevron.textContent = '▶';
-          if (status) {
-            status.textContent = status.textContent?.replace('Open', 'Expand') || 'Expand';
-          }
         } else {
           content.classList.remove('hidden');
           btn.setAttribute('aria-expanded', 'true');
           if (chevron) chevron.textContent = '▼';
-          if (status) {
-            status.textContent = status.textContent?.replace('Expand', 'Open') || 'Open';
-          }
         }
       });
     });
