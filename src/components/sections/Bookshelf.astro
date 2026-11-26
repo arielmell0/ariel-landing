@@ -363,33 +363,34 @@
   </div>
 </section>
 
-<!-- Client-side Accordion Toggle Script -->
-<script>
-  function setupBookAccordions() {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.book-accordion-btn');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        if (!targetId) return;
-        const content = document.getElementById(targetId);
-        if (!content) return;
+<!-- Client-side Accordion Toggle Script (Event Delegation) -->
+<script is:inline>
+  (function () {
+    function handleAccordionClick(e) {
+      const btn = e.target.closest('.book-accordion-btn');
+      if (!btn) return;
+      const targetId = btn.getAttribute('data-target');
+      if (!targetId) return;
+      const content = document.getElementById(targetId);
+      if (!content) return;
 
-        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-        const chevron = btn.querySelector('.accordion-chevron');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const chevron = btn.querySelector('.accordion-chevron');
 
-        if (isExpanded) {
-          content.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
-          if (chevron) chevron.textContent = '▶';
-        } else {
-          content.classList.remove('hidden');
-          btn.setAttribute('aria-expanded', 'true');
-          if (chevron) chevron.textContent = '▼';
-        }
-      });
-    });
-  }
+      if (isExpanded) {
+        content.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.textContent = '▶';
+      } else {
+        content.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.textContent = '▼';
+      }
+    }
 
-  setupBookAccordions();
-  document.addEventListener('astro:page-load', setupBookAccordions);
+    if (!window.__bookAccordionAttached) {
+      window.__bookAccordionAttached = true;
+      document.addEventListener('click', handleAccordionClick);
+    }
+  })();
 </script>

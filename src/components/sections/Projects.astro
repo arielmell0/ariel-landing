@@ -33,12 +33,11 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
 
   <!-- 2-Column Curated Projects Grid -->
   <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#07080C]">
-    {curatedProjects.map((project, idx) => {
+    {curatedProjects.map((project) => {
       const mapping = footprintBadges[project.slug] || {
         badge: project.badgeTitle,
         cover: `/${project.coverPath}`,
       };
-      const isTopTwo = idx < 2;
       return (
         <ProjectCard
           slug={project.slug}
@@ -49,8 +48,8 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
           stack={project.stack}
           outcome={project.outcome}
           client={project.client}
-          loading={isTopTwo ? 'eager' : 'lazy'}
-          fetchpriority={isTopTwo ? 'high' : 'auto'}
+          loading="eager"
+          fetchpriority="high"
         />
       );
     })}

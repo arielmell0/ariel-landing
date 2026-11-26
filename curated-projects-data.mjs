@@ -447,8 +447,8 @@ export const curatedProjects = [
       "Gave non-technical editorial teams a drag-and-drop canvas to publish policy consultation pages without touching code; closed with a 5.0-star Upwork review.",
     ndaNote:
       "Curated to 4 representative screens per surface (Puck Visual Editor + Public Consultation Portal).",
-    coverPath: "portfolio-assets/project-prints/upwork-cms/00-cover.png",
-    coverSrc: "/project-prints/upwork-cms/00-cover.png",
+    coverPath: "portfolio-assets/thumbnails/thumb-upwork-cms.png",
+    coverSrc: "/thumbnails/thumb-upwork-cms.png",
     ratingBadgePath: "portfolio-assets/thumbnails/thumb-upwork-review.png",
     ratingBadgeSrc: "/thumbnails/thumb-upwork-review.png",
     paragraphs: [
