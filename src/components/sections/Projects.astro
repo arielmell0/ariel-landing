@@ -1,8 +1,9 @@
 ---
+// Section 01: Featured Projects
+// Clean, high-impact showcase without decorative pet tags in career headers
 import ProjectCard from '../ui/ProjectCard.astro';
 import { curatedProjects } from '../../../curated-projects-data.mjs';
 
-// Global delivery footprint mappings
 const footprintBadges: Record<string, { badge: string; cover: string }> = {
   SideUp: {
     badge: 'FINTECH & BENEFITS · LONDON, UK',
@@ -23,29 +24,17 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
 };
 ---
 
-<section id="projects" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]">
-  <header class="p-4 sm:p-5 border-b border-[#1F2438] flex items-baseline justify-between flex-wrap gap-2">
+<section id="projects" class="relative border border-[#1F2438] bg-[#07080C] rounded-xl overflow-hidden shadow-2xl mb-10">
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#0C0E15] flex items-center justify-between flex-wrap gap-2">
     <div class="flex items-center gap-3">
+      <span class="w-1 h-5 rounded bg-sky-400"></span>
       <h2 class="font-editorial text-2xl font-normal text-white">Featured Projects</h2>
-      <!-- Chip Muncher mascot companion badge -->
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/40 border border-amber-800/40 text-amber-300 font-mono text-xs">
-        <img
-          src="/portfolio-assets/setup/pet-card-cheese.png"
-          alt="Chip Pet"
-          width="16"
-          height="16"
-          loading="lazy"
-          decoding="async"
-          class="w-4 h-4 object-contain"
-        />
-        <span>Pet: Chip</span>
-      </span>
     </div>
-    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">01 // Production Systems</span>
+    <span class="font-mono text-xs uppercase tracking-wider text-sky-400 font-medium">01 · SELECTED WORKS (2022–2026)</span>
   </header>
 
-  <!-- 2-Column Curated Projects Grid -->
-  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- 2-Column Curated Projects Grid with rich contrast -->
+  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#07080C]">
     {curatedProjects.map((project) => {
       const mapping = footprintBadges[project.slug] || {
         badge: project.badgeTitle,

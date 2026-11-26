@@ -52,7 +52,59 @@ const {
       rel="stylesheet"
     />
 
-    <!-- Astro View Transitions with McMaster-Carr Predictive Prefetch -->
+    <!-- High-Priority Preloads for Top-of-Page Visual Assets -->
+    <link rel="preload" as="image" href="/portfolio-assets/ariel-avatar.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/portfolio-assets/thumbnails/thumb-sideup.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/portfolio-assets/thumbnails/thumb-infleux.png" fetchpriority="high" />
+
+    <!-- Non-blocking Top-Down Sequential Image Warmup -->
+    <script is:inline>
+      (function () {
+        const topDownAssets = [
+          '/portfolio-assets/thumbnails/thumb-pathfinder.png',
+          '/portfolio-assets/thumbnails/thumb-upwork-cms.png',
+          '/portfolio-assets/thumbnails/thumb-upwork-review-clean.png',
+          '/portfolio-assets/setup/workspace-main.png',
+          '/portfolio-assets/setup/gear-screen.png',
+          '/portfolio-assets/setup/gear-keyboard.png',
+          '/portfolio-assets/setup/gear-webcam.png',
+          '/portfolio-assets/setup/gear-desktop.png',
+          '/portfolio-assets/setup/pet-card-elder.png',
+          '/portfolio-assets/setup/pet-card-cheese.png',
+          '/portfolio-assets/setup/pet-card-wifi.png',
+          '/portfolio-assets/books/thumb-tech-microservices.png',
+          '/portfolio-assets/books/thumb-tech-ddd.png',
+          '/portfolio-assets/books/thumb-tech-clean-architecture.png',
+          '/portfolio-assets/books/thumb-tech-clean-code.png',
+          '/portfolio-assets/books/thumb-tech-clean-coder.png',
+          '/portfolio-assets/books/thumb-tech-ultralearning.png',
+          '/portfolio-assets/books/thumb-scrum.png',
+          '/portfolio-assets/books/thumb-soft-crucial-conversations.png',
+          '/portfolio-assets/books/thumb-soft-how-to-win-friends.png',
+          '/portfolio-assets/books/thumb-lit-dracula.png',
+          '/portfolio-assets/books/thumb-lit-moby-dick.png',
+          '/portfolio-assets/books/thumb-lit-sherlock-holmes.png',
+          '/portfolio-assets/books/thumb-lit-crime-punishment.png',
+          '/portfolio-assets/books/thumb-lit-20000-leagues.png',
+          '/portfolio-assets/books/thumb-lit-wuthering-heights.png'
+        ];
+
+        function warmImages(idx) {
+          if (idx >= topDownAssets.length) return;
+          const img = new Image();
+          img.onload = img.onerror = () => warmImages(idx + 1);
+          img.src = topDownAssets[idx];
+        }
+
+        if (document.readyState === 'complete') {
+          warmImages(0);
+        } else {
+          window.addEventListener('load', () => warmImages(0));
+        }
+      })();
+    </script>
+
+    <!-- Astro View Transitions with Predictive Prefetch -->
     <ClientRouter />
 
     <!-- Structured Data Schemas -->
@@ -85,7 +137,7 @@ const {
     </style>
   </head>
 
-  <body class="bg-blueprint-950 text-slate-100 font-sans antialiased selection:bg-sky-950 selection:text-sky-300 relative min-h-screen">
+  <body class="bg-[#07080C] text-slate-100 font-sans antialiased selection:bg-sky-950 selection:text-sky-300 relative min-h-screen">
     <!-- SVG Noise Filter overlay -->
     <svg class="pointer-events-none fixed inset-0 z-[1] h-full w-full opacity-[0.02]" xmlns="http://www.w3.org/2000/svg">
       <filter id="noise">
@@ -106,7 +158,7 @@ const {
       </a>
       <a href="/#experience" class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">02 // Experience</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
+        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-emerald-400"></span>
       </a>
       <a href="/#craft" class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">03 // Craft & AI</span>
@@ -114,15 +166,15 @@ const {
       </a>
       <a href="/#books" class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">04 // Bookshelf</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
+        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-purple-400"></span>
       </a>
       <a href="/#workspace" class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">05 // Setup & Pets</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
+        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">05 // Setup</span>
+        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-amber-400"></span>
       </a>
       <a href="/#contact" class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">06 // Contact</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
+        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-white"></span>
       </a>
     </nav>
 
