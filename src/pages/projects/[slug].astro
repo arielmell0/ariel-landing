@@ -63,7 +63,7 @@ const stackPills: string[] = project.stack.split(' · ');
       <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
 
       <!-- Cover Thumbnail Hero (McMaster-Carr Zero-CLS Containment) -->
-      <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438]">
+      <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center">
         <img
           src={`/${project.coverPath}`}
           alt={project.title}
@@ -72,7 +72,7 @@ const stackPills: string[] = project.stack.split(' · ');
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="w-full h-full object-cover object-top"
+          class="max-h-full max-w-full object-contain"
         />
         <div class="absolute bottom-3 left-3 z-10">
           <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider px-3 py-1 rounded-full border border-sky-500/40 bg-sky-950/80 text-sky-300 backdrop-blur-md">
@@ -154,8 +154,8 @@ const stackPills: string[] = project.stack.split(' · ');
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             {prints.map((print: ProjectPrint) => (
               <div class="border border-[#1F2438] rounded-lg bg-[#11141E] overflow-hidden flex flex-col justify-between group">
-                <!-- McMaster-Carr Strict Aspect-Ratio Image Containment -->
-                <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[#1F2438]">
+                <!-- McMaster-Carr Strict Aspect-Ratio Image Containment with Uncropped Fit -->
+                <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center p-2 sm:p-3">
                   <img
                     src={`/portfolio-assets${print.src}`}
                     alt={print.caption}
@@ -163,7 +163,7 @@ const stackPills: string[] = project.stack.split(' · ');
                     height="400"
                     loading="lazy"
                     decoding="async"
-                    class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-102"
+                    class="max-h-full max-w-full object-contain rounded border border-[#1F2438]/60 transition-transform duration-300 group-hover:scale-[1.01]"
                   />
                   <span class="crosshair top-2 left-2 text-[#3b4468]">+</span>
                   <span class="crosshair top-2 right-2 text-[#3b4468]">+</span>

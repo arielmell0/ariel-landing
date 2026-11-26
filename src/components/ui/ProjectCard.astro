@@ -38,7 +38,7 @@ const stackPills = stack.split(' · ').slice(0, 5);
 
   <div>
     <!-- Zero-CLS Image Containment (McMaster-Carr Architecture) -->
-    <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#0C0E15] border-b border-[#1F2438]">
+    <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#0C0E15] border-b border-[#1F2438] flex items-center justify-center">
       <img
         src={coverSrc}
         alt={`Preview of ${title}`}
@@ -46,7 +46,7 @@ const stackPills = stack.split(' · ').slice(0, 5);
         height="400"
         loading="lazy"
         decoding="async"
-        class="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+        class="max-h-full max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
       />
       <!-- CAD Corner Crosshair Ticks -->
       <span class="crosshair top-2 left-2 text-[#3b4468]">+</span>
