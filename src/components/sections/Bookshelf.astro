@@ -1,183 +1,485 @@
 ---
-const books = {
-  tech: [
-    {
-      title: 'Building Microservices',
-      author: 'Sam Newman',
-      category: 'Distributed Systems',
-      publisher: "O'Reilly · 2nd Ed.",
-      cover: '/portfolio-assets/books/thumb-tech-microservices.png',
-      takeaway: 'Designing around independent deployability, loose coupling, and event-driven choreographies. Strong focus on database-per-service boundaries.',
-    },
-    {
-      title: 'Domain-Driven Design',
-      author: 'Eric Evans',
-      category: 'Domain Modeling',
-      publisher: 'Addison-Wesley',
-      cover: '/portfolio-assets/books/thumb-tech-ddd.png',
-      takeaway: 'Strategic design with ubiquitous language and bounded contexts. Isolating core aggregates so business rules stay durable under high throughput.',
-    },
-    {
-      title: 'Clean Architecture',
-      author: 'Robert C. Martin',
-      category: 'Software Crafts',
-      publisher: 'Prentice Hall',
-      cover: '/portfolio-assets/books/thumb-tech-clean-architecture.png',
-      takeaway: 'Enforcing the dependency rule: high-level business policies remain strictly independent of frameworks, databases, and UI delivery channels.',
-    },
-  ],
-  soft: [
-    {
-      title: 'Crucial Conversations',
-      author: 'Patterson, Grenny, et al.',
-      category: 'High-Stakes Dialogue',
-      publisher: 'McGraw-Hill',
-      cover: '/portfolio-assets/books/thumb-soft-crucial-conversations.png',
-      takeaway: 'Mastering dialogue when opinions vary, stakes are high, and emotions run strong. Keeping communication productive during critical production trade-offs.',
-    },
-    {
-      title: 'How to Win Friends',
-      author: 'Dale Carnegie',
-      category: 'Influence & Rapport',
-      publisher: 'Simon & Schuster',
-      cover: '/portfolio-assets/books/thumb-soft-how-to-win-friends.png',
-      takeaway: 'Empathetic listening and genuine perspective-taking. Crucial for asynchronous remote communication and client stakeholder alignment.',
-    },
-    {
-      title: '48 Laws of Power',
-      author: 'Robert Greene',
-      category: 'Strategic Dynamics',
-      publisher: 'Penguin Books',
-      cover: '/portfolio-assets/books/thumb-soft-48-laws-of-power.png',
-      takeaway: 'Analyzing organizational incentives, authority dynamics, and the psychological subtext of leadership in complex team ecosystems.',
-    },
-  ],
-  lit: [
-    {
-      title: 'Crime and Punishment',
-      author: 'Fyodor Dostoevsky',
-      category: 'Conscience & Morality',
-      publisher: 'Classic Literature',
-      cover: '/portfolio-assets/books/thumb-lit-crime-punishment.png',
-      takeaway: 'A profound psychological exploration of pride, guilt, rationalization, and the moral consequences of crossing human boundaries.',
-    },
-    {
-      title: '20,000 Leagues Under Sea',
-      author: 'Jules Verne',
-      category: 'Technological Vision',
-      publisher: 'Classic Literature',
-      cover: '/portfolio-assets/books/thumb-lit-20000-leagues.png',
-      takeaway: 'Captain Nemo and the Nautilus as symbols of sovereign engineering autonomy, scientific curiosity, and technical audacity.',
-    },
-    {
-      title: 'Moby Dick',
-      author: 'Herman Melville',
-      category: 'Obsession & Fate',
-      publisher: 'Classic Literature',
-      cover: '/portfolio-assets/books/thumb-lit-moby-dick.png',
-      takeaway: 'A monumental meditation on monomania, existential confrontation with the unknown, and the limits of human control over chaotic systems.',
-    },
-  ],
-};
+// Section 04: Curated Bookshelf / Ariel's Personal Library
+// Interactive dropdown accordions matching .fig & preview/index.html
 ---
 
 <section id="books" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]">
-  <header class="p-4 sm:p-5 border-b border-[#1F2438] flex items-baseline justify-between flex-wrap gap-2">
+  <!-- Header Bar -->
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#111626] flex items-center justify-between flex-wrap gap-2">
     <div class="flex items-center gap-3">
-      <h2 class="font-editorial text-2xl font-normal text-white">Curated Bookshelf</h2>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-950/40 border border-sky-800/40 text-sky-300 font-mono text-xs">
-        <span>Engineering & Human Foundations</span>
+      <span class="w-1 h-5 rounded bg-purple-400"></span>
+      <h2 class="font-editorial text-2xl font-normal text-white">Ariel's Personal Library</h2>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/40 border border-purple-800/40 text-purple-300 font-mono text-[11px]">
+        15 Physical Editions
       </span>
     </div>
-    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">03 // Books & Influences</span>
+    <span class="font-mono text-xs uppercase tracking-wider text-purple-300">04 · PHYSICAL BOOKSHELF COLLECTION</span>
   </header>
 
   <!-- Editorial Statement -->
   <div class="p-5 border-b border-[#1F2438] bg-[#11141E]/40 text-sm text-slate-300 leading-relaxed">
-    <p class="font-editorial text-lg text-white mb-1">Books that shaped how I architect systems, communicate asynchronously, and understand human nature.</p>
-    <p class="text-xs text-slate-400">Divided into three pillars: Distributed Systems, High-Stakes Communication, and Classic Literature. Always open to debating and trading insights on any of these titles.</p>
+    <p class="font-editorial text-lg text-white mb-1">Real books from my shelf: distributed systems, human dynamics, and enduring classics.</p>
+    <p class="text-xs text-slate-400">Divided into three dropdown categories below. The Software Architecture pillar is open by default — click any section header to expand or collapse. Always open to debating and trading insights on any of these titles.</p>
   </div>
 
-  <!-- Books Grid -->
-  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-    <!-- Pillar 1: Software Architecture -->
-    <div class="space-y-4">
-      <div class="flex items-center gap-2 pb-2 border-b border-[#1F2438]">
-        <span class="font-mono text-xs text-sky-400 font-bold uppercase tracking-wider">// Systems & Architecture</span>
+  <!-- ======================================================== -->
+  <!-- DROPDOWN 01: SOFTWARE ARCHITECTURE & CRAFTSMANSHIP (OPEN)-->
+  <!-- ======================================================== -->
+  <div class="border-b border-[#1F2438]">
+    <button
+      type="button"
+      class="book-accordion-btn w-full p-4 bg-[#11141E]/70 hover:bg-[#11141E] transition-colors flex items-center justify-between text-left group"
+      data-target="section-tech"
+      aria-expanded="true"
+    >
+      <div class="flex items-center gap-3">
+        <span class="accordion-chevron font-mono text-xs text-sky-400 transition-transform duration-200">▼</span>
+        <span class="font-mono text-xs text-sky-400 font-bold tracking-wider">// 01 · SOFTWARE ARCHITECTURE & CRAFTSMANSHIP</span>
+        <span class="text-xs text-slate-400 font-mono hidden sm:inline">[TECH]</span>
       </div>
-      {books.tech.map((b) => (
-        <div class="p-4 rounded-xl border border-[#1F2438] bg-[#11141E]/60 hover:bg-[#11141E] hover:border-sky-500/40 transition-all flex flex-col justify-between group">
-          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
-            <img src={b.cover} alt={b.title} width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
-          </div>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-              <span class="text-sky-400">{b.category}</span>
-              <span>{b.publisher}</span>
-            </div>
-            <h4 class="font-editorial text-base text-white group-hover:text-sky-300 transition-colors font-bold">{b.title}</h4>
-            <span class="font-mono text-xs text-slate-500 block mb-2">{b.author}</span>
-            <p class="text-xs text-slate-300 leading-relaxed">{b.takeaway}</p>
-          </div>
-        </div>
-      ))}
-    </div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-[11px] text-slate-400 hidden sm:inline">6 Books · O'Reilly, Addison-Wesley, Prentice Hall & Harper</span>
+        <span class="accordion-status px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 border border-sky-800 text-sky-300">
+          6 BOOKS · OPEN
+        </span>
+      </div>
+    </button>
 
-    <!-- Pillar 2: High-Stakes Communication -->
-    <div class="space-y-4">
-      <div class="flex items-center gap-2 pb-2 border-b border-[#1F2438]">
-        <span class="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider">// Dialogue & Strategy</span>
-      </div>
-      {books.soft.map((b) => (
-        <div class="p-4 rounded-xl border border-[#1F2438] bg-[#11141E]/60 hover:bg-[#11141E] hover:border-emerald-500/40 transition-all flex flex-col justify-between group">
+    <div id="section-tech" class="book-accordion-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
+      <!-- 1. Building Microservices -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
           <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
-            <img src={b.cover} alt={b.title} width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+            <img src="/portfolio-assets/books/thumb-tech-microservices.png" alt="Building Microservices" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
           </div>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-              <span class="text-emerald-400">{b.category}</span>
-              <span>{b.publisher}</span>
-            </div>
-            <h4 class="font-editorial text-base text-white group-hover:text-emerald-300 transition-colors font-bold">{b.title}</h4>
-            <span class="font-mono text-xs text-slate-500 block mb-2">{b.author}</span>
-            <p class="text-xs text-slate-300 leading-relaxed">{b.takeaway}</p>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">Distributed Systems</span>
+            <span class="font-mono text-[11px] text-slate-400">O'Reilly · 2nd Ed.</span>
           </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-sky-300 transition-colors">Building Microservices</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Sam Newman</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Designing services around independent deployability, loose coupling, and clear bounded contexts. Highlights database-per-service, asynchronous event choreography, and resilience patterns.
+          </p>
         </div>
-      ))}
-    </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-sky-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Service Boundaries</span>
+        </div>
+      </div>
 
-    <!-- Pillar 3: Classic Literature -->
-    <div class="space-y-4">
-      <div class="flex items-center gap-2 pb-2 border-b border-[#1F2438]">
-        <span class="font-mono text-xs text-amber-400 font-bold uppercase tracking-wider">// World Literature</span>
-      </div>
-      {books.lit.map((b) => (
-        <div class="p-4 rounded-xl border border-[#1F2438] bg-[#11141E]/60 hover:bg-[#11141E] hover:border-amber-500/40 transition-all flex flex-col justify-between group">
+      <!-- 2. Domain-Driven Design -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
           <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
-            <img src={b.cover} alt={b.title} width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+            <img src="/portfolio-assets/books/thumb-tech-ddd.png" alt="Domain-Driven Design" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
           </div>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-              <span class="text-amber-400">{b.category}</span>
-              <span>{b.publisher}</span>
-            </div>
-            <h4 class="font-editorial text-base text-white group-hover:text-amber-300 transition-colors font-bold">{b.title}</h4>
-            <span class="font-mono text-xs text-slate-500 block mb-2">{b.author}</span>
-            <p class="text-xs text-slate-300 leading-relaxed">{b.takeaway}</p>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">Domain Modeling</span>
+            <span class="font-mono text-[11px] text-slate-400">Addison-Wesley</span>
           </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-sky-300 transition-colors">Domain-Driven Design</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Eric Evans</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Ubiquitous domain language, aggregates, and explicit bounded contexts. Enforcing invariants in core entities keeps business logic predictable as systems scale.
+          </p>
         </div>
-      ))}
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-sky-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Aggregates & Invariants</span>
+        </div>
+      </div>
+
+      <!-- 3. Clean Architecture -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-tech-clean-architecture.png" alt="Clean Architecture" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">Software Crafts</span>
+            <span class="font-mono text-[11px] text-slate-400">Prentice Hall</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-sky-300 transition-colors">Clean Architecture</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Robert C. Martin (Uncle Bob)</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Separation of concerns and dependency inversion. High-level policies never depend on low-level UI, frameworks, or database mechanisms.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-sky-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Dependency Rule</span>
+        </div>
+      </div>
+
+      <!-- 4. Clean Code -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-tech-clean-code.png" alt="Clean Code" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Code Refactoring</span>
+            <span class="font-mono text-[11px] text-slate-400">Prentice Hall</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-emerald-300 transition-colors">Clean Code</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Robert C. Martin (Uncle Bob)</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            SOLID principles and practical code craftsmanship. Small single-purpose functions, meaningful names, honest error ergonomics, and the boy scout rule.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-emerald-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Boy Scout Rule</span>
+        </div>
+      </div>
+
+      <!-- 5. The Clean Coder -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-tech-clean-coder.png" alt="The Clean Coder" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">Engineering Discipline</span>
+            <span class="font-mono text-[11px] text-slate-400">Prentice Hall</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-amber-300 transition-colors">The Clean Coder</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Robert C. Martin (Uncle Bob)</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Professional accountability and engineering discipline: knowing when to say no with integrity, realistic estimation with confidence intervals, and managing high pressure.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-amber-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Saying No & Integrity</span>
+        </div>
+      </div>
+
+      <!-- 6. Ultralearning -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-tech-ultralearning.png" alt="Ultralearning" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-orange-400 uppercase tracking-wider">Concept Mastery</span>
+            <span class="font-mono text-[11px] text-slate-400">Harper Business</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-orange-300 transition-colors">Ultralearning</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Scott H. Young</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Rapidly mastering foundational engineering concepts and system primitives through direct practice, drilling core bottlenecks, and active retrieval loops.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-orange-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Active Retrieval Loops</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- DROPDOWN 02: AGILE & TEAM COMMUNICATION (COLLAPSED)      -->
+  <!-- ======================================================== -->
+  <div class="border-b border-[#1F2438]">
+    <button
+      type="button"
+      class="book-accordion-btn w-full p-4 bg-[#11141E]/50 hover:bg-[#11141E] transition-colors flex items-center justify-between text-left group"
+      data-target="section-soft"
+      aria-expanded="false"
+    >
+      <div class="flex items-center gap-3">
+        <span class="accordion-chevron font-mono text-xs text-amber-400 transition-transform duration-200">▶</span>
+        <span class="font-mono text-xs text-amber-400 font-bold tracking-wider">// 02 · AGILE & TEAM COMMUNICATION</span>
+        <span class="text-xs text-slate-400 font-mono hidden sm:inline">[SOFT SKILLS]</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-[11px] text-slate-400 hidden sm:inline">Scrum · Crucial Conversations · How to Win Friends</span>
+        <span class="accordion-status px-2 py-0.5 rounded text-[10px] font-mono bg-amber-950/60 border border-amber-800 text-amber-300 group-hover:bg-amber-900/60 transition-colors">
+          3 BOOKS · EXPAND
+        </span>
+      </div>
+    </button>
+
+    <div id="section-soft" class="book-accordion-content hidden grid grid-cols-1 md:grid-cols-3 gap-px bg-[#1F2438]">
+      <!-- 1. Scrum -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-scrum.png" alt="Scrum" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-rose-400 uppercase tracking-wider">Team Velocity</span>
+            <span class="font-mono text-[11px] text-slate-400">Crown Business</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-rose-300 transition-colors">Scrum: Twice the Work</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Jeff Sutherland & J.J. Sutherland</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Continuous retrospective waste-elimination beats static project plans. Deliver shippable increments and iterate in fast, closed feedback loops.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-rose-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Waste Removal & Flow</span>
+        </div>
+      </div>
+
+      <!-- 2. Crucial Conversations -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-soft-crucial-conversations.png" alt="Crucial Conversations" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">High-Stakes Dialogue</span>
+            <span class="font-mono text-[11px] text-slate-400">McGraw Hill</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-emerald-300 transition-colors">Crucial Conversations</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Joseph Grenny et al.</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Navigating high-stakes disagreements with safety, candor, and shared purpose. Essential for blameless post-mortems and architecture trade-offs.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-emerald-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Psychological Safety</span>
+        </div>
+      </div>
+
+      <!-- 3. How to Win Friends -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-soft-how-to-win-friends.png" alt="How to Win Friends and Influence People" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">Human Relations</span>
+            <span class="font-mono text-[11px] text-slate-400">Simon & Schuster</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-amber-300 transition-colors">How to Win Friends</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Dale Carnegie</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Empathetic listening and genuine perspective-taking. Crucial for asynchronous remote communication and client stakeholder alignment.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-amber-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Empathetic Alignment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- DROPDOWN 03: WORLD LITERATURE & ENDURING CLASSICS (COLL.)-->
+  <!-- ======================================================== -->
+  <div class="border-b border-[#1F2438]">
+    <button
+      type="button"
+      class="book-accordion-btn w-full p-4 bg-[#11141E]/50 hover:bg-[#11141E] transition-colors flex items-center justify-between text-left group"
+      data-target="section-lit"
+      aria-expanded="false"
+    >
+      <div class="flex items-center gap-3">
+        <span class="accordion-chevron font-mono text-xs text-purple-400 transition-transform duration-200">▶</span>
+        <span class="font-mono text-xs text-purple-400 font-bold tracking-wider">// 03 · WORLD LITERATURE & ENDURING CLASSICS</span>
+        <span class="text-xs text-slate-400 font-mono hidden sm:inline">[LITERATURE]</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-[11px] text-slate-400 hidden sm:inline">Dracula · Moby Dick · Sherlock Holmes · Crime and Punishment · +2</span>
+        <span class="accordion-status px-2 py-0.5 rounded text-[10px] font-mono bg-purple-950/60 border border-purple-800 text-purple-300 group-hover:bg-purple-900/60 transition-colors">
+          6 CLASSICS · EXPAND
+        </span>
+      </div>
+    </button>
+
+    <div id="section-lit" class="book-accordion-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
+      <!-- Lit 1: Dracula -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-lit-dracula.png" alt="Dracula" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-purple-400 uppercase tracking-wider">Epistolary Gothic</span>
+            <span class="font-mono text-[11px] text-slate-400">Page Publications</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-purple-300 transition-colors">Dracula</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Bram Stoker</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Constructed through journals, letters, and telegraph logs. A masterclass in asynchronous information integration and narrative pacing.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-purple-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Asynchronous Narrative</span>
+        </div>
+      </div>
+
+      <!-- Lit 2: Moby Dick -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-lit-moby-dick.png" alt="Moby Dick" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">Obsession & Will</span>
+            <span class="font-mono text-[11px] text-slate-400">Page Publications</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-cyan-300 transition-colors">Moby Dick</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Herman Melville</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            A profound meditation on monomaniacal ambition, epistemological humility, and facing titanic, uncontrollable external forces.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-cyan-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Ahab vs Chaos</span>
+        </div>
+      </div>
+
+      <!-- Lit 3: Sherlock Holmes -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-lit-sherlock-holmes.png" alt="Sherlock Holmes" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">Deductive Logic</span>
+            <span class="font-mono text-[11px] text-slate-400">Page Publications</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-amber-300 transition-colors">Sherlock Holmes</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Sir Arthur Conan Doyle</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Eliminate the impossible, and whatever remains, however improbable, must be the truth. The gold standard for systematic root-cause debugging.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-amber-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Root-Cause Debugging</span>
+        </div>
+      </div>
+
+      <!-- Lit 4: Crime and Punishment -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-lit-crime-punishment.png" alt="Crime and Punishment" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-rose-400 uppercase tracking-wider">Psychological Depth</span>
+            <span class="font-mono text-[11px] text-slate-400">Page Publications</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-rose-300 transition-colors">Crime and Punishment</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Fyodor Dostoevsky</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Dissects the moral bankruptcy of utilitarian arrogance. An enduring reminder of conscience, empathy, and accountability under pressure.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-rose-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Moral Invariants</span>
+        </div>
+      </div>
+
+      <!-- Lit 5: 20,000 Leagues -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-lit-20000-leagues.png" alt="20,000 Leagues Under the Sea" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-teal-400 uppercase tracking-wider">Technological Vision</span>
+            <span class="font-mono text-[11px] text-slate-400">Page Publications</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-teal-300 transition-colors">20,000 Leagues Under Sea</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Jules Verne</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            The Nautilus as the pinnacle of sovereign engineering and electrical autonomy. Inspires audacity in technical discovery and clean craftsmanship.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-teal-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Sovereign Autonomy</span>
+        </div>
+      </div>
+
+      <!-- Lit 6: Wuthering Heights -->
+      <div class="p-5 bg-[#0C0E15] hover:bg-[#11141E] transition-colors flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+            <img src="/portfolio-assets/books/thumb-lit-wuthering-heights.png" alt="Wuthering Heights" width="200" height="150" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain group-hover:scale-102 transition-transform duration-300" />
+          </div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">Tragedy & Wild Nature</span>
+            <span class="font-mono text-[11px] text-slate-400">Page Publications</span>
+          </div>
+          <h3 class="font-editorial text-base text-white group-hover:text-amber-300 transition-colors">Wuthering Heights</h3>
+          <span class="font-mono text-xs text-slate-400 block mb-2">Emily Brontë</span>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Raw, stormy human passion and the generational fallout of grudge and resentment. A piercing study of unbridled emotional extremes.
+          </p>
+        </div>
+        <div class="p-2.5 rounded bg-[#11141E] border border-[#1F2438] flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-amber-400">Let's discuss ↗</span>
+          <span class="text-slate-400 font-sans">Emotional Extremes</span>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Discussion Prompt Strip -->
   <div class="p-4 sm:p-5 border-t border-[#1F2438] bg-[#07080C] flex flex-col sm:flex-row items-center justify-between gap-4">
     <div>
-      <span class="font-editorial text-base text-white block">Read any of these or want to exchange notes?</span>
-      <span class="text-xs text-slate-400">Always eager to trade thoughts on systems architecture, team dynamics, or literary classics.</span>
+      <span class="font-editorial text-base text-white block">Share a reading recommendation or want to debate ideas?</span>
+      <span class="text-xs text-slate-400">Always open to exchanging perspectives on software craft, human dynamics, or literary classics.</span>
     </div>
-    <a href="mailto:arielmell0@gmail.com?subject=Book%20Discussion" class="btn-tactile h-9 px-4 rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-sans text-xs font-bold shrink-0">
+    <a
+      href="mailto:arielmell0@gmail.com?subject=Book%20Discussion%20-%20Curated%20Bookshelf"
+      class="btn-tactile h-9 px-4 rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-sans text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+    >
       <span>Talk About Books ↗</span>
     </a>
   </div>
 </section>
+
+<!-- Client-side Accordion Toggle Script -->
+<script>
+  function setupBookAccordions() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.book-accordion-btn');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        if (!targetId) return;
+        const content = document.getElementById(targetId);
+        if (!content) return;
+
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const chevron = btn.querySelector('.accordion-chevron');
+        const status = btn.querySelector('.accordion-status');
+
+        if (isExpanded) {
+          content.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.textContent = '▶';
+          if (status) {
+            status.textContent = status.textContent?.replace('OPEN', 'EXPAND') || 'EXPAND';
+          }
+        } else {
+          content.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          if (chevron) chevron.textContent = '▼';
+          if (status) {
+            status.textContent = status.textContent?.replace('EXPAND', 'OPEN') || 'OPEN';
+          }
+        }
+      });
+    });
+  }
+
+  // Setup on page load & Astro View Transitions
+  setupBookAccordions();
+  document.addEventListener('astro:page-load', setupBookAccordions);
+</script>

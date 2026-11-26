@@ -1,33 +1,58 @@
 ---
+// Footer Section
+// Matches .fig "Footer Section"
 ---
 
-<footer id="contact" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]/90 p-8 sm:p-12 text-center">
+<footer id="contact" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15] p-8 sm:p-12 text-center flex flex-col items-center gap-4">
   <!-- CAD Corner Crosshairs -->
   <span class="crosshair -left-[5px] -bottom-[6px] text-[#3b4468]">+</span>
   <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
 
-  <div class="max-w-xl mx-auto">
-    <h3 class="font-editorial text-3xl sm:text-4xl text-white mb-3">Open to new systems and technical challenges.</h3>
-    <p class="text-sm text-slate-400 mb-8 leading-relaxed">
-      Available for full-time engineering roles, microservice architectures, and full-stack product systems. Based in Brazil (UTC-3), delivering software for global teams in London, New York, Sydney, and São Paulo.
+  <div class="max-w-2xl mx-auto flex flex-col items-center gap-3">
+    <h3 class="font-editorial text-2xl sm:text-3xl text-white font-normal">
+      Have a complex system to build or a bottleneck to solve?
+    </h3>
+    <p class="text-sm text-slate-400 leading-relaxed max-w-xl">
+      Based in Brazil (UTC-3), engineering software for global teams in London, New York, Sydney, and São Paulo.
     </p>
 
-    <!-- Interactive Contact Action Strip -->
-    <div class="flex flex-wrap items-center justify-center gap-3">
+    <!-- Engagement Strip -->
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs font-mono">
+      <span class="px-2.5 py-1 rounded bg-[#11141E] border border-[#1F2438] text-slate-300">
+        End-to-End Solutions
+      </span>
+      <span class="text-slate-500">·</span>
+      <span class="px-2.5 py-1 rounded bg-[#11141E] border border-[#1F2438] text-sky-300">
+        Architecture Consulting
+      </span>
+      <span class="text-slate-500">·</span>
+      <span class="px-2.5 py-1 rounded bg-[#11141E] border border-[#1F2438] text-emerald-300">
+        Applied AI & Ledgers
+      </span>
+    </div>
+
+    <!-- Action Buttons Row -->
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
       <a
         href="mailto:arielmell0@gmail.com"
-        class="btn-tactile px-6 py-3 rounded-full bg-slate-100 text-slate-950 font-sans text-sm font-semibold hover:bg-white hover:shadow-lg min-h-[44px]"
+        class="btn-tactile h-11 px-6 rounded-full bg-[#F8FAFC] text-slate-950 font-sans text-sm font-bold hover:bg-white hover:shadow-lg flex items-center gap-2"
       >
-        arielmell0@gmail.com ↗
+        <svg class="w-4 h-4 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>arielmell0@gmail.com</span>
       </a>
 
       <!-- Quick Copy Button -->
       <button
         id="copy-email-btn"
         type="button"
-        class="btn-tactile px-4 py-3 rounded-full border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs min-h-[44px]"
+        class="btn-tactile h-11 px-4 rounded-full border border-[#1F2438] bg-[#171B28] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs flex items-center gap-2"
         aria-label="Copy email address"
       >
+        <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
         <span id="copy-email-text">Copy Email</span>
       </button>
 
@@ -35,46 +60,59 @@
         href="https://linkedin.com/in/arielmell0"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-tactile px-5 py-3 rounded-full border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs min-h-[44px]"
+        class="btn-tactile h-11 px-5 rounded-full border border-[#1F2438] bg-[#171B28] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs flex items-center gap-1.5"
       >
-        LinkedIn ↗
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span>LinkedIn</span>
+        <svg class="w-3 h-3 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
       </a>
+
       <a
         href="https://github.com/arielmell0"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-tactile px-5 py-3 rounded-full border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs min-h-[44px]"
+        class="btn-tactile h-11 px-5 rounded-full border border-[#1F2438] bg-[#171B28] text-slate-300 hover:text-white hover:border-sky-500/60 font-mono text-xs flex items-center gap-1.5"
       >
-        GitHub ↗
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <span>GitHub</span>
+        <svg class="w-3 h-3 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
       </a>
     </div>
 
-    <!-- Client-side tiny micro-interaction script for copy email -->
-    <script>
-      const copyBtn = document.getElementById('copy-email-btn');
-      const copyText = document.getElementById('copy-email-text');
-      if (copyBtn && copyText) {
-        copyBtn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText('arielmell0@gmail.com');
-            const original = copyText.textContent;
-            copyText.textContent = '✓ Copied!';
-            copyText.classList.add('text-emerald-400');
-            setTimeout(() => {
-              copyText.textContent = original;
-              copyText.classList.remove('text-emerald-400');
-            }, 2000);
-          } catch (e) {
-            console.error('Clipboard copy failed:', e);
-          }
-        });
-      }
-    </script>
-
-    <!-- Telemetry & Companion footer note -->
-    <div class="mt-10 pt-6 border-t border-[#1F2438] flex flex-col sm:flex-row items-center justify-between font-mono text-[11px] text-slate-500 gap-3">
-      <span>© 2026 Ariel Mello · All systems operational</span>
-      <span>Desk Companions: Elder Wire 🦯 · Chip Muncher 🧀 · Beacon 📡</span>
+    <!-- Copyright & Mascot Credits Row -->
+    <div class="w-full mt-6 pt-6 border-t border-[#1F2438] flex flex-col sm:flex-row items-center justify-between font-mono text-[11px] text-slate-400 gap-3">
+      <span>© 2026 Ariel Mello</span>
+      <span class="flex items-center gap-1.5">
+        <span>Built with Elder Wire</span> 🦯
+        <span>· Chip Muncher</span> 🧀
+        <span>· Beacon</span> 📡
+      </span>
     </div>
   </div>
 </footer>
+
+<script>
+  function setupCopyButton() {
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyText = document.getElementById('copy-email-text');
+    if (copyBtn && copyText) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('arielmell0@gmail.com');
+          const original = copyText.textContent;
+          copyText.textContent = '✓ Copied!';
+          copyText.classList.add('text-emerald-400');
+          setTimeout(() => {
+            copyText.textContent = original;
+            copyText.classList.remove('text-emerald-400');
+          }, 2000);
+        } catch (e) {
+          console.error('Clipboard copy failed:', e);
+        }
+      });
+    }
+  }
+
+  setupCopyButton();
+  document.addEventListener('astro:page-load', setupCopyButton);
+</script>
