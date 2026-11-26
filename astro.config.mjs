@@ -10,5 +10,11 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwind()],
+    server: {
+      allowedHosts: true,
+    },
+    preview: {
+      allowedHosts: true,
+    },
   },
 });
