@@ -58,7 +58,7 @@ const {
     <!-- Structured Data Schemas -->
     <JsonLd />
 
-    <style>
+    <style is:global>
       .crosshair {
         position: absolute;
         font-family: 'JetBrains Mono', monospace;
@@ -82,10 +82,65 @@ const {
         background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
         background-size: 20px 20px;
       }
+
+      /* Kauã Dev Full-Bleed Blueprint Lines & Striped Bands (Full Viewport Width) */
+      .blueprint-line-bottom,
+      .blueprint-line-top,
+      .blueprint-stripe-band {
+        position: relative;
+      }
+
+      .blueprint-line-bottom::after,
+      .blueprint-line-top::before,
+      .blueprint-stripe-band::after {
+        content: "";
+        position: absolute;
+        left: -100vw;
+        z-index: 10;
+        pointer-events: none;
+        height: 1px;
+        width: 200vw;
+        background: #1F2438;
+      }
+
+      .blueprint-line-top::before {
+        top: 0;
+      }
+
+      .blueprint-line-bottom::after,
+      .blueprint-stripe-band::after {
+        bottom: 0;
+      }
+
+      .blueprint-stripe-band {
+        height: 2rem;
+        width: 100%;
+        border-bottom: 1px solid #1F2438;
+      }
+
+      .blueprint-stripe-band::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        left: -100vw;
+        z-index: 0;
+        pointer-events: none;
+        width: 200vw;
+        background-image: repeating-linear-gradient(
+          315deg,
+          #1F2438 0,
+          #1F2438 1px,
+          transparent 0,
+          transparent 50%
+        );
+        background-size: 10px 10px;
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
+        mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
+      }
     </style>
   </head>
 
-  <body class="bg-[#07080C] text-slate-100 font-sans antialiased selection:bg-sky-950 selection:text-sky-300 relative min-h-screen">
+  <body class="bg-[#07080C] text-slate-100 font-sans antialiased selection:bg-sky-950 selection:text-sky-300 relative min-h-screen overflow-x-clip">
 
     <!-- Side Navigation Quick Indicators -->
     <nav aria-label="Page Sections" class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-5 py-5" transition:persist>

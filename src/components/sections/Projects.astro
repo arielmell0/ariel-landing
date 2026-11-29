@@ -23,32 +23,14 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
 };
 ---
 
-<section id="projects" class="relative">
-  <!-- Section 01 Architectural Transition Ribbon -->
-  <div class="h-9 w-full border-x border-b border-[#1F2438] blueprint-hatch flex items-center justify-between px-4 sm:px-6">
-    <div class="flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-      <span class="font-mono text-[11px] font-bold text-sky-400 tracking-wider">
-        // SECTION 01 · PRODUCTION SYSTEMS
-      </span>
-    </div>
-    <span class="font-mono text-[10px] text-slate-400 uppercase hidden sm:inline">
-      Selected Works (2022–2026)
-    </span>
-  </div>
-
-  <header class="p-4 sm:p-5 border-x border-b border-[#1F2438] bg-[#111626] flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <span class="font-mono text-xs text-sky-400 font-bold">01 //</span>
-      <h2 class="font-editorial text-2xl font-normal text-white">Featured Projects</h2>
-    </div>
-    <span class="font-mono text-xs text-slate-400 px-2.5 py-1 rounded bg-[#0C0E17] border border-[#1F2438]">
-      4 Production Systems
-    </span>
+<section id="projects" class="relative border-x border-b border-[#1F2438] bg-[#0C0E17] blueprint-line-bottom">
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#111626] flex items-baseline justify-between blueprint-line-bottom">
+    <h2 class="font-editorial text-2xl font-normal text-white">Featured Projects</h2>
+    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Production Systems</span>
   </header>
 
   <!-- 2-Column Curated Projects Grid -->
-  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 border-x border-b border-[#1F2438] bg-[#0C0E17]">
+  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0C0E17]">
     {curatedProjects.map((project) => {
       const mapping = footprintBadges[project.slug] || {
         badge: project.badgeTitle,
