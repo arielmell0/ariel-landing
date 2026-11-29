@@ -10,19 +10,13 @@ import Footer from '../components/sections/Footer.astro';
 ---
 
 <BaseLayout>
-  <!-- Page Layout Content Container -->
-  <div id="top" class="relative z-[2] px-4 sm:px-6 pt-6 pb-20 max-w-4xl mx-auto">
+  <!-- Page Layout Content Container with 32px-40px Macro Breathing Room -->
+  <div id="top" class="relative z-[2] px-4 sm:px-6 pt-6 pb-20 max-w-4xl mx-auto flex flex-col gap-8 sm:gap-10">
     <Hero />
-    <!-- Diagonal Architectural Hatch Band -->
-    <div class="h-6 w-full border-x border-b border-[#1F2438] blueprint-hatch"></div>
     <Projects />
     <Experience />
-    <!-- Diagonal Architectural Hatch Band -->
-    <div class="h-6 w-full border-x border-b border-[#1F2438] blueprint-hatch"></div>
     <CraftWorkflow />
     <Bookshelf />
-    <!-- Diagonal Architectural Hatch Band -->
-    <div class="h-6 w-full border-x border-b border-[#1F2438] blueprint-hatch"></div>
     <Workspace />
     <Footer />
   </div>

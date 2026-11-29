@@ -3,16 +3,26 @@
 // Clean photography showcase following stop-describing-ui
 ---
 
-<section id="workspace" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]">
-  <!-- Header Bar -->
-  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#0C0E15] flex items-baseline justify-between">
-    <h2 class="font-editorial text-2xl font-normal text-white">Workspace & Setup</h2>
-    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Hardware & Studio</span>
+<section id="workspace" class="relative border border-[#1F2438] bg-[#0C0E17] rounded-xl overflow-hidden shadow-xl shadow-black/40">
+  <!-- CAD 4 Corner Crosshairs -->
+  <span class="crosshair -left-[5px] -top-[6px]">+</span>
+  <span class="crosshair -right-[5px] -top-[6px]">+</span>
+  <span class="crosshair -left-[5px] -bottom-[6px]">+</span>
+  <span class="crosshair -right-[5px] -bottom-[6px]">+</span>
+
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#111626] flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="font-mono text-xs text-sky-400 font-bold">05 //</span>
+      <h2 class="font-editorial text-2xl font-normal text-white">Workspace & Setup</h2>
+    </div>
+    <span class="font-mono text-xs text-slate-400 px-2.5 py-1 rounded bg-[#0C0E17] border border-[#1F2438]">
+      Hardware & Peripherals
+    </span>
   </header>
 
   <!-- Studio Hero Banner -->
-  <div class="p-5 sm:p-6 pb-0 bg-[#0C0E15]">
-    <div class="rounded-xl border border-[#1F2438] bg-[#0C0E15] overflow-hidden group shadow-lg">
+  <div class="p-5 sm:p-6 pb-0 bg-[#0C0E17]">
+    <div class="rounded-xl border border-[#242C44] bg-[#121626] overflow-hidden group shadow-lg">
       <div class="relative aspect-[23/10] w-full overflow-hidden bg-slate-950 p-2 flex items-center justify-center">
         <img
           src="/portfolio-assets/setup/workspace-main.png"
@@ -24,7 +34,7 @@
           class="w-full h-full object-contain group-hover:scale-101 transition-transform duration-500"
         />
       </div>
-      <div class="p-4 border-t border-[#1F2438] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-[#0E121E]">
+      <div class="p-4 border-t border-[#1F2438] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-[#0D101C]">
         <span class="font-editorial text-base text-white font-medium">Production Desk</span>
         <span class="font-mono text-xs text-sky-400">Philco 30" Curved · Pichau HX310 Mid Tower · Akko TAC75 HE 8K · EMEET 2K</span>
       </div>
@@ -32,10 +42,10 @@
   </div>
 
   <!-- Physical Hardware Grid -->
-  <div class="p-5 sm:p-6 pb-5 bg-[#0C0E15]">
+  <div class="p-5 sm:p-6 pb-5 bg-[#0C0E17]">
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <!-- Gear 1: Philco 30" -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E121E] flex flex-col items-center text-center group hover:border-sky-500/50 transition-colors">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] flex flex-col items-center text-center group hover:border-sky-500/50 transition-colors">
         <div class="aspect-[4/3] w-full flex items-center justify-center mb-2.5 overflow-hidden rounded-lg bg-[#07080C] p-2">
           <img
             src="/portfolio-assets/setup/gear-screen.png"
@@ -52,7 +62,7 @@
       </div>
 
       <!-- Gear 2: Akko TAC75 HE -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E121E] flex flex-col items-center text-center group hover:border-purple-500/50 transition-colors">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] flex flex-col items-center text-center group hover:border-purple-500/50 transition-colors">
         <div class="aspect-[4/3] w-full flex items-center justify-center mb-2.5 overflow-hidden rounded-lg bg-[#07080C] p-2">
           <img
             src="/portfolio-assets/setup/gear-keyboard.png"
@@ -69,7 +79,7 @@
       </div>
 
       <!-- Gear 3: EMEET C960 2K -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E121E] flex flex-col items-center text-center group hover:border-emerald-500/50 transition-colors">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] flex flex-col items-center text-center group hover:border-emerald-500/50 transition-colors">
         <div class="aspect-[4/3] w-full flex items-center justify-center mb-2.5 overflow-hidden rounded-lg bg-[#07080C] p-2">
           <img
             src="/portfolio-assets/setup/gear-webcam.png"
@@ -86,7 +96,7 @@
       </div>
 
       <!-- Gear 4: Pichau HX310 Rig -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E121E] flex flex-col items-center text-center group hover:border-sky-500/50 transition-colors">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] flex flex-col items-center text-center group hover:border-sky-500/50 transition-colors">
         <div class="aspect-[4/3] w-full flex items-center justify-center mb-2.5 overflow-hidden rounded-lg bg-[#07080C] p-2">
           <img
             src="/portfolio-assets/setup/gear-desktop.png"
@@ -106,14 +116,14 @@
 
   <!-- Desk Companions / Studio Mascots Section -->
   <div class="border-t border-[#1F2438]">
-    <div class="h-10 px-5 sm:px-6 flex items-center justify-between border-b border-[#1F2438] bg-[#0C0E15]">
+    <div class="h-10 px-5 sm:px-6 flex items-center justify-between border-b border-[#1F2438] bg-[#111626]">
       <span class="font-mono text-xs uppercase tracking-wider text-slate-400 font-semibold">Studio Mascots</span>
       <span class="font-mono text-xs text-slate-500">3 Companions</span>
     </div>
 
-    <div class="p-5 sm:p-6 bg-[#0C0E15] grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="p-5 sm:p-6 bg-[#0C0E17] grid grid-cols-1 sm:grid-cols-3 gap-4">
       <!-- Pet 1: Elder Wire -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E111B] hover:border-sky-500/50 transition-all flex flex-col items-center text-center group">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] hover:border-sky-500/50 transition-all flex flex-col items-center text-center group">
         <div class="aspect-[4/3] w-full flex items-center justify-center p-2 mb-3 overflow-hidden rounded-lg bg-[#07080C]">
           <img
             src="/portfolio-assets/setup/pet-card-elder.png"
@@ -133,7 +143,7 @@
       </div>
 
       <!-- Pet 2: Chip Muncher -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E111B] hover:border-amber-500/50 transition-all flex flex-col items-center text-center group">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] hover:border-amber-500/50 transition-all flex flex-col items-center text-center group">
         <div class="aspect-[4/3] w-full flex items-center justify-center p-2 mb-3 overflow-hidden rounded-lg bg-[#07080C]">
           <img
             src="/portfolio-assets/setup/pet-card-cheese.png"
@@ -153,7 +163,7 @@
       </div>
 
       <!-- Pet 3: Beacon -->
-      <div class="p-4 rounded-xl border border-[#1F2438] bg-[#0E111B] hover:border-sky-500/50 transition-all flex flex-col items-center text-center group">
+      <div class="p-4 rounded-xl border border-[#242C44] bg-[#121626] hover:border-sky-500/50 transition-all flex flex-col items-center text-center group">
         <div class="aspect-[4/3] w-full flex items-center justify-center p-2 mb-3 overflow-hidden rounded-lg bg-[#07080C]">
           <img
             src="/portfolio-assets/setup/pet-card-wifi.png"

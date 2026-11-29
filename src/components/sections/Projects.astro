@@ -23,14 +23,25 @@ const footprintBadges: Record<string, { badge: string; cover: string }> = {
 };
 ---
 
-<section id="projects" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]">
-  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#0C0E15] flex items-baseline justify-between">
-    <h2 class="font-editorial text-2xl font-normal text-white">Featured Projects</h2>
-    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Production Systems</span>
+<section id="projects" class="relative border border-[#1F2438] bg-[#0C0E17] rounded-xl overflow-hidden shadow-xl shadow-black/40">
+  <!-- CAD 4 Corner Crosshairs -->
+  <span class="crosshair -left-[5px] -top-[6px]">+</span>
+  <span class="crosshair -right-[5px] -top-[6px]">+</span>
+  <span class="crosshair -left-[5px] -bottom-[6px]">+</span>
+  <span class="crosshair -right-[5px] -bottom-[6px]">+</span>
+
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#111626] flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="font-mono text-xs text-sky-400 font-bold">01 //</span>
+      <h2 class="font-editorial text-2xl font-normal text-white">Featured Projects</h2>
+    </div>
+    <span class="font-mono text-xs text-slate-400 px-2.5 py-1 rounded bg-[#0C0E17] border border-[#1F2438]">
+      4 Production Systems
+    </span>
   </header>
 
   <!-- 2-Column Curated Projects Grid -->
-  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0C0E15]">
+  <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0C0E17]">
     {curatedProjects.map((project) => {
       const mapping = footprintBadges[project.slug] || {
         badge: project.badgeTitle,

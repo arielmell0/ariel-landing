@@ -3,11 +3,21 @@
 // Interactive dropdown accordions following stop-describing-ui
 ---
 
-<section id="books" class="relative border-x border-b border-[#1F2438] bg-[#0C0E15]">
-  <!-- Header Bar -->
-  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#0C0E15] flex items-baseline justify-between">
-    <h2 class="font-editorial text-2xl font-normal text-white">Curated Bookshelf</h2>
-    <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Personal Library</span>
+<section id="books" class="relative border border-[#1F2438] bg-[#0C0E17] rounded-xl overflow-hidden shadow-xl shadow-black/40">
+  <!-- CAD 4 Corner Crosshairs -->
+  <span class="crosshair -left-[5px] -top-[6px]">+</span>
+  <span class="crosshair -right-[5px] -top-[6px]">+</span>
+  <span class="crosshair -left-[5px] -bottom-[6px]">+</span>
+  <span class="crosshair -right-[5px] -bottom-[6px]">+</span>
+
+  <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#111626] flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="font-mono text-xs text-sky-400 font-bold">04 //</span>
+      <h2 class="font-editorial text-2xl font-normal text-white">Curated Bookshelf</h2>
+    </div>
+    <span class="font-mono text-xs text-slate-400 px-2.5 py-1 rounded bg-[#0C0E17] border border-[#1F2438]">
+      Personal Library · 5 Categories
+    </span>
   </header>
 
   <!-- ======================================================== -->
