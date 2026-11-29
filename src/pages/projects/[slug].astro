@@ -37,31 +37,58 @@ const stackPills: string[] = project.stack.split(' · ');
 ---
 
 <BaseLayout
-  title={`${project.title} — Ariel Mello Case Study`}
+  title={`${project.title} — Case Study · Ariel Mello`}
   description={project.subtitle}
   image={`/${project.coverPath}`}
 >
-  <div class="relative z-[2] px-4 sm:px-6 py-8 max-w-4xl mx-auto">
-    <!-- Breadcrumbs Navigation -->
-    <nav class="mb-6 flex items-center justify-between text-xs font-mono text-slate-400">
-      <a
-        href="/#projects"
-        data-astro-prefetch="hover"
-        class="inline-flex items-center gap-2 hover:text-sky-400 transition-colors"
-      >
-        <span>Overview</span>
-      </a>
-    </nav>
+  <!-- Continuous Linear Blueprint Spec-Sheet Container -->
+  <div id="top" class="relative z-[2] px-4 sm:px-6 pt-6 pb-20 max-w-4xl mx-auto">
+    <!-- Sticky Top Navigation Dock -->
+    <header class="sticky top-4 z-30 mb-8 bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
+      <div class="flex items-center gap-3">
+        <a href="/#projects" class="flex items-center gap-2 group" data-astro-prefetch="hover">
+          <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
+            AM
+          </span>
+          <span class="font-mono text-xs text-slate-300 tracking-tight hidden sm:inline">ariel.mello<span class="text-sky-500">_</span></span>
+        </a>
 
-    <!-- Case Study Header Spec Sheet -->
-    <article class="relative border border-[#1F2438] bg-[#0C0E15] rounded-xl overflow-hidden shadow-2xl mb-8">
-      <span class="crosshair -left-[5px] -top-[6px] text-[#3b4468]">+</span>
-      <span class="crosshair -right-[5px] -top-[6px] text-[#3b4468]">+</span>
-      <span class="crosshair -left-[5px] -bottom-[6px] text-[#3b4468]">+</span>
-      <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+        <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
 
-      <!-- Cover Thumbnail Hero (McMaster-Carr Zero-CLS Containment) -->
-      <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center">
+        <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
+          <a href="/#projects" class="hover:text-white transition-colors" data-astro-prefetch="hover">Works</a>
+          <span class="text-slate-600">/</span>
+          <span class="text-sky-400 font-medium truncate max-w-[140px] sm:max-w-xs">{project.title}</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href="/#projects"
+          class="btn-tactile h-8 px-3 rounded-lg border border-[#1F2438] bg-[#171B28] hover:bg-[#1C2132] text-slate-300 hover:text-white font-mono text-xs flex items-center gap-1.5"
+          data-astro-prefetch="hover"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="hidden sm:inline">All Projects</span>
+        </a>
+        <a
+          href="mailto:arielmell0@gmail.com"
+          class="btn-tactile rounded-full bg-slate-100 text-slate-950 px-3 py-1 font-sans text-xs font-semibold hover:bg-white flex items-center gap-1"
+        >
+          <span>Contact</span>
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- CASE STUDY SPEC-SHEET SECTION -->
+    <article class="relative blueprint-line-top border-t border-x border-[#1F2438] bg-[#0C0E17]">
+      <!-- CAD Top Corner Crosshairs -->
+      <span class="crosshair -left-[5px] -top-[6px]">+</span>
+      <span class="crosshair -right-[5px] -top-[6px]">+</span>
+
+      <!-- Cover Thumbnail Hero -->
+      <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center blueprint-line-bottom">
         <img
           src={`/${project.coverPath}`}
           alt={project.title}
@@ -79,73 +106,105 @@ const stackPills: string[] = project.stack.split(' · ');
         </div>
       </div>
 
-      <div class="p-6 sm:p-8">
-        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-white mb-2">
+      <!-- Case Study Title & Subtitle Header -->
+      <header class="p-6 sm:p-8 border-b border-[#1F2438] bg-[#111626] blueprint-line-bottom">
+        <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-white mb-2">
           {project.title}
         </h1>
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-400 mb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
           {project.subtitle}
         </p>
+      </header>
 
-        <!-- Balanced 3-Column Metadata Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-lg border border-[#1F2438] bg-[#11141E]/40 font-mono text-xs mb-6">
-          <div>
-            <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Client / Team</span>
-            <span class="text-slate-200 font-medium block mt-0.5">{project.client}</span>
-          </div>
-          <div>
-            <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Timeline & Duration</span>
-            <span class="text-slate-200 font-medium block mt-0.5">{project.timeline}</span>
-          </div>
-          <div>
-            <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Engineering Role</span>
-            <span class="text-sky-300 font-medium block mt-0.5">{project.role}</span>
-          </div>
+      <!-- Balanced 3-Column Metadata Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-[#1F2438] bg-[#0E111C] divide-y sm:divide-y-0 sm:divide-x divide-[#1F2438] font-mono text-xs">
+        <div class="p-4 sm:p-5">
+          <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Client / Team</span>
+          <span class="text-slate-200 font-medium block mt-1">{project.client}</span>
         </div>
-
-        <!-- Outcome Accent Strip -->
-        <div class="pl-4 border-l-2 border-emerald-500 bg-emerald-950/10 p-3 rounded-r-lg mb-6">
-          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 block mb-0.5">Delivered Value</span>
-          <p class="text-sm text-emerald-200 font-mono">{project.outcome}</p>
+        <div class="p-4 sm:p-5">
+          <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Timeline & Duration</span>
+          <span class="text-slate-200 font-medium block mt-1">{project.timeline}</span>
         </div>
+        <div class="p-4 sm:p-5">
+          <span class="text-slate-500 uppercase tracking-wider text-[10px] block">Engineering Role</span>
+          <span class="text-sky-300 font-medium block mt-1">{project.role}</span>
+        </div>
+      </div>
 
-        <!-- Full-Width Wrapping Core Stack Pills -->
-        <div class="mb-6">
-          <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block mb-2">Core Technology Stack</span>
-          <div class="flex flex-wrap gap-2">
-            {stackPills.map((tech: string) => (
-              <span class="font-mono text-xs text-slate-300 bg-[#171B28] px-3 py-1 rounded-md border border-[#1F2438]">
-                {tech}
-              </span>
-            ))}
+      <!-- Delivered Value / Outcome Accent Strip -->
+      <div class="p-5 sm:p-6 border-b border-[#1F2438] bg-[#0C0E17]">
+        <div class="pl-4 border-l-2 border-emerald-500 bg-emerald-950/10 p-3.5 rounded-r-lg">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold block mb-1">Delivered Value</span>
+          <p class="text-xs sm:text-sm text-emerald-200 font-mono leading-relaxed">{project.outcome}</p>
+        </div>
+      </div>
+
+      <!-- Verified Upwork Proof (Freelance Client Deliveries) -->
+      {project.ratingBadgePath && (
+        <div class="p-5 sm:p-6 border-b border-[#1F2438] bg-[#071714]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-600/70 font-mono text-xs text-emerald-300 font-semibold">
+              <span class="text-amber-400 font-bold">★</span>
+              <span>5.0 / 5.0 Verified Upwork Rating</span>
+            </span>
+            <span class="font-mono text-xs text-slate-300">Independent Client Contract</span>
           </div>
+          <a
+            href="https://upwork.com/freelancers/~01777d13ebbfdae4ec"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1"
+          >
+            <span>View Upwork Profile</span>
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
         </div>
+      )}
 
-        <!-- Architecture Narrative -->
-        <div class="border-t border-[#1F2438] pt-6 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-          {project.paragraphs.map((para: string) => (
-            <p>{para}</p>
+      <!-- Core Technology Stack Pills Strip -->
+      <div class="p-5 sm:p-6 border-b border-[#1F2438] bg-[#0E111C]">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block mb-2.5">Core Technology Stack</span>
+        <div class="flex flex-wrap gap-2">
+          {stackPills.map((tech: string) => (
+            <span class="font-mono text-xs text-slate-300 bg-[#151929] px-3 py-1 rounded-md border border-[#1F2438]">
+              {tech}
+            </span>
           ))}
         </div>
       </div>
+
+      <!-- Architecture Narrative -->
+      <div class="p-6 sm:p-8 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed bg-[#0C0E17]">
+        {project.paragraphs.map((para: string) => (
+          <p>{para}</p>
+        ))}
+      </div>
     </article>
 
-    <!-- Curated Product Screens -->
-    <section class="space-y-8 mb-12">
-      <div class="pb-3 border-b border-[#1F2438]">
-        <h2 class="font-editorial text-2xl text-white">Product Screens</h2>
-      </div>
+    <!-- Kauã Dev Full-Bleed Diagonal Stripe Band -->
+    <div class="blueprint-stripe-band border-x border-[#1F2438]"></div>
 
-      {Object.entries(groupedPrints).map(([subsystem, prints]) => (
-        <div class="border border-[#1F2438] rounded-xl bg-[#0C0E15] p-6 space-y-6">
-          <div class="border-b border-[#1F2438] pb-3">
-            <h3 class="font-editorial text-xl text-white">{subsystem}</h3>
+    <!-- CURATED PRODUCT SCREENS SECTION -->
+    <section id="screens" class="relative border-x border-b border-[#1F2438] bg-[#0C0E17] blueprint-line-bottom">
+      <header class="p-4 sm:p-5 border-b border-[#1F2438] bg-[#111626] flex items-baseline justify-between blueprint-line-bottom">
+        <h2 class="font-editorial text-2xl font-normal text-white">Product Screens</h2>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Curated Architecture</span>
+      </header>
+
+      {Object.entries(groupedPrints).map(([subsystem, prints], groupIndex) => (
+        <div class={groupIndex > 0 ? "border-t border-[#1F2438]" : ""}>
+          <!-- Subsystem Header Ribbon -->
+          <div class="h-10 px-5 sm:px-6 flex items-center justify-between border-b border-[#1F2438] bg-[#0F1322] blueprint-line-bottom">
+            <h3 class="font-editorial text-base sm:text-lg text-white font-medium">{subsystem}</h3>
+            <span class="font-mono text-xs text-slate-400">{prints.length} Screens</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 2-Column Screens Grid -->
+          <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0C0E17]">
             {prints.map((print: ProjectPrint) => (
-              <div class="border border-[#1F2438] rounded-lg bg-[#11141E] overflow-hidden flex flex-col justify-between group">
-                <!-- McMaster-Carr Strict Aspect-Ratio Image Containment with Uncropped Fit -->
+              <div class="rounded-xl border border-[#242C44] bg-[#121626] overflow-hidden flex flex-col justify-between group shadow-lg">
+                <!-- Strict McMaster-Carr Uncropped Aspect Ratio Container -->
                 <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center p-2 sm:p-3">
                   <img
                     src={`/portfolio-assets${print.src}`}
@@ -178,30 +237,52 @@ const stackPills: string[] = project.stack.split(' · ');
       ))}
 
       <!-- NDA & Confidentiality Notice -->
-      <div class="p-4 rounded-lg border border-[#1F2438] bg-[#0C0E15] text-xs font-mono text-slate-400 flex items-center justify-between gap-4">
-        <span>🔒 {project.ndaNote}</span>
+      <div class="p-4 border-t border-[#1F2438] bg-[#0E111C] text-xs font-mono text-slate-400 flex items-center gap-3">
+        <span class="text-sky-400">🔒</span>
+        <span>{project.ndaNote}</span>
       </div>
     </section>
 
-    <!-- Previous / Next Case Study Navigation Strip -->
-    <nav class="border-t border-[#1F2438] pt-6 flex items-center justify-between font-mono text-xs flex-wrap gap-4">
+    <!-- Kauã Dev Full-Bleed Diagonal Stripe Band -->
+    <div class="blueprint-stripe-band border-x border-[#1F2438]"></div>
+
+    <!-- PREVIOUS / NEXT CASE STUDY NAVIGATION STRIP & FOOTER -->
+    <footer class="relative border-x border-b border-[#1F2438] bg-[#0C0E17] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 blueprint-line-bottom">
+      <!-- CAD Bottom Corner Crosshairs -->
+      <span class="crosshair -left-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+      <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
+
       <a
         href={`/projects/${prevProject.slug.toLowerCase()}`}
         data-astro-prefetch="hover"
-        class="btn-tactile p-3 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2"
+        class="btn-tactile h-11 px-4 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2.5 w-full sm:w-auto justify-center"
       >
-        <span class="text-slate-400">Previous</span>
-        <span class="text-sky-400 font-bold">{prevProject.title}</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        <div class="text-left font-mono text-xs">
+          <span class="text-slate-500 block text-[10px]">PREVIOUS</span>
+          <span class="text-sky-400 font-semibold">{prevProject.title}</span>
+        </div>
+      </a>
+
+      <a
+        href="/#projects"
+        data-astro-prefetch="hover"
+        class="font-mono text-xs text-slate-400 hover:text-white py-2 px-3 rounded hover:bg-[#11141E] transition-colors"
+      >
+        ↑ Back to All Projects
       </a>
 
       <a
         href={`/projects/${nextProject.slug.toLowerCase()}`}
         data-astro-prefetch="hover"
-        class="btn-tactile p-3 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2"
+        class="btn-tactile h-11 px-4 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2.5 w-full sm:w-auto justify-center text-right"
       >
-        <span class="text-sky-400 font-bold">{nextProject.title}</span>
-        <span class="text-slate-400">Next</span>
+        <div class="text-right font-mono text-xs">
+          <span class="text-slate-500 block text-[10px]">NEXT</span>
+          <span class="text-sky-400 font-semibold">{nextProject.title}</span>
+        </div>
+        <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </a>
-    </nav>
+    </footer>
   </div>
 </BaseLayout>
