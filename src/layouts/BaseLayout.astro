@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import JsonLd from '../components/seo/JsonLd.astro';
+import { withBase } from '../utils/url';
 
 interface Props {
   title?: string;
@@ -13,9 +14,13 @@ interface Props {
 const {
   title = "Ariel Mello — Systems & AI Solutions Engineer",
   description = "Engineering end-to-end software solutions — distributed ledgers, multi-tenant SaaS, and AI retrieval architectures for companies across London, New York, Sydney, and São Paulo.",
-  image = "/portfolio-assets/thumbnails/thumb-sideup.png",
+  image = '/portfolio-assets/thumbnails/thumb-sideup.png',
   canonicalUrl = Astro.url.href,
 } = Astro.props;
+
+const resolvedImage = image.startsWith('http')
+  ? image
+  : new URL(withBase(image), Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
@@ -32,17 +37,17 @@ const {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={resolvedImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={resolvedImage} />
 
     <!-- Agent & Machine Discovery Links -->
     <link rel="author" href="https://github.com/arielmell0" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="Agent-First LLM Summary" />
+    <link rel="alternate" type="text/plain" href={withBase('/llms.txt')} title="Agent-First LLM Summary" />
 
     <!-- Critical Preconnects for Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -144,31 +149,31 @@ const {
 
     <!-- Side Navigation Quick Indicators -->
     <nav aria-label="Page Sections" class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-5 py-5" transition:persist>
-      <a href="/#top" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#top')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Home</span>
         <span class="block h-px w-8 bg-sky-400/80 transition-all duration-200 group-hover:w-12 group-hover:bg-white"></span>
       </a>
-      <a href="/#projects" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#projects')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Works</span>
         <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
       </a>
-      <a href="/#experience" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#experience')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Experience</span>
         <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-emerald-400"></span>
       </a>
-      <a href="/#craft" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#craft')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Craft & AI</span>
         <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
       </a>
-      <a href="/#books" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#books')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Bookshelf</span>
         <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-purple-400"></span>
       </a>
-      <a href="/#workspace" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#workspace')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Setup</span>
         <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-amber-400"></span>
       </a>
-      <a href="/#contact" class="group flex items-center gap-3" data-astro-prefetch="hover">
+      <a href={withBase('/#contact')} class="group flex items-center gap-3" data-astro-prefetch="hover">
         <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Contact</span>
         <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-white"></span>
       </a>

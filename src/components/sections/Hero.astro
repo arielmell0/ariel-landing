@@ -1,11 +1,12 @@
 ---
 // Hero Section
 // Clean, high-status engineering identity following stop-describing-ui
+import { withBase } from '../../utils/url';
 ---
 
 <header class="sticky top-4 z-30 mb-8 bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
   <div class="flex items-center gap-4">
-    <a href="/#top" class="flex items-center gap-2 group" data-astro-prefetch="hover">
+    <a href={withBase('/#top')} class="flex items-center gap-2 group" data-astro-prefetch="hover">
       <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
         AM
       </span>
@@ -15,12 +16,12 @@
     <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
 
     <nav class="hidden lg:flex items-center gap-1 font-mono text-xs text-slate-400">
-      <a href="/#projects" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Works</a>
-      <a href="/#experience" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Experience</a>
-      <a href="/#craft" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Craft & AI</a>
-      <a href="/#books" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Bookshelf</a>
-      <a href="/#workspace" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Setup</a>
-      <a href="/#contact" class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Contact</a>
+      <a href={withBase('/#projects')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Works</a>
+      <a href={withBase('/#experience')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Experience</a>
+      <a href={withBase('/#craft')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Craft & AI</a>
+      <a href={withBase('/#books')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Bookshelf</a>
+      <a href={withBase('/#workspace')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Setup</a>
+      <a href={withBase('/#contact')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Contact</a>
     </nav>
   </div>
 
@@ -55,7 +56,7 @@
       <div class="relative">
         <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-sky-400/60 p-0.5 bg-slate-900 shadow-2xl">
           <img
-            src="/portfolio-assets/ariel-avatar.jpg"
+            src={withBase('/portfolio-assets/ariel-avatar.jpg')}
             alt="Ariel Mello"
             width="128"
             height="128"

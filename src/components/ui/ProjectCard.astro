@@ -1,5 +1,6 @@
 ---
 import Badge from './Badge.astro';
+import { withBase } from '../../utils/url';
 
 interface Props {
   slug: string;
@@ -34,7 +35,7 @@ const stackPills = stack.split(' · ').slice(0, 5);
 <article class="group relative rounded-xl border border-[#242C44] bg-[#121626] transition-all duration-200 hover:border-sky-400/60 hover:bg-[#161C30] flex flex-col justify-between overflow-hidden shadow-xl shadow-black/60">
   <!-- Invisible overlay link for whole-card clickability with hover prefetch -->
   <a
-    href={`/projects/${slug.toLowerCase()}`}
+    href={withBase(`/projects/${slug.toLowerCase()}`)}
     data-astro-prefetch="hover"
     class="absolute inset-0 z-20"
     aria-label={`View ${title} Case Study`}
@@ -44,7 +45,7 @@ const stackPills = stack.split(' · ').slice(0, 5);
     <!-- Zero-CLS Image Containment -->
     <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#090C15] border-b border-[#1F2438] flex items-center justify-center">
       <img
-        src={coverSrc}
+        src={withBase(coverSrc)}
         alt={`Preview of ${title}`}
         width="640"
         height="400"

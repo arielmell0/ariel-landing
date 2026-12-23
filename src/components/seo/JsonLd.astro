@@ -1,4 +1,8 @@
 ---
+import { withBase } from '../../utils/url';
+
+const siteUrl = new URL(withBase('/'), Astro.site ?? 'https://arielmell0.github.io/ariel-landing').href.replace(/\/$/, '');
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -6,8 +10,8 @@ const personSchema = {
   jobTitle: 'Systems & AI Solutions Engineer',
   description:
     'Engineering end-to-end software solutions — distributed ledgers, multi-tenant SaaS, and AI retrieval architectures for companies across London, New York, Sydney, and São Paulo.',
-  url: 'https://arielmello.dev',
-  image: 'https://arielmello.dev/portfolio-assets/ariel-avatar.jpg',
+  url: siteUrl,
+  image: `${siteUrl}/portfolio-assets/ariel-avatar.jpg`,
   sameAs: [
     'https://github.com/arielmell0',
     'https://linkedin.com/in/arielmell0',
@@ -31,7 +35,7 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Ariel Mello Portfolio',
-  url: 'https://arielmello.dev',
+  url: siteUrl,
   author: {
     '@type': 'Person',
     name: 'Ariel Mello',

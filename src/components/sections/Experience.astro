@@ -1,6 +1,7 @@
 ---
 // Section 02: Experience & Production Track Record
 // Clean timeline with distinct emerald status accents
+import { withBase } from '../../utils/url';
 ---
 
 <section id="experience" class="relative border-x border-b border-[#1F2438] bg-[#0C0E17] blueprint-line-bottom">
@@ -95,7 +96,7 @@
       <div class="lg:w-1/3">
         <div class="rounded-lg overflow-hidden border border-emerald-800/60 bg-[#07080C] shadow-2xl">
           <img
-            src="/portfolio-assets/thumbnails/thumb-upwork-review-clean.png"
+            src={withBase('/portfolio-assets/thumbnails/thumb-upwork-review-clean.png')}
             alt="Verified Upwork 5.0 Rating Proof"
             width="360"
             height="200"

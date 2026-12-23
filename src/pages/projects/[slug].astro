@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 // @ts-ignore
 import { curatedProjects } from '../../../curated-projects-data.mjs';
 import type { CuratedProject, ProjectPrint } from '../../types/project';
+import { withBase } from '../../utils/url';
 
 export function getStaticPaths() {
   // @ts-ignore
@@ -46,7 +47,7 @@ const stackPills: string[] = project.stack.split(' · ');
     <!-- Sticky Top Navigation Dock -->
     <header class="sticky top-4 z-30 mb-8 bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
       <div class="flex items-center gap-3">
-        <a href="/#projects" class="flex items-center gap-2 group" data-astro-prefetch="hover">
+        <a href={withBase('/#projects')} class="flex items-center gap-2 group" data-astro-prefetch="hover">
           <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
             AM
           </span>
@@ -56,7 +57,7 @@ const stackPills: string[] = project.stack.split(' · ');
         <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
 
         <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
-          <a href="/#projects" class="hover:text-white transition-colors" data-astro-prefetch="hover">Works</a>
+          <a href={withBase('/#projects')} class="hover:text-white transition-colors" data-astro-prefetch="hover">Works</a>
           <span class="text-slate-600">/</span>
           <span class="text-sky-400 font-medium truncate max-w-[140px] sm:max-w-xs">{project.title}</span>
         </div>
@@ -64,7 +65,7 @@ const stackPills: string[] = project.stack.split(' · ');
 
       <div class="flex items-center gap-2.5">
         <a
-          href="/#projects"
+          href={withBase('/#projects')}
           class="btn-tactile h-8 px-3 rounded-lg border border-[#1F2438] bg-[#171B28] hover:bg-[#1C2132] text-slate-300 hover:text-white font-mono text-xs flex items-center gap-1.5"
           data-astro-prefetch="hover"
         >
@@ -90,7 +91,7 @@ const stackPills: string[] = project.stack.split(' · ');
       <!-- Cover Thumbnail Hero -->
       <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center blueprint-line-bottom">
         <img
-          src={`/${project.coverPath}`}
+          src={withBase(`/${project.coverPath}`)}
           alt={project.title}
           width="1280"
           height="560"
@@ -207,7 +208,7 @@ const stackPills: string[] = project.stack.split(' · ');
                 <!-- Strict McMaster-Carr Uncropped Aspect Ratio Container -->
                 <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center p-2 sm:p-3">
                   <img
-                    src={`/portfolio-assets${print.src}`}
+                    src={withBase(`/portfolio-assets${print.src}`)}
                     alt={print.caption}
                     width="640"
                     height="400"
@@ -253,7 +254,7 @@ const stackPills: string[] = project.stack.split(' · ');
       <span class="crosshair -right-[5px] -bottom-[6px] text-[#3b4468]">+</span>
 
       <a
-        href={`/projects/${prevProject.slug.toLowerCase()}`}
+        href={withBase(`/projects/${prevProject.slug.toLowerCase()}`)}
         data-astro-prefetch="hover"
         class="btn-tactile h-11 px-4 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2.5 w-full sm:w-auto justify-center"
       >
@@ -265,7 +266,7 @@ const stackPills: string[] = project.stack.split(' · ');
       </a>
 
       <a
-        href="/#projects"
+        href={withBase('/#projects')}
         data-astro-prefetch="hover"
         class="font-mono text-xs text-slate-400 hover:text-white py-2 px-3 rounded hover:bg-[#11141E] transition-colors"
       >
@@ -273,7 +274,7 @@ const stackPills: string[] = project.stack.split(' · ');
       </a>
 
       <a
-        href={`/projects/${nextProject.slug.toLowerCase()}`}
+        href={withBase(`/projects/${nextProject.slug.toLowerCase()}`)}
         data-astro-prefetch="hover"
         class="btn-tactile h-11 px-4 rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-500/50 flex items-center gap-2.5 w-full sm:w-auto justify-center text-right"
       >

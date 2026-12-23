@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { withBase } from '../utils/url';
 
 export const GET: APIRoute = async () => {
   const content = `# Ariel Mello — Systems & AI Solutions Engineer
@@ -21,25 +22,25 @@ export const GET: APIRoute = async () => {
 - **AI & Automation**: Semantic RAG Pipelines, Autonomous Multi-Agent Workflows, N8N Pipeline Integrations.
 
 ## Production Case Studies
-1. **SideUp Enterprise** (/projects/sideup)
+1. **SideUp Enterprise** (${withBase('/projects/sideup')})
    - Domain: Fintech, Corporate Benefits & Expense Ledgers
    - Location: London, UK
    - Stack: Node.js, Azure Container Apps, PostgreSQL, Stripe Issuing, Clerk, Microservices
    - Delivered: Multi-tier balance top-up payment cascades, recurring invoice aggregation, virtual card spend controls.
 
-2. **Infleux SaaS** (/projects/infleux)
+2. **Infleux SaaS** (${withBase('/projects/infleux')})
    - Domain: Creator Marketplace & Escrow Platform
    - Location: São Paulo, BR
    - Stack: TypeScript, Node.js, Next.js, React Native, PostgreSQL, Docker
    - Delivered: High-throughput campaign tracking, creator financial ledgers, and cross-platform mobile client.
 
-3. **Pathfinder RAG** (/projects/pathfinder)
+3. **Pathfinder RAG** (${withBase('/projects/pathfinder')})
    - Domain: AI Retrieval & Semantic Search
    - Location: New York, US
    - Stack: Python, OpenAI, Vector DB, FastAPI, React
    - Delivered: High-accuracy academic document retrieval with semantic embeddings and verifiable citation grounding.
 
-4. **Australian Gov CMS** (/projects/upworkcms)
+4. **Australian Gov CMS** (${withBase('/projects/upworkcms')})
    - Domain: Public Sector Component CMS
    - Location: Sydney, AU
    - Stack: Puck CMS, Next.js, React, Tailwind CSS
