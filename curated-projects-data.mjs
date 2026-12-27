@@ -1,4 +1,4 @@
-// Shared curated portfolio case-study dataset (max 4 prints per app/surface: Home + 3 core features).
+// Shared curated portfolio case-study dataset.
 // Internal backoffice/admin tools and redundant auth/settings screens are intentionally excluded
 // to keep recruiter review focused and respect client NDA / confidentiality boundaries.
 
@@ -21,8 +21,6 @@ export const curatedProjects = [
       "Node.js · Azure Container Apps · PostgreSQL · Docker · Microservices · Clerk · Stripe Issuing",
     outcome:
       "Built recurring invoice aggregation, multi-tier balance top-up retries, and virtual card spend controls across multi-region cloud environments.",
-    ndaNote:
-      "Curated to 4 representative screens per product app (Home + 3 core features). Internal backoffice tooling and live client data are excluded to respect confidentiality.",
     coverPath: "portfolio-assets/thumbnails/thumb-sideup.png",
     coverSrc: "/thumbnails/thumb-sideup.png",
     ratingBadgePath: null,
@@ -30,33 +28,33 @@ export const curatedProjects = [
     paragraphs: [
       "SideUp is a corporate employee benefits and expense settlement platform headquartered in London, serving employers across the United Kingdom and international entities. The platform aggregates recurring employee benefit claims, runs automated monthly invoice settlement cycles, and provides workers with instant virtual Visa cards funded directly from employer ledger balances.",
       "On the core platform engineering team, I built and maintained microservices hosted on Azure Container Apps with PostgreSQL databases. The system separates global authentication and onboarding from regional client transaction ledgers. My responsibilities included building the invoice aggregation engine, the top-up payment cascade (combining Stripe auto-debit, credit card retry fallbacks, and manual bank transfers), and strict double-entry ledger reconciliation.",
-      "On the frontend, I worked across the Employer Portal, the Customer Web app, and internal operations tooling (omitted here for confidentiality). The product apps below highlight the core user-facing workflows: billing orchestration, benefit program setup, virtual card controls, and real-time spend reconciliation."
+      "On the frontend, I worked across the Employer Portal, the Customer Web app, and internal operations tooling (omitted here for confidentiality). The product apps below cover the main user workflows: billing orchestration, benefit program setup, virtual card controls, and spend reconciliation."
     ],
     prints: [
-      // App 1: Employer Portal (Web) — 4 curated prints
+      // App 1: Employer Portal (Web) — 8 prints
       {
         src: "/project-prints/sideup-v2/admin-web/01-home.png",
         subsystem: "Employer Portal (Web)",
         category: "employer-web",
         tag: "EMPLOYER WEB · HOME",
         caption:
-          "Home dashboard surfacing wallet balances, active benefit programs, and upcoming billing cycles from aggregated ledger services."
+          "Home dashboard displaying wallet balance, open benefit programs, upcoming invoice status, and recent program activity."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/06-billing-overview.png",
+        src: "/project-prints/sideup-v2/admin-web/02-employees.png",
         subsystem: "Employer Portal (Web)",
         category: "employer-web",
-        tag: "BILLING ENGINE",
+        tag: "WORKFORCE DIRECTORY",
         caption:
-          "Billing overview backed by automated monthly cycle aggregation, shortfall detection, and real-time wallet top-up triggers."
+          "Employee directory with search, bulk editing, CSV export, HR sync triggers, and per-employee enrollment status."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/08-billing-payment-methods.png",
+        src: "/project-prints/sideup-v2/admin-web/04-benefits.png",
         subsystem: "Employer Portal (Web)",
         category: "employer-web",
-        tag: "PAYMENT CASCADE",
+        tag: "PROGRAM ENROLLMENT",
         caption:
-          "Funding-source manager wiring Stripe auto-debit, card fallbacks, and bank transfers into an ordered settlement retry cascade."
+          "Program enrollment table tracking active benefit plans, enrolled headcounts, annual budgets, and schedule status."
       },
       {
         src: "/project-prints/sideup-v2/admin-web/14-benefits-create-program.png",
@@ -64,49 +62,97 @@ export const curatedProjects = [
         category: "employer-web",
         tag: "PROGRAM BUILDER",
         caption:
-          "Multi-step benefit program wizard configuring allowance categories, eligibility rules, and budget caps with server-side validation."
+          "Multi-step benefit program wizard for configuring allowance categories, eligibility rules, and budget caps with server-side validation."
       },
-      // App 2: Customer Web App — 4 curated prints
       {
-        src: "/project-prints/sideup-v2/customer-web/01-home.png",
+        src: "/project-prints/sideup-v2/admin-web/05-benefits-documents.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "EVIDENCE REVIEW",
+        caption:
+          "Document review queue tracking pending eligibility evidence, expense claims, and reimbursements with review-time metrics."
+      },
+      {
+        src: "/project-prints/sideup-v2/admin-web/06-billing-overview.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "BILLING ENGINE",
+        caption:
+          "Billing overview backed by monthly cycle aggregation, shortfall detection, and wallet top-up triggers."
+      },
+      {
+        src: "/project-prints/sideup-v2/admin-web/07-billing-invoices-populated.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "INVOICE LEDGER",
+        caption:
+          "Billing history and invoice ledger showing calendar-service settlement events, overdue balances, and CSV export."
+      },
+      {
+        src: "/project-prints/sideup-v2/admin-web/08-billing-payment-methods.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "PAYMENT CASCADE",
+        caption:
+          "Funding source manager ordering Stripe auto-debit, credit card fallbacks, and bank transfers into a settlement retry cascade."
+      },
+      // App 2: Customer Web App — 6 prints (all showing the left navigation sidebar)
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/01-home.png",
         subsystem: "Customer Web App",
         category: "customer-web",
         tag: "CUSTOMER WEB · HOME",
         caption:
-          "Cardholder home displaying pre-tax allowance balances, recent spend summaries, and peer recognition activity."
+          "Cardholder home showing monthly plan allocation progress, free balance, benefit selection prompt, and recent activity."
       },
       {
-        src: "/project-prints/sideup-v2/customer-web/02-cards.png",
+        src: "/project-prints/sideup-v2/customer-web-sidebar/02-benefits-catalog.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "BENEFIT CATALOG",
+        caption:
+          "Benefits catalog filtering in-plan, available, and unoffered allowances across pre-tax and lifestyle categories."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/03-benefits-ledger.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "ALLOWANCE LEDGER",
+        caption:
+          "Employee allowance ledger displaying per-benefit balances alongside eligible and ineligible expense guidelines."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/04-lifestyle-pool.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "LIFESTYLE POOL",
+        caption:
+          "Lifestyle flex pool setup letting employees adjust and allocate their shared budget across approved spending categories."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/05-cards.png",
         subsystem: "Customer Web App",
         category: "customer-web",
         tag: "STRIPE ISSUING",
         caption:
-          "Digital wallet integrated with Stripe Issuing for virtual Visa card provisioning, status controls, and spend disclosures."
+          "Virtual Visa card management powered by Stripe Issuing with instant card freeze, detail reveal, and new card provisioning."
       },
       {
-        src: "/project-prints/sideup-v2/customer-web/04-activity.png",
+        src: "/project-prints/sideup-v2/customer-web-sidebar/06-activity.png",
         subsystem: "Customer Web App",
         category: "customer-web",
-        tag: "SPEND LEDGER",
+        tag: "SPEND ACTIVITY",
         caption:
-          "Live transaction feed with merchant search, category matching, and receipt verification alerts synced from authorization webhooks."
+          "Card activity view with merchant search, status and date filters, reimbursement access, and statement downloads."
       },
-      {
-        src: "/project-prints/sideup-v2/customer-web/06-benefits.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "ALLOWANCES",
-        caption:
-          "Enrolled benefits view breaking down active employer-funded categories, remaining limits, and claim rules."
-      },
-      // App 3: Customer Mobile App (Android / React Native) — 4 curated prints
+      // App 3: Customer Mobile (Android) — 5 prints
       {
         src: "/project-prints/sideup-v2/customer-mobile/01-mobile-home.png",
         subsystem: "Customer Mobile (Android)",
         category: "employee-mobile",
         tag: "ANDROID · LIFESTYLE CARD",
         caption:
-          "Cardholder mobile home showcasing real-time flexible allowance balance, wallet actions, and expense breakdown."
+          "Cardholder mobile home showing total benefits balance, upcoming cycle date, free balance, and reimbursement prompts."
       },
       {
         src: "/project-prints/sideup-v2/customer-mobile/02-mobile-benefits.png",
@@ -114,7 +160,7 @@ export const curatedProjects = [
         category: "employee-mobile",
         tag: "ALLOWANCE BADGES",
         caption:
-          "Enrolled benefits summary strip displaying active allowance badges, status indicators, and cycle limits."
+          "Benefits screen listing active wallet cards, benefit category badges, and spending guidelines."
       },
       {
         src: "/project-prints/sideup-v2/customer-mobile/03-mobile-guidelines.png",
@@ -122,7 +168,7 @@ export const curatedProjects = [
         category: "employee-mobile",
         tag: "POLICY GUIDELINES",
         caption:
-          "Category guidelines view breaking down qualifying merchant MCCs and expense eligibility rules."
+          "Category guidelines view detailing eligible and ineligible merchant rules across lifestyle spending categories."
       },
       {
         src: "/project-prints/sideup-v2/customer-mobile/04-mobile-setup.png",
@@ -130,7 +176,15 @@ export const curatedProjects = [
         category: "employee-mobile",
         tag: "LIFESTYLE ALLOCATION",
         caption:
-          "Flexible benefit setup allowing employees to allocate corporate funds across tailored lifestyle pools."
+          "Mobile lifestyle setup screen displaying flexible pool status, budget adjustments, and eligibility proof requirements."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-mobile/05-mobile-card.png",
+        subsystem: "Customer Mobile (Android)",
+        category: "employee-mobile",
+        tag: "VIRTUAL VISA CARD",
+        caption:
+          "Android virtual Visa card view with active status badge, expiry and CVC fields, freeze toggle, and detail reveal."
       }
     ],
     categoryDefs: [
@@ -168,8 +222,6 @@ export const curatedProjects = [
     stack: "React Native · FeathersJS · MongoDB · React-Admin · WebSockets · Node.js",
     outcome:
       "Built and maintained 6 connected production apps serving thousands of creators with live story tracking and automated tax invoice payouts.",
-    ndaNote:
-      "Curated to 3–4 representative screens per product app (Home + core workflows). Internal admin CRM screens are omitted to respect client and creator privacy.",
     coverPath: "portfolio-assets/thumbnails/thumb-infleux.png",
     coverSrc: "/thumbnails/thumb-infleux.png",
     ratingBadgePath: null,
@@ -205,7 +257,16 @@ export const curatedProjects = [
         caption:
           "Live campaign monitor linking posted Instagram stories and tracked referral links directly to brand spend."
       },
-      // App 2: Creator Mobile App (React Native) — 3 prints (all available)
+      // App 2: Influencer Web Portal — 1 print
+      {
+        src: "/project-prints/infleux/influencer-web/4.%20web%20desktop%20-%20influencer%20dashboard.png",
+        subsystem: "Influencer Web Portal",
+        category: "creator-web",
+        tag: "CREATOR WEB · HOME",
+        caption:
+          "Desktop creator portal tracking multi-currency USD and BRL earnings, active story countdown timers, and the Member-Get-Member referral network."
+      },
+      // App 3: Creator Mobile App (React Native) — 3 prints (all available)
       {
         src: "/project-prints/infleux/app-loja/1.home.png",
         subsystem: "Creator Mobile App",
@@ -230,7 +291,7 @@ export const curatedProjects = [
         caption:
           "Campaign briefing view bundling creative deliverables, talking points, and instant tracked participation links."
       },
-      // App 3: Agencies & Assessors — 4 curated prints
+      // App 4: Agencies & Assessors — 5 prints
       {
         src: "/project-prints/infleux/agencies/1.%20asessor%20app%20web%20-%20list%20your%20influencers.png",
         subsystem: "Agencies & Assessors",
@@ -256,6 +317,14 @@ export const curatedProjects = [
           "Briefing and story verification panel tracking posted deliverables linked to each campaign."
       },
       {
+        src: "/project-prints/infleux/agencies/2.%20mobile%20app%20assessor%20flow%20list%20asessor.png",
+        subsystem: "Agencies & Assessors",
+        category: "agencies",
+        tag: "AGENCY AUDIT LOG",
+        caption:
+          "Mobile assessor management view displaying active agency authorization, permission scope, revocation controls, and historical approval audit records."
+      },
+      {
         src: "/project-prints/infleux/agencies/3.%20mobile%20app%20asessor%20approve.png",
         subsystem: "Agencies & Assessors",
         category: "agencies",
@@ -263,9 +332,9 @@ export const curatedProjects = [
         caption:
           "Mobile assessor approval flow validating submissions and triggering push notifications to creators."
       },
-      // App 4: Invoicing & Accountant Portal (NFs) — 4 curated prints
+      // App 5: Invoicing & NFs Portal — 4 prints
       {
-        src: "/project-prints/infleux/nfs/1.%20web%20mobile%20influencer%20view%20-%20home.png",
+        src: "/project-prints/infleux/nfs/3.%20web%20mobile%20accountant%20view%20-%20home.png",
         subsystem: "Invoicing & NFs Portal",
         category: "invoicing",
         tag: "INVOICING · HOME",
@@ -281,28 +350,39 @@ export const curatedProjects = [
           "Pending invoice detail view summarizing campaign payout values and fiscal billing data before issuance."
       },
       {
-        src: "/project-prints/infleux/nfs/3.%20web%20mobile%20accountant%20view%20-%20home.png",
+        src: "/project-prints/infleux/nfs/4.%20how%20to%20register%20accounts%20and%20link%20to%20your%20influencer%20account.png.png",
         subsystem: "Invoicing & NFs Portal",
         category: "invoicing",
-        tag: "ACCOUNTANT HOME",
+        tag: "ACCOUNTANT DELEGATION",
         caption:
-          "Dedicated accountant dashboard for managing tax invoice uploads across multiple linked creator accounts."
+          "Four-step email invitation modal allowing creators to register and link a certified accountant to handle their tax invoices."
       },
       {
         src: "/project-prints/infleux/nfs/5.%20how%20to%20add%20an%20accountant.png",
         subsystem: "Invoicing & NFs Portal",
         category: "invoicing",
-        tag: "DELEGATION FLOW",
+        tag: "NF SUBMISSION FLOW",
         caption:
-          "Email invitation workflow letting creators delegate fiscal compliance directly to certified accountants."
+          "Four-step tax invoice (NF) submission workflow guiding creators from app sign-in through fiscal document upload."
+      },
+      // App 6: Story Curatorship (Admin) — 1 print
+      {
+        src: "/project-prints/infleux/admin%20app/1.%20influencers-stories-curatorship-system.png",
+        subsystem: "Story Curatorship (Admin)",
+        category: "curatorship",
+        tag: "STORY CURATORSHIP",
+        caption:
+          "Internal Instagram Story moderation modal with embedded story previews, a sensitive-content toggle, and campaign and general compliance rule checklists."
       }
     ],
     categoryDefs: [
       { id: "all", label: "All Apps" },
       { id: "advertisers", label: "Advertisers" },
+      { id: "creator-web", label: "Creator Web" },
       { id: "creator-app", label: "Creator Mobile" },
       { id: "agencies", label: "Agencies" },
-      { id: "invoicing", label: "Invoicing (NFs)" }
+      { id: "invoicing", label: "Invoicing (NFs)" },
+      { id: "curatorship", label: "Curatorship" }
     ],
     prev: {
       title: "SideUp Enterprise",
@@ -333,8 +413,6 @@ export const curatedProjects = [
     stack: "LangChain · Pinecone · OpenAI · FastAPI · Next.js · React",
     outcome:
       "Built the retrieval pipeline matching student psychometric results against university programs and salary data, closing the contract with a 5.0-star Upwork review.",
-    ndaNote:
-      "Curated to 4 representative screens per viewport (Desktop Web + Mobile Web: Home + 3 core AI workflows).",
     coverPath: "portfolio-assets/project-prints/pathfinder/00-cover.png",
     coverSrc: "/project-prints/pathfinder/00-cover.png",
     ratingBadgePath: "portfolio-assets/thumbnails/thumb-upwork-review.png",
@@ -445,8 +523,6 @@ export const curatedProjects = [
     stack: "Puck CMS · Next.js · React · TypeScript · Radix UI · Tailwind CSS · WCAG 2.1 AA",
     outcome:
       "Gave non-technical editorial teams a drag-and-drop canvas to publish policy consultation pages without touching code; closed with a 5.0-star Upwork review.",
-    ndaNote:
-      "Curated to 4 representative screens per surface (Puck Visual Editor + Public Consultation Portal).",
     coverPath: "portfolio-assets/thumbnails/thumb-upwork-cms.png",
     coverSrc: "/thumbnails/thumb-upwork-cms.png",
     ratingBadgePath: "portfolio-assets/thumbnails/thumb-upwork-review.png",

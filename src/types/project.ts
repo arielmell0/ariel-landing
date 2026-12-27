@@ -21,7 +21,6 @@ export interface CuratedProject {
   role: string;
   stack: string;
   outcome: string;
-  ndaNote: string;
   coverPath: string;
   coverSrc: string;
   ratingBadgePath?: string | null;

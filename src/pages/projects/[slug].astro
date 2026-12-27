@@ -89,7 +89,17 @@ const stackPills: string[] = project.stack.split(' · ');
       <span class="crosshair -right-[5px] -top-[6px]">+</span>
 
       <!-- Cover Thumbnail Hero -->
-      <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center blueprint-line-bottom">
+      <button
+        type="button"
+        data-lightbox-trigger
+        data-lightbox-src={withBase(`/${project.coverPath}`)}
+        data-lightbox-alt={project.title}
+        data-lightbox-subsystem={project.badgeTitle}
+        data-lightbox-tag={project.badgeCategory}
+        data-lightbox-caption={project.subtitle}
+        aria-label={`Inspect ${project.title} cover image`}
+        class="group relative w-full aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-slate-950 border-0 border-b border-[#1F2438] p-0 flex items-center justify-center blueprint-line-bottom cursor-zoom-in focus-visible:outline-offset-[-2px] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+      >
         <img
           src={withBase(`/${project.coverPath}`)}
           alt={project.title}
@@ -98,14 +108,25 @@ const stackPills: string[] = project.stack.split(' · ');
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="max-h-full max-w-full object-contain"
+          class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
         />
-        <div class="absolute bottom-3 left-3 z-10">
+        <span class="absolute bottom-3 left-3 z-10 pointer-events-none">
           <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider px-3 py-1 rounded-full border border-sky-500/40 bg-sky-950/80 text-sky-300 backdrop-blur-md">
             {project.badgeTitle} · {project.badgeCategory}
           </span>
-        </div>
-      </div>
+        </span>
+        <span
+          aria-hidden="true"
+          class="absolute top-3 right-3 z-10 pointer-events-none inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#1F2438] bg-[#0C0E17]/85 text-slate-300 opacity-75 group-hover:opacity-100 group-hover:border-sky-400/60 group-hover:text-sky-400 group-focus-visible:opacity-100 group-focus-visible:text-sky-400 transition-all backdrop-blur-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h6v6" />
+            <path d="M9 21H3v-6" />
+            <path d="M21 3l-7 7" />
+            <path d="M3 21l7-7" />
+          </svg>
+        </span>
+      </button>
 
       <!-- Case Study Title & Subtitle Header -->
       <header class="p-6 sm:p-8 border-b border-[#1F2438] bg-[#111626] blueprint-line-bottom">
@@ -204,9 +225,19 @@ const stackPills: string[] = project.stack.split(' · ');
           <!-- 2-Column Screens Grid -->
           <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0C0E17]">
             {prints.map((print: ProjectPrint) => (
-              <div class="rounded-xl border border-[#242C44] bg-[#121626] overflow-hidden flex flex-col justify-between group shadow-lg">
+              <div class="rounded-xl border border-[#242C44] bg-[#121626] overflow-hidden flex flex-col justify-between group shadow-lg hover:border-sky-500/40 transition-colors">
                 <!-- Strict McMaster-Carr Uncropped Aspect Ratio Container -->
-                <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[#1F2438] flex items-center justify-center p-2 sm:p-3">
+                <button
+                  type="button"
+                  data-lightbox-trigger
+                  data-lightbox-src={withBase(`/portfolio-assets${print.src}`)}
+                  data-lightbox-alt={print.caption}
+                  data-lightbox-subsystem={subsystem}
+                  data-lightbox-tag={print.tag ?? ''}
+                  data-lightbox-caption={print.caption}
+                  aria-label={`Inspect ${subsystem}${print.tag ? ` (${print.tag})` : ''}: ${print.caption}`}
+                  class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-0 border-b border-[#1F2438] flex items-center justify-center p-2 sm:p-3 cursor-zoom-in text-left focus-visible:outline-offset-[-2px] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                >
                   <img
                     src={withBase(`/portfolio-assets${print.src}`)}
                     alt={print.caption}
@@ -220,12 +251,25 @@ const stackPills: string[] = project.stack.split(' · ');
                   <span class="crosshair top-2 right-2 text-[#3b4468]">+</span>
                   <span class="crosshair bottom-2 left-2 text-[#3b4468]">+</span>
                   <span class="crosshair bottom-2 right-2 text-[#3b4468]">+</span>
-                  <div class="absolute top-2.5 right-2.5">
-                    <span class="font-mono text-[10px] text-slate-300 bg-[#0C0E15]/90 border border-[#1F2438] px-2 py-0.5 rounded">
-                      {print.tag}
+                  {print.tag && (
+                    <span class="absolute top-2.5 right-2.5 z-10 pointer-events-none">
+                      <span class="font-mono text-[10px] text-slate-300 bg-[#0C0E15]/90 border border-[#1F2438] px-2 py-0.5 rounded">
+                        {print.tag}
+                      </span>
                     </span>
-                  </div>
-                </div>
+                  )}
+                  <span
+                    aria-hidden="true"
+                    class="absolute bottom-3 right-3 z-10 pointer-events-none inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#1F2438] bg-[#0C0E17]/90 text-slate-300 opacity-75 group-hover:opacity-100 group-hover:border-sky-400/60 group-hover:text-sky-400 group-focus-visible:opacity-100 group-focus-visible:text-sky-400 transition-all backdrop-blur-sm"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="M21 3l-7 7" />
+                      <path d="M3 21l7-7" />
+                    </svg>
+                  </span>
+                </button>
                 <div class="p-4">
                   <p class="text-xs text-slate-300 font-mono leading-relaxed">
                     {print.caption}
@@ -236,12 +280,6 @@ const stackPills: string[] = project.stack.split(' · ');
           </div>
         </div>
       ))}
-
-      <!-- NDA & Confidentiality Notice -->
-      <div class="p-4 border-t border-[#1F2438] bg-[#0E111C] text-xs font-mono text-slate-400 flex items-center gap-3">
-        <span class="text-sky-400">🔒</span>
-        <span>{project.ndaNote}</span>
-      </div>
     </section>
 
     <!-- Kauã Dev Full-Bleed Diagonal Stripe Band -->
@@ -286,4 +324,359 @@ const stackPills: string[] = project.stack.split(' · ');
       </a>
     </footer>
   </div>
+
+  <!-- Full-Screen Blueprint Image Lightbox Modal -->
+  <div
+    id="project-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden flex-col justify-between bg-[#05070D]/95 backdrop-blur-md p-3 sm:p-5 overflow-y-auto"
+  >
+    <!-- Header Metadata Bar -->
+    <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 px-3 py-2 rounded-xl border border-[#1F2438] bg-[#0C0E17]/95">
+      <div class="flex items-center gap-2.5 min-w-0 font-mono text-xs">
+        <span id="lightbox-counter" class="shrink-0 text-sky-400 font-semibold tabular-nums">1 / 1</span>
+        <span class="h-3.5 w-px bg-[#1F2438] shrink-0" aria-hidden="true"></span>
+        <span id="lightbox-subsystem" class="text-slate-200 font-medium truncate"></span>
+        <span id="lightbox-tag" class="hidden shrink-0 text-[10px] uppercase tracking-wider text-sky-300 bg-sky-950/60 border border-sky-500/30 px-2 py-0.5 rounded"></span>
+      </div>
+
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close image viewer"
+        class="shrink-0 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-[#1F2438] bg-[#11141E] text-slate-300 hover:text-white hover:border-sky-400/60 hover:bg-[#171B28] transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Centered High-Resolution Image Stage -->
+    <div id="lightbox-stage" class="relative flex-1 min-h-0 w-full max-w-7xl mx-auto flex items-center justify-center my-2 sm:my-3">
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="Previous image"
+        class="absolute left-1 sm:left-2 z-10 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-[#1F2438] bg-[#0C0E17]/90 text-slate-300 hover:text-sky-400 hover:border-sky-400/60 hover:bg-[#11141E] transition-colors backdrop-blur-sm cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <img
+        id="lightbox-img"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E"
+        alt=""
+        width="1280"
+        height="800"
+        loading="eager"
+        decoding="async"
+        class="max-w-[94vw] max-h-[82vh] w-auto h-auto object-contain rounded-lg border border-[#1F2438] bg-slate-950 shadow-2xl"
+      />
+
+      <div id="lightbox-fallback" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+        <span class="font-mono text-xs text-slate-400 bg-[#0C0E17]/90 border border-[#1F2438] px-3 py-1.5 rounded-md">
+          Preview image unavailable
+        </span>
+      </div>
+
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="Next image"
+        class="absolute right-1 sm:right-2 z-10 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-[#1F2438] bg-[#0C0E17]/90 text-slate-300 hover:text-sky-400 hover:border-sky-400/60 hover:bg-[#11141E] transition-colors backdrop-blur-sm cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Footer Caption Bar -->
+    <div class="w-full max-w-4xl mx-auto px-4 py-2.5 rounded-xl border border-[#1F2438] bg-[#0C0E17]/95 flex items-center justify-between gap-3">
+      <p id="lightbox-caption" class="font-mono text-xs text-slate-300 leading-relaxed"></p>
+      <span id="lightbox-tag-mobile" class="sm:hidden shrink-0 font-mono text-[10px] uppercase tracking-wider text-sky-300 bg-sky-950/60 border border-sky-500/30 px-2 py-0.5 rounded"></span>
+    </div>
+  </div>
+
+  <style>
+    [data-lightbox-trigger]:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: -2px;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var EMPTY_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
+
+      function getModalElements() {
+        var modal = document.getElementById('project-lightbox');
+        if (!modal) return null;
+        return {
+          modal: modal,
+          stage: document.getElementById('lightbox-stage'),
+          img: document.getElementById('lightbox-img'),
+          fallback: document.getElementById('lightbox-fallback'),
+          counter: document.getElementById('lightbox-counter'),
+          subsystem: document.getElementById('lightbox-subsystem'),
+          tag: document.getElementById('lightbox-tag'),
+          tagMobile: document.getElementById('lightbox-tag-mobile'),
+          caption: document.getElementById('lightbox-caption'),
+          closeBtn: document.getElementById('lightbox-close'),
+          prevBtn: document.getElementById('lightbox-prev'),
+          nextBtn: document.getElementById('lightbox-next'),
+        };
+      }
+
+      function getTriggers() {
+        return Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-trigger]'));
+      }
+
+      function setBackgroundInert(isInert) {
+        var targets = [
+          document.getElementById('top'),
+          document.querySelector('nav[aria-label="Page Sections"]'),
+        ];
+        for (var i = 0; i < targets.length; i++) {
+          var el = targets[i];
+          if (!el) continue;
+          if (isInert) {
+            el.setAttribute('inert', '');
+            el.setAttribute('aria-hidden', 'true');
+          } else {
+            el.removeAttribute('inert');
+            el.removeAttribute('aria-hidden');
+          }
+        }
+      }
+
+      var state = window.__projectLightboxState || {
+        isOpen: false,
+        index: 0,
+        prevOverflow: '',
+        lastFocus: null,
+      };
+      window.__projectLightboxState = state;
+
+      function applyFallbackImage(els, alt) {
+        if (!els || !els.img) return;
+        els.img.onerror = null;
+        els.img.src = EMPTY_IMG;
+        els.img.alt = alt ? alt + ' (unavailable)' : 'Image unavailable';
+        els.img.dataset.fallback = 'true';
+        if (els.fallback) {
+          els.fallback.classList.remove('hidden');
+        }
+      }
+
+      function renderSlide(index) {
+        var els = getModalElements();
+        var triggers = getTriggers();
+        if (!els || !triggers.length) return;
+
+        var total = triggers.length;
+        var nextIndex = ((index % total) + total) % total;
+        var trigger = triggers[nextIndex];
+        state.index = nextIndex;
+
+        var src = (trigger.getAttribute('data-lightbox-src') || '').trim();
+        var alt = trigger.getAttribute('data-lightbox-alt') || '';
+        var subsystem = trigger.getAttribute('data-lightbox-subsystem') || '';
+        var tag = trigger.getAttribute('data-lightbox-tag') || '';
+        var caption = trigger.getAttribute('data-lightbox-caption') || '';
+
+        if (els.img) {
+          if (!src) {
+            applyFallbackImage(els, alt);
+          } else {
+            delete els.img.dataset.fallback;
+            if (els.fallback) {
+              els.fallback.classList.add('hidden');
+            }
+            els.img.onerror = function () {
+              if (els.img.getAttribute('src') === EMPTY_IMG) return;
+              applyFallbackImage(els, alt);
+            };
+            els.img.src = src;
+            els.img.alt = alt;
+          }
+        }
+        if (els.prevBtn) {
+          els.prevBtn.classList.toggle('hidden', total <= 1);
+        }
+        if (els.nextBtn) {
+          els.nextBtn.classList.toggle('hidden', total <= 1);
+        }
+        if (els.counter) {
+          els.counter.textContent = (nextIndex + 1) + ' / ' + total;
+        }
+        if (els.subsystem) {
+          els.subsystem.textContent = subsystem;
+        }
+        if (els.caption) {
+          els.caption.textContent = caption;
+        }
+        if (els.tag) {
+          els.tag.textContent = tag;
+          els.tag.classList.toggle('sm:inline-flex', Boolean(tag));
+        }
+        if (els.tagMobile) {
+          els.tagMobile.textContent = tag;
+          els.tagMobile.classList.toggle('hidden', !tag);
+        }
+      }
+
+      function openLightbox(trigger) {
+        var els = getModalElements();
+        var triggers = getTriggers();
+        if (!els || !triggers.length) return;
+
+        var idx = triggers.indexOf(trigger);
+        if (idx === -1) idx = 0;
+
+        if (!state.isOpen) {
+          state.prevOverflow = document.body.style.overflow;
+          state.lastFocus = document.activeElement;
+          document.body.style.overflow = 'hidden';
+          state.isOpen = true;
+        }
+
+        renderSlide(idx);
+        setBackgroundInert(true);
+        els.modal.classList.remove('hidden');
+        els.modal.classList.add('flex');
+        els.modal.setAttribute('aria-hidden', 'false');
+
+        if (els.closeBtn) {
+          els.closeBtn.focus();
+        }
+      }
+
+      function closeLightbox(restoreFocus) {
+        var els = getModalElements();
+        setBackgroundInert(false);
+        if (els) {
+          els.modal.classList.add('hidden');
+          els.modal.classList.remove('flex');
+          els.modal.setAttribute('aria-hidden', 'true');
+          if (els.img) {
+            els.img.onerror = null;
+            els.img.src = EMPTY_IMG;
+            els.img.alt = '';
+            delete els.img.dataset.fallback;
+          }
+          if (els.fallback) {
+            els.fallback.classList.add('hidden');
+          }
+        }
+
+        if (state.isOpen) {
+          document.body.style.overflow = state.prevOverflow;
+          state.isOpen = false;
+        }
+
+        if (restoreFocus && state.lastFocus && typeof state.lastFocus.focus === 'function' && document.contains(state.lastFocus)) {
+          state.lastFocus.focus();
+        }
+        state.lastFocus = null;
+      }
+
+      function initPageLightbox() {
+        var modal = document.getElementById('project-lightbox');
+        if (!modal || modal.dataset.lightboxReady === 'true') return;
+        modal.dataset.lightboxReady = 'true';
+        if (state.isOpen) {
+          closeLightbox(false);
+        }
+      }
+
+      if (!window.__projectLightboxInit) {
+        window.__projectLightboxInit = true;
+
+        document.addEventListener('click', function (e) {
+          var trigger = e.target.closest('[data-lightbox-trigger]');
+          if (trigger) {
+            e.preventDefault();
+            openLightbox(trigger);
+            return;
+          }
+
+          if (!state.isOpen) return;
+
+          if (e.target.closest('#lightbox-close')) {
+            closeLightbox(true);
+            return;
+          }
+
+          if (e.target.closest('#lightbox-prev')) {
+            if (getTriggers().length > 1) renderSlide(state.index - 1);
+            return;
+          }
+
+          if (e.target.closest('#lightbox-next')) {
+            if (getTriggers().length > 1) renderSlide(state.index + 1);
+            return;
+          }
+
+          var els = getModalElements();
+          if (els && (e.target === els.modal || e.target === els.stage)) {
+            closeLightbox(true);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (!state.isOpen) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLightbox(true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (getTriggers().length > 1) renderSlide(state.index - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (getTriggers().length > 1) renderSlide(state.index + 1);
+          } else if (e.key === 'Tab') {
+            var els = getModalElements();
+            if (!els) return;
+            var focusables = [els.closeBtn, els.prevBtn, els.nextBtn].filter(function (btn) {
+              return btn && !btn.classList.contains('hidden') && !btn.hasAttribute('disabled') && btn.offsetParent !== null;
+            });
+            if (!focusables.length) {
+              e.preventDefault();
+              return;
+            }
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            var active = document.activeElement;
+            if (e.shiftKey) {
+              if (active === first || focusables.indexOf(active) === -1) {
+                e.preventDefault();
+                last.focus();
+              }
+            } else {
+              if (active === last || focusables.indexOf(active) === -1) {
+                e.preventDefault();
+                first.focus();
+              }
+            }
+          }
+        });
+
+        document.addEventListener('astro:before-swap', function () {
+          closeLightbox(false);
+        });
+
+        document.addEventListener('astro:page-load', initPageLightbox);
+      }
+
+      initPageLightbox();
+    })();
+  </script>
 </BaseLayout>
