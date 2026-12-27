@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { withBase } from '../utils/url';
 
 export const GET: APIRoute = async ({ site }) => {
-  const sitemapUrl = new URL(withBase('/sitemap.xml'), site ?? 'https://arielmell0.github.io').href;
+  const sitemapUrl = new URL(withBase('/sitemap.xml'), site ?? 'https://arielom.tech').href;
   const robots = `User-agent: *
 Allow: /
 

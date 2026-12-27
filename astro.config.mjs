@@ -3,8 +3,7 @@ import tailwind from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://arielmell0.github.io',
-  base: '/ariel-landing',
+  site: 'https://arielom.tech',
   prefetch: {
     defaultStrategy: 'hover',
   },
