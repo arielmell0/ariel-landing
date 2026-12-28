@@ -96,7 +96,7 @@ export const curatedProjects = [
         caption:
           "Funding source manager ordering Stripe auto-debit, credit card fallbacks, and bank transfers into a settlement retry cascade."
       },
-      // App 2: Customer Web App — 6 prints (all showing the left navigation sidebar)
+      // App 2: Customer Web App — 4 uniform Light Mode prints (all with left navigation sidebar)
       {
         src: "/project-prints/sideup-v2/customer-web-sidebar/01-home.png",
         subsystem: "Customer Web App",
@@ -112,22 +112,6 @@ export const curatedProjects = [
         tag: "BENEFIT CATALOG",
         caption:
           "Benefits catalog filtering in-plan, available, and unoffered allowances across pre-tax and lifestyle categories."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-web-sidebar/03-benefits-ledger.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "ALLOWANCE LEDGER",
-        caption:
-          "Employee allowance ledger displaying per-benefit balances alongside eligible and ineligible expense guidelines."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-web-sidebar/04-lifestyle-pool.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "LIFESTYLE POOL",
-        caption:
-          "Lifestyle flex pool setup letting employees adjust and allocate their shared budget across approved spending categories."
       },
       {
         src: "/project-prints/sideup-v2/customer-web-sidebar/05-cards.png",
