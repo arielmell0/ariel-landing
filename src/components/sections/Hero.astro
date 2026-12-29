@@ -4,31 +4,37 @@
 import { withBase } from '../../utils/url';
 ---
 
-<header class="sticky top-4 z-30 mb-8 bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
-  <div class="flex items-center gap-4">
-    <a href={withBase('/#top')} class="flex items-center gap-2 group" data-astro-prefetch="hover">
-      <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
-        AM
-      </span>
+<header class="sticky top-4 z-30 mb-8 w-full bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xl">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <a href={withBase('/#top')} class="flex items-center gap-2 group shrink-0" data-astro-prefetch="hover">
+      <img
+        src={withBase('/portfolio-assets/mermaid-sticker.png')}
+        alt="Ariel Mello"
+        width="36"
+        height="36"
+        loading="eager"
+        decoding="async"
+        class="h-9 w-9 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+      />
       <span class="font-mono text-xs text-slate-300 tracking-tight hidden sm:inline whitespace-nowrap">Ariel Mello</span>
     </a>
 
-    <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
+    <div class="h-4 w-px bg-[#1F2438] hidden lg:block shrink-0"></div>
 
-    <nav class="hidden lg:flex items-center gap-1 font-mono text-xs text-slate-400">
-      <a href={withBase('/#projects')} data-top-nav-link="projects" class="px-2.5 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
-      <a href={withBase('/#experience')} data-top-nav-link="experience" class="px-2.5 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
-      <a href={withBase('/#craft')} data-top-nav-link="craft" class="px-2.5 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
-      <a href={withBase('/#books')} data-top-nav-link="books" class="px-2.5 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
-      <a href={withBase('/#workspace')} data-top-nav-link="workspace" class="px-2.5 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
-      <a href={withBase('/#contact')} data-top-nav-link="contact" class="px-2.5 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Contact</a>
+    <nav class="hidden lg:flex items-center gap-0.5 font-mono text-[11px] text-slate-400">
+      <a href={withBase('/#projects')} data-top-nav-link="projects" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
+      <a href={withBase('/#experience')} data-top-nav-link="experience" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
+      <a href={withBase('/#craft')} data-top-nav-link="craft" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
+      <a href={withBase('/#books')} data-top-nav-link="books" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
+      <a href={withBase('/#workspace')} data-top-nav-link="workspace" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
+      <a href={withBase('/#contact')} data-top-nav-link="contact" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Contact</a>
     </nav>
   </div>
 
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2 shrink-0">
     <!-- Live Availability Status Pill -->
-    <div class="flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px] whitespace-nowrap">
-      <span class="relative flex h-2 w-2">
+    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px] whitespace-nowrap">
+      <span class="relative flex h-2 w-2 shrink-0">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
       </span>
@@ -37,7 +43,7 @@ import { withBase } from '../../utils/url';
     </div>
 
     <!-- Contact Action -->
-    <a href="mailto:arielmell0@gmail.com" class="btn-tactile rounded-full bg-slate-100 text-slate-950 px-3.5 py-1 font-sans text-xs font-semibold hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+    <a href="mailto:arielmell0@gmail.com" class="btn-tactile rounded-full bg-slate-100 text-slate-950 px-3 py-1 font-sans text-xs font-semibold hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] whitespace-nowrap shrink-0">
       <span>Contact</span>
       <svg class="w-3 h-3 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
     </a>

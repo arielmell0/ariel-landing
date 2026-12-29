@@ -45,25 +45,31 @@ const stackPills: string[] = project.stack.split(' · ');
   <!-- Continuous Linear Blueprint Spec-Sheet Container -->
   <div id="top" class="relative z-[2] px-4 sm:px-6 pt-6 pb-20 max-w-4xl mx-auto">
     <!-- Sticky Top Navigation Dock -->
-    <header class="sticky top-4 z-30 mb-8 bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
-      <div class="flex items-center gap-3">
-        <a href={withBase('/#projects')} class="flex items-center gap-2 group" data-astro-prefetch="hover">
-          <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
-            AM
-          </span>
+    <header class="sticky top-4 z-30 mb-8 w-full bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xl">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href={withBase('/#projects')} class="flex items-center gap-2 group shrink-0" data-astro-prefetch="hover">
+          <img
+            src={withBase('/portfolio-assets/mermaid-sticker.png')}
+            alt="Ariel Mello"
+            width="36"
+            height="36"
+            loading="eager"
+            decoding="async"
+            class="h-9 w-9 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+          />
           <span class="font-mono text-xs text-slate-300 tracking-tight hidden sm:inline whitespace-nowrap">Ariel Mello</span>
         </a>
 
-        <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
+        <div class="h-4 w-px bg-[#1F2438] hidden sm:block shrink-0"></div>
 
-        <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
-          <a href={withBase('/#projects')} class="hover:text-white transition-colors" data-astro-prefetch="hover">Works</a>
+        <div class="flex items-center gap-2 font-mono text-xs text-slate-400 min-w-0">
+          <a href={withBase('/#projects')} class="hover:text-white transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
           <span class="text-slate-600">/</span>
           <span class="text-sky-400 font-medium truncate max-w-[140px] sm:max-w-xs">{project.title}</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2 shrink-0">
         <a
           href={withBase('/#projects')}
           class="btn-tactile h-8 px-3 rounded-lg border border-[#1F2438] bg-[#171B28] hover:bg-[#1C2132] text-slate-300 hover:text-white font-mono text-xs flex items-center gap-1.5"
