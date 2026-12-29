@@ -10,24 +10,24 @@ import { withBase } from '../../utils/url';
       <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-[#11141E] border border-[#1F2438] text-sky-400 font-mono font-bold text-xs group-hover:border-sky-500 transition-colors">
         AM
       </span>
-      <span class="font-mono text-xs text-slate-300 tracking-tight hidden sm:inline">ariel.mello<span class="text-sky-500">_</span></span>
+      <span class="font-mono text-xs text-slate-300 tracking-tight hidden sm:inline whitespace-nowrap">Ariel Mello</span>
     </a>
 
     <div class="h-4 w-px bg-[#1F2438] hidden sm:block"></div>
 
     <nav class="hidden lg:flex items-center gap-1 font-mono text-xs text-slate-400">
-      <a href={withBase('/#projects')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Works</a>
-      <a href={withBase('/#experience')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Experience</a>
-      <a href={withBase('/#craft')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Craft & AI</a>
-      <a href={withBase('/#books')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Bookshelf</a>
-      <a href={withBase('/#workspace')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Setup</a>
-      <a href={withBase('/#contact')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors" data-astro-prefetch="hover">Contact</a>
+      <a href={withBase('/#projects')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
+      <a href={withBase('/#experience')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
+      <a href={withBase('/#craft')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
+      <a href={withBase('/#books')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
+      <a href={withBase('/#workspace')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
+      <a href={withBase('/#contact')} class="px-2.5 py-1 rounded hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Contact</a>
     </nav>
   </div>
 
   <div class="flex items-center gap-3">
     <!-- Live Availability Status Pill -->
-    <div class="flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px]">
+    <div class="flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px] whitespace-nowrap">
       <span class="relative flex h-2 w-2">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -74,7 +74,13 @@ import { withBase } from '../../utils/url';
     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-center gap-3">
       <div class="flex items-baseline gap-2.5 flex-wrap">
         <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-white tracking-tight">Ariel Mello</h1>
-        <span class="font-mono text-xs text-sky-300 bg-sky-950/60 px-2.5 py-0.5 rounded border border-sky-800/60">@arielmell0</span>
+        <a
+          href="https://github.com/arielmell0"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ariel Mello on GitHub (@arielmell0)"
+          class="font-mono text-xs text-sky-300 bg-sky-950/60 px-2.5 py-0.5 rounded border border-sky-800/60 hover:border-sky-500 hover:bg-sky-900/60 hover:text-white transition-colors"
+        >@arielmell0</a>
       </div>
 
       <p class="font-mono text-xs uppercase tracking-[0.12em] text-sky-400 font-semibold">
