@@ -21,6 +21,16 @@ const {
 const resolvedImage = image.startsWith('http')
   ? image
   : new URL(withBase(image), Astro.site ?? Astro.url).href;
+
+const sideNavItems = [
+  { id: 'top', label: 'Home', activeBar: 'bg-sky-400', hoverBar: 'group-hover:bg-white' },
+  { id: 'projects', label: 'Works', activeBar: 'bg-sky-400', hoverBar: 'group-hover:bg-sky-400' },
+  { id: 'experience', label: 'Experience', activeBar: 'bg-emerald-400', hoverBar: 'group-hover:bg-emerald-400' },
+  { id: 'craft', label: 'Craft & AI', activeBar: 'bg-sky-400', hoverBar: 'group-hover:bg-sky-400' },
+  { id: 'books', label: 'Bookshelf', activeBar: 'bg-purple-400', hoverBar: 'group-hover:bg-purple-400' },
+  { id: 'workspace', label: 'Setup', activeBar: 'bg-amber-400', hoverBar: 'group-hover:bg-amber-400' },
+  { id: 'contact', label: 'Contact', activeBar: 'bg-white', hoverBar: 'group-hover:bg-white' },
+];
 ---
 
 <!doctype html>
@@ -142,6 +152,11 @@ const resolvedImage = image.startsWith('http')
         -webkit-mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
         mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
       }
+
+      section[id],
+      footer[id] {
+        scroll-margin-top: 5.5rem;
+      }
     </style>
   </head>
 
@@ -149,37 +164,174 @@ const resolvedImage = image.startsWith('http')
 
     <!-- Side Navigation Quick Indicators -->
     <nav aria-label="Page Sections" class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-5 py-5" transition:persist>
-      <a href={withBase('/#top')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Home</span>
-        <span class="block h-px w-8 bg-sky-400/80 transition-all duration-200 group-hover:w-12 group-hover:bg-white"></span>
-      </a>
-      <a href={withBase('/#projects')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Works</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
-      </a>
-      <a href={withBase('/#experience')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Experience</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-emerald-400"></span>
-      </a>
-      <a href={withBase('/#craft')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Craft & AI</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-sky-400"></span>
-      </a>
-      <a href={withBase('/#books')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Bookshelf</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-purple-400"></span>
-      </a>
-      <a href={withBase('/#workspace')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Setup</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-amber-400"></span>
-      </a>
-      <a href={withBase('/#contact')} class="group flex items-center gap-3" data-astro-prefetch="hover">
-        <span class="text-[11px] font-mono text-slate-500 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">Contact</span>
-        <span class="block h-px w-5 bg-slate-700 transition-all duration-200 group-hover:w-10 group-hover:bg-white"></span>
-      </a>
+      {sideNavItems.map((item, index) => (
+        <a
+          href={withBase(`/#${item.id}`)}
+          data-section-link={item.id}
+          data-active-bar={item.activeBar}
+          data-active={index === 0 ? 'true' : 'false'}
+          aria-current={index === 0 ? 'location' : undefined}
+          class="group flex items-center gap-3"
+          data-astro-prefetch="hover"
+        >
+          <span
+            data-section-label
+            class:list={[
+              'text-[11px] font-mono opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0',
+              index === 0 ? 'text-slate-200' : 'text-slate-500',
+            ]}
+          >
+            {item.label}
+          </span>
+          <span
+            data-section-bar
+            class:list={[
+              'block h-px transition-all duration-200 group-hover:w-10',
+              item.hoverBar,
+              index === 0 ? `w-8 ${item.activeBar}` : 'w-5 bg-slate-700',
+            ]}
+          ></span>
+        </a>
+      ))}
     </nav>
 
     <!-- Page Content Slot -->
     <slot />
+
+    <script is:inline>
+      (() => {
+        if (window.__sectionScrollSpyInit) return;
+        window.__sectionScrollSpyInit = true;
+
+        const TRACKED_IDS = ['projects', 'experience', 'craft', 'books', 'workspace', 'contact'];
+        let pendingTargetId = null;
+        let pendingUntil = 0;
+        let rafPending = false;
+
+        function setActiveLinks(activeId) {
+          document.querySelectorAll('[data-section-link]').forEach((link) => {
+            const id = link.getAttribute('data-section-link');
+            const activeBar = link.getAttribute('data-active-bar') || 'bg-sky-400';
+            const bar = link.querySelector('[data-section-bar]');
+            const label = link.querySelector('[data-section-label]');
+            const isActive = id === activeId;
+
+            link.setAttribute('data-active', isActive ? 'true' : 'false');
+            if (isActive) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+
+            if (bar) {
+              bar.classList.toggle('w-8', isActive);
+              bar.classList.toggle('w-5', !isActive);
+              bar.classList.toggle(activeBar, isActive);
+              bar.classList.toggle('bg-slate-700', !isActive);
+            }
+
+            if (label) {
+              label.classList.toggle('text-slate-200', isActive);
+              label.classList.toggle('text-slate-500', !isActive);
+            }
+          });
+
+          document.querySelectorAll('[data-top-nav-link]').forEach((link) => {
+            const id = link.getAttribute('data-top-nav-link');
+            const isActive = id === activeId;
+            link.setAttribute('data-active', isActive ? 'true' : 'false');
+            link.classList.toggle('text-white', isActive);
+            link.classList.toggle('bg-[#11141E]', isActive);
+            link.classList.toggle('text-slate-400', !isActive);
+          });
+        }
+
+        function resolveActiveSection() {
+          if (window.location.pathname.includes('/projects/')) {
+            return 'projects';
+          }
+
+          if (pendingTargetId && Date.now() < pendingUntil) {
+            return pendingTargetId;
+          }
+          pendingTargetId = null;
+
+          const sections = TRACKED_IDS
+            .map((id) => ({ id, el: document.getElementById(id) }))
+            .filter((entry) => Boolean(entry.el));
+
+          if (sections.length === 0) {
+            return 'top';
+          }
+
+          const docHeight = document.documentElement.scrollHeight;
+          if (window.scrollY > 40 && window.scrollY + window.innerHeight >= docHeight - 24) {
+            return sections[sections.length - 1].id;
+          }
+
+          const triggerY = Math.max(150, window.innerHeight * 0.32);
+          let current = 'top';
+          for (const { id, el } of sections) {
+            if (el.getBoundingClientRect().top <= triggerY) {
+              current = id;
+            }
+          }
+
+          if (current === 'top' && window.scrollY < 40) {
+            const hashId = window.location.hash.replace(/^#/, '');
+            if (TRACKED_IDS.includes(hashId)) {
+              return hashId;
+            }
+          }
+
+          return current;
+        }
+
+        function syncActiveSection() {
+          setActiveLinks(resolveActiveSection());
+        }
+
+        function scheduleSync() {
+          if (rafPending) return;
+          rafPending = true;
+          window.requestAnimationFrame(() => {
+            rafPending = false;
+            syncActiveSection();
+          });
+        }
+
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element
+            ? event.target.closest('[data-section-link], [data-top-nav-link]')
+            : null;
+          if (!target) return;
+          const id = target.getAttribute('data-section-link') || target.getAttribute('data-top-nav-link');
+          if (!id) return;
+          pendingTargetId = id;
+          pendingUntil = Date.now() + 700;
+          setActiveLinks(id);
+        });
+
+        window.addEventListener('scroll', scheduleSync, { passive: true });
+        window.addEventListener('resize', scheduleSync, { passive: true });
+        window.addEventListener('hashchange', () => {
+          const hashId = window.location.hash.replace(/^#/, '');
+          if (hashId === 'top' || TRACKED_IDS.includes(hashId)) {
+            pendingTargetId = hashId;
+            pendingUntil = Date.now() + 700;
+            setActiveLinks(hashId);
+          } else {
+            scheduleSync();
+          }
+        });
+        document.addEventListener('astro:page-load', () => {
+          pendingTargetId = null;
+          syncActiveSection();
+          window.setTimeout(syncActiveSection, 60);
+        });
+
+        syncActiveSection();
+      })();
+    </script>
   </body>
 </html>
