@@ -4,50 +4,31 @@
 import { withBase } from '../../utils/url';
 ---
 
-<header class="sticky top-4 z-30 mb-8 w-full bg-[#0C0E15]/95 backdrop-blur-md border border-[#1F2438] rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xl">
-  <div class="flex items-center gap-2.5 min-w-0">
-    <a href={withBase('/#top')} class="flex items-center gap-2 group shrink-0" data-astro-prefetch="hover">
-      <img
-        src={withBase('/portfolio-assets/mermaid-sticker.png')}
-        alt="Ariel Mello"
-        width="36"
-        height="36"
-        loading="eager"
-        decoding="async"
-        class="h-9 w-9 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
-      />
-      <span class="font-mono text-xs text-slate-300 tracking-tight hidden sm:inline whitespace-nowrap">Ariel Mello</span>
-    </a>
+<header class="sticky top-4 z-30 mb-8 w-full bg-[#0C0E15]/90 backdrop-blur-md border border-[#1F2438] rounded-xl px-5 h-14 flex items-center justify-between gap-4 shadow-2xl">
+  <a href={withBase('/#top')} aria-label="Home" class="flex items-center group shrink-0" data-astro-prefetch="hover">
+    <img
+      src={withBase('/portfolio-assets/mermaid-sticker.png')}
+      alt="Ariel Mello"
+      width="34"
+      height="34"
+      loading="eager"
+      decoding="async"
+      class="h-8 w-8 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+    />
+  </a>
 
-    <div class="h-4 w-px bg-[#1F2438] hidden lg:block shrink-0"></div>
+  <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 font-mono text-xs text-slate-400">
+    <a href={withBase('/#projects')} data-top-nav-link="projects" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
+    <a href={withBase('/#experience')} data-top-nav-link="experience" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
+    <a href={withBase('/#craft')} data-top-nav-link="craft" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
+    <a href={withBase('/#books')} data-top-nav-link="books" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
+    <a href={withBase('/#workspace')} data-top-nav-link="workspace" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
+  </nav>
 
-    <nav class="hidden lg:flex items-center gap-0.5 font-mono text-[11px] text-slate-400">
-      <a href={withBase('/#projects')} data-top-nav-link="projects" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
-      <a href={withBase('/#experience')} data-top-nav-link="experience" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
-      <a href={withBase('/#craft')} data-top-nav-link="craft" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
-      <a href={withBase('/#books')} data-top-nav-link="books" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
-      <a href={withBase('/#workspace')} data-top-nav-link="workspace" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
-      <a href={withBase('/#contact')} data-top-nav-link="contact" class="px-2 py-1 rounded text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Contact</a>
-    </nav>
-  </div>
-
-  <div class="flex items-center gap-2 shrink-0">
-    <!-- Live Availability Status Pill -->
-    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px] whitespace-nowrap">
-      <span class="relative flex h-2 w-2 shrink-0">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-      </span>
-      <span class="hidden sm:inline">Online & Available</span>
-      <span class="sm:hidden">Available</span>
-    </div>
-
-    <!-- Contact Action -->
-    <a href="mailto:arielmell0@gmail.com" class="btn-tactile rounded-full bg-slate-100 text-slate-950 px-3 py-1 font-sans text-xs font-semibold hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] whitespace-nowrap shrink-0">
-      <span>Contact</span>
-      <svg class="w-3 h-3 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-    </a>
-  </div>
+  <a href="mailto:arielmell0@gmail.com" class="btn-tactile h-8 rounded-full bg-slate-100 text-slate-950 px-4 font-sans text-xs font-semibold hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] whitespace-nowrap shrink-0">
+    <span>Contact</span>
+    <svg class="w-3 h-3 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+  </a>
 </header>
 
 <!-- HERO BLUEPRINT CONTAINER (Linear Technical Spec Sheet Top) -->
@@ -78,15 +59,25 @@ import { withBase } from '../../utils/url';
 
     <!-- Center Bio Column -->
     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-center gap-3">
-      <div class="flex items-baseline gap-2.5 flex-wrap">
-        <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-white tracking-tight">Ariel Mello</h1>
-        <a
-          href="https://github.com/arielmell0"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ariel Mello on GitHub (@arielmell0)"
-          class="font-mono text-xs text-sky-300 bg-sky-950/60 px-2.5 py-0.5 rounded border border-sky-800/60 hover:border-sky-500 hover:bg-sky-900/60 hover:text-white transition-colors"
-        >@arielmell0</a>
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-baseline gap-2.5 flex-wrap">
+          <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-white tracking-tight">Ariel Mello</h1>
+          <a
+            href="https://github.com/arielmell0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ariel Mello on GitHub (@arielmell0)"
+            class="font-mono text-xs text-sky-300 bg-sky-950/60 px-2.5 py-0.5 rounded border border-sky-800/60 hover:border-sky-500 hover:bg-sky-900/60 hover:text-white transition-colors"
+          >@arielmell0</a>
+        </div>
+
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-800/40 bg-emerald-950/20 text-emerald-400 font-mono text-[11px] whitespace-nowrap">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>Online & Available</span>
+        </div>
       </div>
 
       <p class="font-mono text-xs uppercase tracking-[0.12em] text-sky-400 font-semibold">
@@ -126,6 +117,10 @@ import { withBase } from '../../utils/url';
         <a href="https://linkedin.com/in/arielmell0" target="_blank" rel="noopener noreferrer" class="btn-tactile h-9 px-3.5 rounded-lg border border-[#1F2438] bg-[#171B28] hover:bg-[#1C2132] text-slate-300 hover:text-white font-mono text-xs flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           <span>LinkedIn</span>
+        </a>
+        <a href="https://instagram.com/arielmell0" target="_blank" rel="noopener noreferrer" class="btn-tactile h-9 px-3.5 rounded-lg border border-[#1F2438] bg-[#171B28] hover:bg-[#1C2132] text-slate-300 hover:text-white font-mono text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
         </a>
         <a href="https://upwork.com/freelancers/~01777d13ebbfdae4ec" target="_blank" rel="noopener noreferrer" class="btn-tactile h-9 px-3.5 rounded-lg border border-emerald-900/60 bg-emerald-950/40 hover:bg-emerald-900/40 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
           <span class="text-amber-400 font-bold">★</span>

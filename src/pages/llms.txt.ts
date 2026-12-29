@@ -13,6 +13,7 @@ export const GET: APIRoute = async () => {
 - **Email**: arielmell0@gmail.com
 - **GitHub**: https://github.com/arielmell0
 - **LinkedIn**: https://linkedin.com/in/arielmell0
+- **Instagram**: https://instagram.com/arielmell0
 - **Upwork Proof**: https://upwork.com/freelancers/~01777d13ebbfdae4ec (100% 5.0-Star Rating on all international contracts)
 
 ## Core Architectural Pillars
