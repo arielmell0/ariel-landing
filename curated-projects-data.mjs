@@ -4,189 +4,113 @@
 
 export const curatedProjects = [
   {
-    slug: "SideUp",
-    htmlFile: "sideup.html",
-    x: 1920,
-    mobileX: 3248,
-    id: "FIN-CORP-003",
-    title: "SideUp Enterprise",
-    badgeTitle: "Fintech & Benefits",
-    badgeCategory: "Enterprise SaaS",
+    slug: "Pathfinder",
+    htmlFile: "pathfinder.html",
+    x: 5760,
+    mobileX: 7088,
+    id: "AI-RAG-001",
+    title: "Pathfinder RAG",
+    badgeTitle: "AI & Semantic Search",
+    badgeCategory: "EdTech",
     subtitle:
-      "Corporate employee benefits platform handling recurring billing cycles, Stripe Issuing virtual cards, and multi-tenant ledger reconciliation.",
-    client: "SideUp Ltd. (London, UK · Remote)",
-    timeline: "Jan 2026 – Present",
-    role: "Full Stack & Microservices Engineer",
-    stack:
-      "Node.js · Azure Container Apps · PostgreSQL · Docker · Microservices · Clerk · Stripe Issuing",
+      "University course discovery and psychometric career guidance built with LangChain retrieval pipelines and Pinecone vector search.",
+    client: "International Education Client (Upwork)",
+    timeline: "Feb 2025 – May 2025",
+    role: "AI & Full Stack Engineer",
+    stack: "LangChain · Pinecone · OpenAI · FastAPI · Next.js · React",
     outcome:
-      "Built recurring invoice aggregation, multi-tier balance top-up retries, and virtual card spend controls across multi-region cloud environments.",
-    coverPath: "portfolio-assets/thumbnails/thumb-sideup.png",
-    coverSrc: "/thumbnails/thumb-sideup.png",
-    ratingBadgePath: null,
-    ratingBadgeSrc: null,
+      "Built the retrieval pipeline matching student psychometric results against university programs and salary data, closing the contract with a 5.0-star Upwork review.",
+    coverPath: "portfolio-assets/project-prints/pathfinder/00-cover.png",
+    coverSrc: "/project-prints/pathfinder/00-cover.png",
+    ratingBadgePath: "portfolio-assets/thumbnails/thumb-upwork-review.png",
+    ratingBadgeSrc: "/thumbnails/thumb-upwork-review.png",
     paragraphs: [
-      "SideUp is a corporate employee benefits and expense settlement platform headquartered in London, serving employers across the United Kingdom and international entities. The platform aggregates recurring employee benefit claims, runs automated monthly invoice settlement cycles, and provides workers with instant virtual Visa cards funded directly from employer ledger balances.",
-      "On the core platform engineering team, I built and maintained microservices hosted on Azure Container Apps with PostgreSQL databases. The system separates global authentication and onboarding from regional client transaction ledgers. My responsibilities included building the invoice aggregation engine, the top-up payment cascade (combining Stripe auto-debit, credit card retry fallbacks, and manual bank transfers), and strict double-entry ledger reconciliation.",
-      "On the frontend, I worked across the Employer Portal, the Customer Web app, and internal operations tooling (omitted here for confidentiality). The product apps below cover the main user workflows: billing orchestration, benefit program setup, virtual card controls, and spend reconciliation."
+      "Pathfinder is an educational discovery platform created to help international students find the right universities and careers. After resolving critical production bugs in a client's marketing API, I was referred to lead the architecture and frontend implementation of Pathfinder's AI recommendation engine.",
+      "I constructed the Retrieval-Augmented Generation (RAG) pipeline using LangChain, Pinecone vector embeddings, and OpenAI models. The system evaluates student psychometric assessments, matches them against institutional databases and employment market statistics, and generates personalized recommendations. I also developed the responsive web interface across desktop and mobile views based on custom Figma designs, earning a 5.0-star client review on Upwork."
     ],
     prints: [
-      // App 1: Employer Portal (Web) — 8 prints
+      // App 1: Desktop Web — 4 curated prints
       {
-        src: "/project-prints/sideup-v2/admin-web/01-home.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "EMPLOYER WEB · HOME",
+        src: "/project-prints/pathfinder/05-user-profile-desktop.png",
+        subsystem: "Desktop Web App",
+        category: "desktop",
+        tag: "DESKTOP · HOME",
         caption:
-          "Home dashboard displaying wallet balance, open benefit programs, upcoming invoice status, and recent program activity."
+          "Student home hub combining academic preferences, career targets, and psychometric assessment completion state."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/02-employees.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "WORKFORCE DIRECTORY",
+        src: "/project-prints/pathfinder/01-college-recommendations-desktop.png",
+        subsystem: "Desktop Web App",
+        category: "desktop",
+        tag: "RAG DISCOVERY",
         caption:
-          "Employee directory with search, bulk editing, CSV export, HR sync triggers, and per-employee enrollment status."
+          "Semantic university search powered by LangChain and Pinecone embeddings ranking degree programs by profile fit."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/04-benefits.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "PROGRAM ENROLLMENT",
+        src: "/project-prints/pathfinder/02-career-recommendations-desktop.png",
+        subsystem: "Desktop Web App",
+        category: "desktop",
+        tag: "CAREER MATCHING",
         caption:
-          "Program enrollment table tracking active benefit plans, enrolled headcounts, annual budgets, and schedule status."
+          "AI career guidance matching psychometric strengths to industry roles, salary ranges, and job-growth forecasts."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/14-benefits-create-program.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "PROGRAM BUILDER",
+        src: "/project-prints/pathfinder/03-compare-colleges-desktop.png",
+        subsystem: "Desktop Web App",
+        category: "desktop",
+        tag: "COMPARISON MATRIX",
         caption:
-          "Multi-step benefit program wizard for configuring allowance categories, eligibility rules, and budget caps with server-side validation."
+          "Side-by-side comparison matrix evaluating tuition fees, acceptance metrics, and degree options across shortlisted schools."
+      },
+      // App 2: Mobile Web — 4 curated prints
+      {
+        src: "/project-prints/pathfinder/10-student-dashboard-mobile.png",
+        subsystem: "Mobile Web App",
+        category: "mobile",
+        tag: "MOBILE · HOME",
+        caption:
+          "Mobile home dashboard tracking assessment completion, saved universities, and recommendation shortcuts."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/05-benefits-documents.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "EVIDENCE REVIEW",
+        src: "/project-prints/pathfinder/07-college-recommendations-mobile.png",
+        subsystem: "Mobile Web App",
+        category: "mobile",
+        tag: "MOBILE SEARCH",
         caption:
-          "Document review queue tracking pending eligibility evidence, expense claims, and reimbursements with review-time metrics."
+          "Touch-optimized college recommendation feed consuming the same semantic vector search backend on 390px viewports."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/06-billing-overview.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "BILLING ENGINE",
+        src: "/project-prints/pathfinder/08-career-recommendations-mobile.png",
+        subsystem: "Mobile Web App",
+        category: "mobile",
+        tag: "CAREER CARDS",
         caption:
-          "Billing overview backed by monthly cycle aggregation, shortfall detection, and wallet top-up triggers."
+          "Responsive career guidance cards surfacing matched skills, industry sectors, and salary benchmarks."
       },
       {
-        src: "/project-prints/sideup-v2/admin-web/07-billing-invoices-populated.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "INVOICE LEDGER",
+        src: "/project-prints/pathfinder/12-strengths-assessment-mobile.png",
+        subsystem: "Mobile Web App",
+        category: "mobile",
+        tag: "ASSESSMENT FLOW",
         caption:
-          "Billing history and invoice ledger showing calendar-service settlement events, overdue balances, and CSV export."
-      },
-      {
-        src: "/project-prints/sideup-v2/admin-web/08-billing-payment-methods.png",
-        subsystem: "Employer Portal (Web)",
-        category: "employer-web",
-        tag: "PAYMENT CASCADE",
-        caption:
-          "Funding source manager ordering Stripe auto-debit, credit card fallbacks, and bank transfers into a settlement retry cascade."
-      },
-      // App 2: Customer Web App — 4 uniform Light Mode prints (all with left navigation sidebar)
-      {
-        src: "/project-prints/sideup-v2/customer-web-sidebar/01-home.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "CUSTOMER WEB · HOME",
-        caption:
-          "Cardholder home showing monthly plan allocation progress, free balance, benefit selection prompt, and recent activity."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-web-sidebar/02-benefits-catalog.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "BENEFIT CATALOG",
-        caption:
-          "Benefits catalog filtering in-plan, available, and unoffered allowances across pre-tax and lifestyle categories."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-web-sidebar/05-cards.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "STRIPE ISSUING",
-        caption:
-          "Virtual Visa card management powered by Stripe Issuing with instant card freeze, detail reveal, and new card provisioning."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-web-sidebar/06-activity.png",
-        subsystem: "Customer Web App",
-        category: "customer-web",
-        tag: "SPEND ACTIVITY",
-        caption:
-          "Card activity view with merchant search, status and date filters, reimbursement access, and statement downloads."
-      },
-      // App 3: Customer Mobile (Android) — 5 prints
-      {
-        src: "/project-prints/sideup-v2/customer-mobile/01-mobile-home.png",
-        subsystem: "Customer Mobile (Android)",
-        category: "employee-mobile",
-        tag: "ANDROID · LIFESTYLE CARD",
-        caption:
-          "Cardholder mobile home showing total benefits balance, upcoming cycle date, free balance, and reimbursement prompts."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-mobile/02-mobile-benefits.png",
-        subsystem: "Customer Mobile (Android)",
-        category: "employee-mobile",
-        tag: "ALLOWANCE BADGES",
-        caption:
-          "Benefits screen listing active wallet cards, benefit category badges, and spending guidelines."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-mobile/03-mobile-guidelines.png",
-        subsystem: "Customer Mobile (Android)",
-        category: "employee-mobile",
-        tag: "POLICY GUIDELINES",
-        caption:
-          "Category guidelines view detailing eligible and ineligible merchant rules across lifestyle spending categories."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-mobile/04-mobile-setup.png",
-        subsystem: "Customer Mobile (Android)",
-        category: "employee-mobile",
-        tag: "LIFESTYLE ALLOCATION",
-        caption:
-          "Mobile lifestyle setup screen displaying flexible pool status, budget adjustments, and eligibility proof requirements."
-      },
-      {
-        src: "/project-prints/sideup-v2/customer-mobile/05-mobile-card.png",
-        subsystem: "Customer Mobile (Android)",
-        category: "employee-mobile",
-        tag: "VIRTUAL VISA CARD",
-        caption:
-          "Android virtual Visa card view with active status badge, expiry and CVC fields, freeze toggle, and detail reveal."
+          "Interactive 5-point psychometric assessment feeding cognitive trait scores directly into the RAG prompt context."
       }
     ],
     categoryDefs: [
       { id: "all", label: "All Apps" },
-      { id: "employer-web", label: "Employer Portal" },
-      { id: "customer-web", label: "Customer Web" },
-      { id: "employee-mobile", label: "Mobile (Android)" }
+      { id: "desktop", label: "Desktop Web" },
+      { id: "mobile", label: "Mobile Web" }
     ],
     prev: {
-      title: "Australian Gov CMS",
-      subtitle: "Public Consultation Visual Builder",
-      href: "upwork-cms.html"
-    },
-    next: {
       title: "Infleux SaaS",
-      shortTitle: "Infleux",
       subtitle: "Creator Marketplace & Real-Time Bidding",
       href: "infleux.html"
+    },
+    next: {
+      title: "Australian Gov CMS",
+      shortTitle: "Gov CMS",
+      subtitle: "Component-Driven Visual Builder",
+      href: "upwork-cms.html"
     }
   },
   {
@@ -381,113 +305,189 @@ export const curatedProjects = [
     }
   },
   {
-    slug: "Pathfinder",
-    htmlFile: "pathfinder.html",
-    x: 5760,
-    mobileX: 7088,
-    id: "AI-RAG-001",
-    title: "Pathfinder RAG",
-    badgeTitle: "AI & Semantic Search",
-    badgeCategory: "EdTech",
+    slug: "SideUp",
+    htmlFile: "sideup.html",
+    x: 1920,
+    mobileX: 3248,
+    id: "FIN-CORP-003",
+    title: "SideUp Enterprise",
+    badgeTitle: "Fintech & Benefits",
+    badgeCategory: "Enterprise SaaS",
     subtitle:
-      "University course discovery and psychometric career guidance built with LangChain retrieval pipelines and Pinecone vector search.",
-    client: "International Education Client (Upwork)",
-    timeline: "Feb 2025 – May 2025",
-    role: "AI & Full Stack Engineer",
-    stack: "LangChain · Pinecone · OpenAI · FastAPI · Next.js · React",
+      "Corporate employee benefits platform handling recurring billing cycles, Stripe Issuing virtual cards, and multi-tenant ledger reconciliation.",
+    client: "SideUp Ltd. (London, UK · Remote)",
+    timeline: "Jan 2026 – Present",
+    role: "Full Stack & Microservices Engineer",
+    stack:
+      "Node.js · Azure Container Apps · PostgreSQL · Docker · Microservices · Clerk · Stripe Issuing",
     outcome:
-      "Built the retrieval pipeline matching student psychometric results against university programs and salary data, closing the contract with a 5.0-star Upwork review.",
-    coverPath: "portfolio-assets/project-prints/pathfinder/00-cover.png",
-    coverSrc: "/project-prints/pathfinder/00-cover.png",
-    ratingBadgePath: "portfolio-assets/thumbnails/thumb-upwork-review.png",
-    ratingBadgeSrc: "/thumbnails/thumb-upwork-review.png",
+      "Built recurring invoice aggregation, multi-tier balance top-up retries, and virtual card spend controls across multi-region cloud environments.",
+    coverPath: "portfolio-assets/thumbnails/thumb-sideup.png",
+    coverSrc: "/thumbnails/thumb-sideup.png",
+    ratingBadgePath: null,
+    ratingBadgeSrc: null,
     paragraphs: [
-      "Pathfinder is an educational discovery platform created to help international students find the right universities and careers. After resolving critical production bugs in a client's marketing API, I was referred to lead the architecture and frontend implementation of Pathfinder's AI recommendation engine.",
-      "I constructed the Retrieval-Augmented Generation (RAG) pipeline using LangChain, Pinecone vector embeddings, and OpenAI models. The system evaluates student psychometric assessments, matches them against institutional databases and employment market statistics, and generates personalized recommendations. I also developed the responsive web interface across desktop and mobile views based on custom Figma designs, earning a 5.0-star client review on Upwork."
+      "SideUp is a corporate employee benefits and expense settlement platform headquartered in London, serving employers across the United Kingdom and international entities. The platform aggregates recurring employee benefit claims, runs automated monthly invoice settlement cycles, and provides workers with instant virtual Visa cards funded directly from employer ledger balances.",
+      "On the core platform engineering team, I built and maintained microservices hosted on Azure Container Apps with PostgreSQL databases. The system separates global authentication and onboarding from regional client transaction ledgers. My responsibilities included building the invoice aggregation engine, the top-up payment cascade (combining Stripe auto-debit, credit card retry fallbacks, and manual bank transfers), and strict double-entry ledger reconciliation.",
+      "On the frontend, I worked across the Employer Portal, the Customer Web app, and internal operations tooling (omitted here for confidentiality). The product apps below cover the main user workflows: billing orchestration, benefit program setup, virtual card controls, and spend reconciliation."
     ],
     prints: [
-      // App 1: Desktop Web — 4 curated prints
+      // App 1: Employer Portal (Web) — 8 prints
       {
-        src: "/project-prints/pathfinder/05-user-profile-desktop.png",
-        subsystem: "Desktop Web App",
-        category: "desktop",
-        tag: "DESKTOP · HOME",
+        src: "/project-prints/sideup-v2/admin-web/01-home.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "EMPLOYER WEB · HOME",
         caption:
-          "Student home hub combining academic preferences, career targets, and psychometric assessment completion state."
+          "Home dashboard displaying wallet balance, open benefit programs, upcoming invoice status, and recent program activity."
       },
       {
-        src: "/project-prints/pathfinder/01-college-recommendations-desktop.png",
-        subsystem: "Desktop Web App",
-        category: "desktop",
-        tag: "RAG DISCOVERY",
+        src: "/project-prints/sideup-v2/admin-web/02-employees.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "WORKFORCE DIRECTORY",
         caption:
-          "Semantic university search powered by LangChain and Pinecone embeddings ranking degree programs by profile fit."
+          "Employee directory with search, bulk editing, CSV export, HR sync triggers, and per-employee enrollment status."
       },
       {
-        src: "/project-prints/pathfinder/02-career-recommendations-desktop.png",
-        subsystem: "Desktop Web App",
-        category: "desktop",
-        tag: "CAREER MATCHING",
+        src: "/project-prints/sideup-v2/admin-web/04-benefits.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "PROGRAM ENROLLMENT",
         caption:
-          "AI career guidance matching psychometric strengths to industry roles, salary ranges, and job-growth forecasts."
+          "Program enrollment table tracking active benefit plans, enrolled headcounts, annual budgets, and schedule status."
       },
       {
-        src: "/project-prints/pathfinder/03-compare-colleges-desktop.png",
-        subsystem: "Desktop Web App",
-        category: "desktop",
-        tag: "COMPARISON MATRIX",
+        src: "/project-prints/sideup-v2/admin-web/14-benefits-create-program.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "PROGRAM BUILDER",
         caption:
-          "Side-by-side comparison matrix evaluating tuition fees, acceptance metrics, and degree options across shortlisted schools."
-      },
-      // App 2: Mobile Web — 4 curated prints
-      {
-        src: "/project-prints/pathfinder/10-student-dashboard-mobile.png",
-        subsystem: "Mobile Web App",
-        category: "mobile",
-        tag: "MOBILE · HOME",
-        caption:
-          "Mobile home dashboard tracking assessment completion, saved universities, and recommendation shortcuts."
+          "Multi-step benefit program wizard for configuring allowance categories, eligibility rules, and budget caps with server-side validation."
       },
       {
-        src: "/project-prints/pathfinder/07-college-recommendations-mobile.png",
-        subsystem: "Mobile Web App",
-        category: "mobile",
-        tag: "MOBILE SEARCH",
+        src: "/project-prints/sideup-v2/admin-web/05-benefits-documents.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "EVIDENCE REVIEW",
         caption:
-          "Touch-optimized college recommendation feed consuming the same semantic vector search backend on 390px viewports."
+          "Document review queue tracking pending eligibility evidence, expense claims, and reimbursements with review-time metrics."
       },
       {
-        src: "/project-prints/pathfinder/08-career-recommendations-mobile.png",
-        subsystem: "Mobile Web App",
-        category: "mobile",
-        tag: "CAREER CARDS",
+        src: "/project-prints/sideup-v2/admin-web/06-billing-overview.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "BILLING ENGINE",
         caption:
-          "Responsive career guidance cards surfacing matched skills, industry sectors, and salary benchmarks."
+          "Billing overview backed by monthly cycle aggregation, shortfall detection, and wallet top-up triggers."
       },
       {
-        src: "/project-prints/pathfinder/12-strengths-assessment-mobile.png",
-        subsystem: "Mobile Web App",
-        category: "mobile",
-        tag: "ASSESSMENT FLOW",
+        src: "/project-prints/sideup-v2/admin-web/07-billing-invoices-populated.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "INVOICE LEDGER",
         caption:
-          "Interactive 5-point psychometric assessment feeding cognitive trait scores directly into the RAG prompt context."
+          "Billing history and invoice ledger showing calendar-service settlement events, overdue balances, and CSV export."
+      },
+      {
+        src: "/project-prints/sideup-v2/admin-web/08-billing-payment-methods.png",
+        subsystem: "Employer Portal (Web)",
+        category: "employer-web",
+        tag: "PAYMENT CASCADE",
+        caption:
+          "Funding source manager ordering Stripe auto-debit, credit card fallbacks, and bank transfers into a settlement retry cascade."
+      },
+      // App 2: Customer Web App — 4 uniform Light Mode prints (all with left navigation sidebar)
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/01-home.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "CUSTOMER WEB · HOME",
+        caption:
+          "Cardholder home showing monthly plan allocation progress, free balance, benefit selection prompt, and recent activity."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/02-benefits-catalog.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "BENEFIT CATALOG",
+        caption:
+          "Benefits catalog filtering in-plan, available, and unoffered allowances across pre-tax and lifestyle categories."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/05-cards.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "STRIPE ISSUING",
+        caption:
+          "Virtual Visa card management powered by Stripe Issuing with instant card freeze, detail reveal, and new card provisioning."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-web-sidebar/06-activity.png",
+        subsystem: "Customer Web App",
+        category: "customer-web",
+        tag: "SPEND ACTIVITY",
+        caption:
+          "Card activity view with merchant search, status and date filters, reimbursement access, and statement downloads."
+      },
+      // App 3: Customer Mobile (Android) — 5 prints
+      {
+        src: "/project-prints/sideup-v2/customer-mobile/01-mobile-home.png",
+        subsystem: "Customer Mobile (Android)",
+        category: "employee-mobile",
+        tag: "ANDROID · LIFESTYLE CARD",
+        caption:
+          "Cardholder mobile home showing total benefits balance, upcoming cycle date, free balance, and reimbursement prompts."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-mobile/02-mobile-benefits.png",
+        subsystem: "Customer Mobile (Android)",
+        category: "employee-mobile",
+        tag: "ALLOWANCE BADGES",
+        caption:
+          "Benefits screen listing active wallet cards, benefit category badges, and spending guidelines."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-mobile/03-mobile-guidelines.png",
+        subsystem: "Customer Mobile (Android)",
+        category: "employee-mobile",
+        tag: "POLICY GUIDELINES",
+        caption:
+          "Category guidelines view detailing eligible and ineligible merchant rules across lifestyle spending categories."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-mobile/04-mobile-setup.png",
+        subsystem: "Customer Mobile (Android)",
+        category: "employee-mobile",
+        tag: "LIFESTYLE ALLOCATION",
+        caption:
+          "Mobile lifestyle setup screen displaying flexible pool status, budget adjustments, and eligibility proof requirements."
+      },
+      {
+        src: "/project-prints/sideup-v2/customer-mobile/05-mobile-card.png",
+        subsystem: "Customer Mobile (Android)",
+        category: "employee-mobile",
+        tag: "VIRTUAL VISA CARD",
+        caption:
+          "Android virtual Visa card view with active status badge, expiry and CVC fields, freeze toggle, and detail reveal."
       }
     ],
     categoryDefs: [
       { id: "all", label: "All Apps" },
-      { id: "desktop", label: "Desktop Web" },
-      { id: "mobile", label: "Mobile Web" }
+      { id: "employer-web", label: "Employer Portal" },
+      { id: "customer-web", label: "Customer Web" },
+      { id: "employee-mobile", label: "Mobile (Android)" }
     ],
     prev: {
-      title: "Infleux SaaS",
-      subtitle: "Creator Marketplace & Real-Time Bidding",
-      href: "infleux.html"
+      title: "Australian Gov CMS",
+      subtitle: "Public Consultation Visual Builder",
+      href: "upwork-cms.html"
     },
     next: {
-      title: "Australian Gov CMS",
-      shortTitle: "Gov CMS",
-      subtitle: "Component-Driven Visual Builder",
-      href: "upwork-cms.html"
+      title: "Infleux SaaS",
+      shortTitle: "Infleux",
+      subtitle: "Creator Marketplace & Real-Time Bidding",
+      href: "infleux.html"
     }
   },
   {

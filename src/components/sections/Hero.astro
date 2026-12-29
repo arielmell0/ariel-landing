@@ -4,25 +4,13 @@
 import { withBase } from '../../utils/url';
 ---
 
-<header class="sticky top-4 z-30 mb-8 w-full bg-[#0C0E15]/90 backdrop-blur-md border border-[#1F2438] rounded-xl px-5 h-14 flex items-center justify-between gap-4 shadow-2xl">
-  <a href={withBase('/#top')} aria-label="Home" class="flex items-center group shrink-0" data-astro-prefetch="hover">
-    <img
-      src={withBase('/portfolio-assets/mermaid-sticker.png')}
-      alt="Ariel Mello"
-      width="34"
-      height="34"
-      loading="eager"
-      decoding="async"
-      class="h-8 w-8 rounded-lg ring-1 ring-[#26304D] object-contain shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:ring-sky-400/60"
-    />
-  </a>
-
-  <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 font-mono text-xs text-slate-400">
-    <a href={withBase('/#projects')} data-top-nav-link="projects" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
-    <a href={withBase('/#experience')} data-top-nav-link="experience" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
-    <a href={withBase('/#craft')} data-top-nav-link="craft" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
-    <a href={withBase('/#books')} data-top-nav-link="books" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
-    <a href={withBase('/#workspace')} data-top-nav-link="workspace" class="px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
+<header class="sticky top-4 z-30 mb-8 w-full bg-[#0C0E15]/90 backdrop-blur-md border border-[#1F2438] rounded-xl px-4 sm:px-5 h-14 flex items-center justify-between gap-3 shadow-2xl">
+  <nav aria-label="Primary Navigation" class="flex items-center gap-2 sm:gap-5 font-mono text-xs text-slate-400">
+    <a href={withBase('/#projects')} data-top-nav-link="projects" class="px-2 sm:px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Works</a>
+    <a href={withBase('/#experience')} data-top-nav-link="experience" class="px-2 sm:px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Experience</a>
+    <a href={withBase('/#craft')} data-top-nav-link="craft" class="hidden md:inline-flex px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Craft & AI</a>
+    <a href={withBase('/#books')} data-top-nav-link="books" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Bookshelf</a>
+    <a href={withBase('/#workspace')} data-top-nav-link="workspace" class="hidden md:inline-flex px-2.5 py-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#11141E] transition-colors whitespace-nowrap" data-astro-prefetch="hover">Setup</a>
   </nav>
 
   <a href="mailto:arielmell0@gmail.com" class="btn-tactile h-8 rounded-full bg-slate-100 text-slate-950 px-4 font-sans text-xs font-semibold hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] whitespace-nowrap shrink-0">

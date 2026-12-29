@@ -23,11 +23,11 @@ export const GET: APIRoute = async () => {
 - **AI & Automation**: Semantic RAG Pipelines, Autonomous Multi-Agent Workflows, N8N Pipeline Integrations.
 
 ## Production Case Studies
-1. **SideUp Enterprise** (${withBase('/projects/sideup')})
-   - Domain: Fintech, Corporate Benefits & Expense Ledgers
-   - Location: London, UK
-   - Stack: Node.js, Azure Container Apps, PostgreSQL, Stripe Issuing, Clerk, Microservices
-   - Delivered: Multi-tier balance top-up payment cascades, recurring invoice aggregation, virtual card spend controls.
+1. **Pathfinder RAG** (${withBase('/projects/pathfinder')})
+   - Domain: AI Retrieval & Semantic Search
+   - Location: New York, US
+   - Stack: Python, OpenAI, Vector DB, FastAPI, React
+   - Delivered: High-accuracy academic document retrieval with semantic embeddings and verifiable citation grounding.
 
 2. **Infleux SaaS** (${withBase('/projects/infleux')})
    - Domain: Creator Marketplace & Escrow Platform
@@ -35,11 +35,11 @@ export const GET: APIRoute = async () => {
    - Stack: TypeScript, Node.js, Next.js, React Native, PostgreSQL, Docker
    - Delivered: High-throughput campaign tracking, creator financial ledgers, and cross-platform mobile client.
 
-3. **Pathfinder RAG** (${withBase('/projects/pathfinder')})
-   - Domain: AI Retrieval & Semantic Search
-   - Location: New York, US
-   - Stack: Python, OpenAI, Vector DB, FastAPI, React
-   - Delivered: High-accuracy academic document retrieval with semantic embeddings and verifiable citation grounding.
+3. **SideUp Enterprise** (${withBase('/projects/sideup')})
+   - Domain: Fintech, Corporate Benefits & Expense Ledgers
+   - Location: London, UK
+   - Stack: Node.js, Azure Container Apps, PostgreSQL, Stripe Issuing, Clerk, Microservices
+   - Delivered: Multi-tier balance top-up payment cascades, recurring invoice aggregation, virtual card spend controls.
 
 4. **Australian Gov CMS** (${withBase('/projects/upworkcms')})
    - Domain: Public Sector Component CMS
