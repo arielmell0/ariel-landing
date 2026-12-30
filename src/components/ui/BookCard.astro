@@ -1,0 +1,44 @@
+---
+import { withBase } from '../../utils/url';
+
+export interface BookEntry {
+  img: string;
+  alt: string;
+  category: string;
+  publisher: string;
+  title: string;
+  author: string;
+  description: string;
+  accentText: string;
+  hoverText: string;
+}
+
+interface Props {
+  book: BookEntry;
+}
+
+const { book } = Astro.props;
+---
+
+<div class="p-5 bg-[#0B0D14] hover:bg-[#111420] transition-colors flex flex-col justify-between group">
+  <div>
+    <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
+      <img
+        src={withBase(book.img)}
+        alt={book.alt}
+        width="480"
+        height="360"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-contain group-hover:scale-102 transition-transform duration-300"
+      />
+    </div>
+    <div class="flex items-center justify-between mb-1">
+      <span class={`font-mono text-xs uppercase tracking-wider ${book.accentText}`}>{book.category}</span>
+      <span class="font-mono text-[11px] text-slate-400">{book.publisher}</span>
+    </div>
+    <h3 class={`font-editorial text-base text-white transition-colors font-semibold ${book.hoverText}`}>{book.title}</h3>
+    <span class="font-mono text-xs text-slate-400 block mb-2">{book.author}</span>
+    <p class="text-xs text-slate-300 leading-relaxed">{book.description}</p>
+  </div>
+</div>
