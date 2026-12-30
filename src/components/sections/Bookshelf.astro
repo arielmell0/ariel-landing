@@ -4,51 +4,52 @@
 import { withBase } from '../../utils/url';
 import BookCard, { type BookEntry } from '../ui/BookCard.astro';
 
+const ultralearningBook: BookEntry = {
+  img: '/portfolio-assets/books/thumb-soft-ultralearning.png',
+  alt: 'Ultralearning',
+  category: 'Learning Strategy',
+  publisher: 'Harper Business',
+  title: 'Ultralearning',
+  author: 'Scott H. Young',
+  description: 'Rapidly mastering hard subjects through direct practice, drilling weak spots, and fast feedback loops.',
+  accentText: 'text-emerald-400',
+  hoverText: 'group-hover:text-emerald-300',
+};
+
 const economicsBook: BookEntry = {
   img: '/portfolio-assets/books/thumb-econ-economics-mill.png',
-  alt: 'Everything You Need to Know About Economics',
+  alt: 'Economics 101 by Alfred Mill',
   category: 'Macro & Finance',
-  publisher: 'Editora Gente',
-  title: 'Everything You Need to Know About Economics',
+  publisher: 'Adams Media',
+  title: 'Economics 101',
   author: 'Alfred Mill',
   description: 'A compact crash course covering inflation, interest rates, banking mechanics, and how capital moves across markets.',
   accentText: 'text-emerald-400',
   hoverText: 'group-hover:text-emerald-300',
 };
 
-const softExtraBooks: BookEntry[] = [
-  {
-    img: '/portfolio-assets/books/thumb-soft-ultralearning.png',
-    alt: 'Ultralearning',
-    category: 'Learning Strategy',
-    publisher: 'HarperCollins',
-    title: 'Ultralearning',
-    author: 'Scott H. Young',
-    description: 'Rapidly mastering hard subjects through direct practice, drilling weak spots, and fast feedback loops.',
-    accentText: 'text-emerald-400',
-    hoverText: 'group-hover:text-emerald-300',
-  },
+const robertGreeneBooks: BookEntry[] = [
   {
     img: '/portfolio-assets/books/thumb-soft-48-laws-of-power.png',
     alt: 'The 48 Laws of Power',
     category: 'Power Dynamics',
-    publisher: 'Editora Rocco',
+    publisher: 'Penguin Books',
     title: 'The 48 Laws of Power',
     author: 'Robert Greene',
     description: 'Breaks down historical power dynamics and organizational incentives, helping spot political friction early.',
-    accentText: 'text-amber-400',
-    hoverText: 'group-hover:text-amber-300',
+    accentText: 'text-rose-400',
+    hoverText: 'group-hover:text-rose-300',
   },
   {
     img: '/portfolio-assets/books/thumb-soft-art-of-seduction.png',
     alt: 'The Art of Seduction',
     category: 'Persuasion',
-    publisher: 'Editora Rocco',
+    publisher: 'Penguin Books',
     title: 'The Art of Seduction',
     author: 'Robert Greene',
     description: 'Examines emotional framing, narrative timing, and influence when pitching ideas and aligning stakeholders.',
-    accentText: 'text-rose-400',
-    hoverText: 'group-hover:text-rose-300',
+    accentText: 'text-pink-400',
+    hoverText: 'group-hover:text-pink-300',
   },
 ];
 
@@ -57,7 +58,7 @@ const philosophyBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-phil-thus-spoke-zarathustra.png',
     alt: 'Thus Spoke Zarathustra',
     category: 'Philosophical Prose',
-    publisher: 'Camelot Editora',
+    publisher: 'Penguin Classics',
     title: 'Thus Spoke Zarathustra',
     author: 'Friedrich Nietzsche',
     description: 'Philosophical allegory examining self-overcoming, eternal recurrence, and how values are created outside inherited dogma.',
@@ -68,7 +69,7 @@ const philosophyBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-phil-twilight-of-the-idols.png',
     alt: 'Twilight of the Idols',
     category: 'Philosophical Critique',
-    publisher: 'Camelot Editora',
+    publisher: "Oxford World's Classics",
     title: 'Twilight of the Idols',
     author: 'Friedrich Nietzsche',
     description: 'A compressed late work challenging classical rationalism, moral certainty, and untested assumptions in philosophy.',
@@ -79,7 +80,7 @@ const philosophyBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-phil-the-antichrist.png',
     alt: 'The Antichrist',
     category: 'Moral Polemic',
-    publisher: 'Camelot Editora',
+    publisher: 'Dover Publications',
     title: 'The Antichrist',
     author: 'Friedrich Nietzsche',
     description: 'A sharp critique of institutional religion and passive morality, written as part of his final systematic attack on conformity.',
@@ -90,7 +91,7 @@ const philosophyBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-phil-beyond-good-and-evil.png',
     alt: 'Beyond Good and Evil',
     category: 'Epistemology & Ethics',
-    publisher: 'Camelot Editora',
+    publisher: 'Penguin Classics',
     title: 'Beyond Good and Evil',
     author: 'Friedrich Nietzsche',
     description: 'Aphorisms questioning dogmatic philosophy, moral absolutes, and the psychological motives behind philosophical systems.',
@@ -104,18 +105,18 @@ const extraWorldLitBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-lit-queen-of-spades.png',
     alt: 'The Queen of Spades',
     category: 'Russian Novella',
-    publisher: 'Principis',
+    publisher: 'Penguin Classics',
     title: 'The Queen of Spades',
     author: 'Alexander Pushkin',
     description: 'A tight psychological story about an engineer whose obsession with winning a rigged card formula costs him his sanity.',
-    accentText: 'text-purple-400',
-    hoverText: 'group-hover:text-purple-300',
+    accentText: 'text-pink-400',
+    hoverText: 'group-hover:text-pink-300',
   },
   {
     img: '/portfolio-assets/books/thumb-lit-captains-daughter.png',
     alt: "The Captain's Daughter",
     category: 'Historical Fiction',
-    publisher: 'Principis',
+    publisher: 'Pushkin Press',
     title: "The Captain's Daughter",
     author: 'Alexander Pushkin',
     description: 'Set during the Pugachev Rebellion in eighteenth-century Russia, following a young officer caught between duty and civil war.',
@@ -126,7 +127,7 @@ const extraWorldLitBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-lit-ivan-ilyich.png',
     alt: 'The Death of Ivan Ilyich',
     category: 'Russian Realism',
-    publisher: 'Principis',
+    publisher: 'Penguin Classics',
     title: 'The Death of Ivan Ilyich',
     author: 'Leo Tolstoy',
     description: 'A magistrate confronts terminal illness and realizes how much of his life went toward social appearances rather than real connection.',
@@ -137,34 +138,34 @@ const extraWorldLitBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-lit-dom-casmurro.png',
     alt: 'Dom Casmurro',
     category: 'Brazilian Realism',
-    publisher: 'Editora Itatiaia',
+    publisher: 'Penguin Classics',
     title: 'Dom Casmurro',
     author: 'Machado de Assis',
     description: 'Bento Santiago narrates his marriage to Capitu in an unreliable memoir where jealousy leaves every motive ambiguous.',
-    accentText: 'text-rose-400',
-    hoverText: 'group-hover:text-rose-300',
+    accentText: 'text-amber-400',
+    hoverText: 'group-hover:text-amber-300',
   },
   {
     img: '/portfolio-assets/books/thumb-lit-quincas-borba.png',
     alt: 'Quincas Borba',
     category: 'Psychological Satire',
-    publisher: 'Editora Itatiaia',
+    publisher: 'Oxford University Press',
     title: 'Quincas Borba',
     author: 'Machado de Assis',
     description: 'A provincial schoolteacher inherits a fortune alongside a fatalistic philosophy, testing how wealth alters loyalty in Rio society.',
-    accentText: 'text-amber-400',
-    hoverText: 'group-hover:text-amber-300',
+    accentText: 'text-sky-400',
+    hoverText: 'group-hover:text-sky-300',
   },
   {
     img: '/portfolio-assets/books/thumb-lit-posthumous-memoirs.png',
     alt: 'The Posthumous Memoirs of Brás Cubas',
     category: 'Modernist Precursor',
-    publisher: 'Editora Itatiaia',
+    publisher: 'Penguin Classics',
     title: 'The Posthumous Memoirs of Brás Cubas',
     author: 'Machado de Assis',
     description: 'Narrated from beyond the grave with dry irony, stripping away vanity and romantic illusion across nineteenth-century Brazil.',
-    accentText: 'text-purple-400',
-    hoverText: 'group-hover:text-purple-300',
+    accentText: 'text-rose-400',
+    hoverText: 'group-hover:text-rose-300',
   },
 ];
 
@@ -173,7 +174,7 @@ const shakespeareBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-shak-romeo-and-juliet.png',
     alt: 'Romeo and Juliet',
     category: 'Verona Tragedy',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: 'Romeo and Juliet',
     author: 'William Shakespeare',
     description: 'Two rival houses in Verona turn a reckless teenage marriage into an irreversible chain of escalation.',
@@ -184,18 +185,18 @@ const shakespeareBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-shak-hamlet.png',
     alt: 'Hamlet',
     category: 'Danish Tragedy',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: 'Hamlet',
     author: 'William Shakespeare',
     description: "Prince Hamlet hesitates over avenging his father's murder while political surveillance and doubt tear down Elsinore.",
-    accentText: 'text-rose-400',
-    hoverText: 'group-hover:text-rose-300',
+    accentText: 'text-sky-400',
+    hoverText: 'group-hover:text-sky-300',
   },
   {
     img: '/portfolio-assets/books/thumb-shak-merchant-of-venice.png',
     alt: 'The Merchant of Venice',
     category: 'Venetian Drama',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: 'The Merchant of Venice',
     author: 'William Shakespeare',
     description: 'A lethal bond in Venice pits strict contract law against mercy when a merchant defaults on a loan.',
@@ -206,7 +207,7 @@ const shakespeareBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-shak-taming-of-the-shrew.png',
     alt: 'The Taming of the Shrew',
     category: 'Comedy of Wit',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: 'The Taming of the Shrew',
     author: 'William Shakespeare',
     description: 'A sharp battle of wits in Padua over pride, courtship, and social performance.',
@@ -217,34 +218,34 @@ const shakespeareBooks: BookEntry[] = [
     img: '/portfolio-assets/books/thumb-shak-othello.png',
     alt: 'Othello',
     category: 'Tragedy',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: 'Othello',
     author: 'William Shakespeare',
     description: "Iago dismantles a Venetian general's trust through small fabrications until jealousy destroys everyone around him.",
-    accentText: 'text-emerald-400',
-    hoverText: 'group-hover:text-emerald-300',
+    accentText: 'text-rose-400',
+    hoverText: 'group-hover:text-rose-300',
   },
   {
     img: '/portfolio-assets/books/thumb-shak-midsummer-nights-dream.png',
     alt: "A Midsummer Night's Dream",
     category: 'Pastoral Comedy',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: "A Midsummer Night's Dream",
     author: 'William Shakespeare',
     description: 'Four young Athenians and a troupe of amateur actors cross paths in an enchanted forest where every romantic plan unravels.',
-    accentText: 'text-purple-400',
-    hoverText: 'group-hover:text-purple-300',
+    accentText: 'text-yellow-400',
+    hoverText: 'group-hover:text-yellow-300',
   },
   {
     img: '/portfolio-assets/books/thumb-shak-macbeth.png',
     alt: 'Macbeth',
     category: 'Scottish Tragedy',
-    publisher: 'Principis',
+    publisher: 'Folger Shakespeare',
     title: 'Macbeth',
     author: 'William Shakespeare',
     description: 'Ambition and superstition drive a Scottish general to seize the crown and spiral into paranoia.',
-    accentText: 'text-sky-400',
-    hoverText: 'group-hover:text-sky-300',
+    accentText: 'text-purple-400',
+    hoverText: 'group-hover:text-purple-300',
   },
 ];
 ---
@@ -274,7 +275,8 @@ const shakespeareBooks: BookEntry[] = [
       </span>
     </button>
 
-    <div id="section-tech" class="book-accordion-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
+    <div id="section-tech" class="book-accordion-content overflow-hidden bg-[#0B0D14]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px [&>*]:border-r [&>*]:border-b [&>*]:border-[#1F2438]">
       <!-- 1. Building Microservices -->
       <div class="p-5 bg-[#0B0D14] hover:bg-[#111420] transition-colors flex flex-col justify-between group">
         <div>
@@ -365,10 +367,8 @@ const shakespeareBooks: BookEntry[] = [
         </div>
       </div>
     </div>
+    </div>
   </div>
-
-  <!-- ======================================================== -->
-  <!-- DROPDOWN 02: SOFT SKILLS, AGILE & ECONOMICS (COLLAPSED)  -->
   <!-- ======================================================== -->
   <div class="border-b border-[#1F2438]">
     <button
@@ -386,7 +386,8 @@ const shakespeareBooks: BookEntry[] = [
       </span>
     </button>
 
-    <div id="section-soft" class="book-accordion-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
+    <div id="section-soft" class="book-accordion-content hidden overflow-hidden bg-[#0B0D14]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px [&>*]:border-r [&>*]:border-b [&>*]:border-[#1F2438]">
       <!-- 1. Scrum -->
       <div class="p-5 bg-[#0B0D14] hover:bg-[#111420] transition-colors flex flex-col justify-between group">
         <div>
@@ -441,10 +442,10 @@ const shakespeareBooks: BookEntry[] = [
         </div>
       </div>
 
-      {softExtraBooks.map((book) => <BookCard book={book} />)}
-
-      <!-- 7. Everything You Need to Know About Economics -->
+      <BookCard book={ultralearningBook} />
       <BookCard book={economicsBook} />
+      {robertGreeneBooks.map((book) => <BookCard book={book} />)}
+    </div>
     </div>
   </div>
 
@@ -467,7 +468,8 @@ const shakespeareBooks: BookEntry[] = [
       </span>
     </button>
 
-    <div id="section-lit" class="book-accordion-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
+    <div id="section-lit" class="book-accordion-content hidden overflow-hidden bg-[#0B0D14]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px [&>*]:border-r [&>*]:border-b [&>*]:border-[#1F2438]">
       <!-- Lit 1: Dracula -->
       <div class="p-5 bg-[#0B0D14] hover:bg-[#111420] transition-colors flex flex-col justify-between group">
         <div>
@@ -579,6 +581,7 @@ const shakespeareBooks: BookEntry[] = [
       {extraWorldLitBooks.map((book) => <BookCard book={book} />)}
       {shakespeareBooks.map((book) => <BookCard book={book} />)}
       {philosophyBooks.map((book) => <BookCard book={book} />)}
+    </div>
     </div>
   </div>
 
