@@ -16,6 +16,42 @@ const economicsBook: BookEntry = {
   hoverText: 'group-hover:text-emerald-300',
 };
 
+const softExtraBooks: BookEntry[] = [
+  {
+    img: '/portfolio-assets/books/thumb-soft-ultralearning.png',
+    alt: 'Ultralearning',
+    category: 'Learning Strategy',
+    publisher: 'HarperCollins',
+    title: 'Ultralearning',
+    author: 'Scott H. Young',
+    description: 'Rapidly mastering hard subjects through direct practice, drilling weak spots, and fast feedback loops.',
+    accentText: 'text-emerald-400',
+    hoverText: 'group-hover:text-emerald-300',
+  },
+  {
+    img: '/portfolio-assets/books/thumb-soft-48-laws-of-power.png',
+    alt: 'The 48 Laws of Power',
+    category: 'Power Dynamics',
+    publisher: 'Editora Rocco',
+    title: 'The 48 Laws of Power',
+    author: 'Robert Greene',
+    description: 'Breaks down historical power dynamics and organizational incentives, helping spot political friction early.',
+    accentText: 'text-amber-400',
+    hoverText: 'group-hover:text-amber-300',
+  },
+  {
+    img: '/portfolio-assets/books/thumb-soft-art-of-seduction.png',
+    alt: 'The Art of Seduction',
+    category: 'Persuasion',
+    publisher: 'Editora Rocco',
+    title: 'The Art of Seduction',
+    author: 'Robert Greene',
+    description: 'Examines emotional framing, narrative timing, and influence when pitching ideas and aligning stakeholders.',
+    accentText: 'text-rose-400',
+    hoverText: 'group-hover:text-rose-300',
+  },
+];
+
 const philosophyBooks: BookEntry[] = [
   {
     img: '/portfolio-assets/books/thumb-phil-thus-spoke-zarathustra.png',
@@ -231,10 +267,10 @@ const shakespeareBooks: BookEntry[] = [
     >
       <div class="flex items-center gap-3">
         <span class="accordion-chevron font-mono text-xs text-sky-400 transition-transform duration-200">▼</span>
-        <span class="font-mono text-xs sm:text-sm text-sky-400 font-bold tracking-wider">01 · Software Architecture & Craftsmanship</span>
+        <span class="font-mono text-xs sm:text-sm text-sky-400 font-bold tracking-wider">01 · Tech & Software Architecture</span>
       </div>
       <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-sky-950 border border-sky-800 text-sky-300 font-medium">
-        6 Volumes
+        5 Volumes
       </span>
     </button>
 
@@ -328,29 +364,11 @@ const shakespeareBooks: BookEntry[] = [
           </p>
         </div>
       </div>
-
-      <!-- 6. Ultralearning -->
-      <div class="p-5 bg-[#0B0D14] hover:bg-[#111420] transition-colors flex flex-col justify-between group">
-        <div>
-          <div class="aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#1F2438] bg-slate-950 mb-3 p-2 flex items-center justify-center">
-            <img src={withBase('/portfolio-assets/books/thumb-tech-ultralearning.png')} alt="Ultralearning" width="480" height="360" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover:scale-102 transition-transform duration-300" />
-          </div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-mono text-xs text-orange-400 uppercase tracking-wider">Concept Mastery</span>
-            <span class="font-mono text-[11px] text-slate-400">Harper Business</span>
-          </div>
-          <h3 class="font-editorial text-base text-white group-hover:text-orange-300 transition-colors font-semibold">Ultralearning</h3>
-          <span class="font-mono text-xs text-slate-400 block mb-2">Scott H. Young</span>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Rapidly mastering foundational engineering primitives through direct practice, drilling core bottlenecks, and active retrieval loops.
-          </p>
-        </div>
-      </div>
     </div>
   </div>
 
   <!-- ======================================================== -->
-  <!-- DROPDOWN 02: AGILE & TEAM COMMUNICATION (COLLAPSED)      -->
+  <!-- DROPDOWN 02: SOFT SKILLS, AGILE & ECONOMICS (COLLAPSED)  -->
   <!-- ======================================================== -->
   <div class="border-b border-[#1F2438]">
     <button
@@ -361,10 +379,10 @@ const shakespeareBooks: BookEntry[] = [
     >
       <div class="flex items-center gap-3">
         <span class="accordion-chevron font-mono text-xs text-amber-400 transition-transform duration-200">▶</span>
-        <span class="font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-wider">02 · Agile, Communication & Economics</span>
+        <span class="font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-wider">02 · Soft Skills & Strategy</span>
       </div>
       <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-amber-950/60 border border-amber-800 text-amber-300 font-medium">
-        4 Volumes
+        7 Volumes
       </span>
     </button>
 
@@ -423,37 +441,15 @@ const shakespeareBooks: BookEntry[] = [
         </div>
       </div>
 
-      <!-- 4. Everything You Need to Know About Economics -->
+      {softExtraBooks.map((book) => <BookCard book={book} />)}
+
+      <!-- 7. Everything You Need to Know About Economics -->
       <BookCard book={economicsBook} />
     </div>
   </div>
 
   <!-- ======================================================== -->
-  <!-- DROPDOWN 03: PHILOSOPHY (COLLAPSED)                      -->
-  <!-- ======================================================== -->
-  <div class="border-b border-[#1F2438]">
-    <button
-      type="button"
-      class="book-accordion-btn w-full p-4 bg-[#111422]/60 hover:bg-[#15192B] transition-colors flex items-center justify-between text-left group"
-      data-target="section-philosophy"
-      aria-expanded="false"
-    >
-      <div class="flex items-center gap-3">
-        <span class="accordion-chevron font-mono text-xs text-rose-400 transition-transform duration-200">▶</span>
-        <span class="font-mono text-xs sm:text-sm text-rose-400 font-bold tracking-wider">03 · Philosophy</span>
-      </div>
-      <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-rose-950/60 border border-rose-800 text-rose-300 font-medium">
-        4 Volumes
-      </span>
-    </button>
-
-    <div id="section-philosophy" class="book-accordion-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
-      {philosophyBooks.map((book) => <BookCard book={book} />)}
-    </div>
-  </div>
-
-  <!-- ======================================================== -->
-  <!-- DROPDOWN 04: WORLD LITERATURE & ENDURING CLASSICS (COLL.)-->
+  <!-- DROPDOWN 03: LITERATURE, PHILOSOPHY & CLASSICS (COLL.)   -->
   <!-- ======================================================== -->
   <div class="border-b border-[#1F2438]">
     <button
@@ -464,10 +460,10 @@ const shakespeareBooks: BookEntry[] = [
     >
       <div class="flex items-center gap-3">
         <span class="accordion-chevron font-mono text-xs text-purple-400 transition-transform duration-200">▶</span>
-        <span class="font-mono text-xs sm:text-sm text-purple-400 font-bold tracking-wider">04 · World Literature & Enduring Classics</span>
+        <span class="font-mono text-xs sm:text-sm text-purple-400 font-bold tracking-wider">03 · Literature</span>
       </div>
       <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-purple-950/60 border border-purple-800 text-purple-300 font-medium">
-        12 Volumes
+        23 Volumes
       </span>
     </button>
 
@@ -581,30 +577,8 @@ const shakespeareBooks: BookEntry[] = [
       </div>
 
       {extraWorldLitBooks.map((book) => <BookCard book={book} />)}
-    </div>
-  </div>
-
-  <!-- ======================================================== -->
-  <!-- DROPDOWN 05: WILLIAM SHAKESPEARE COLLECTION (COLLAPSED)  -->
-  <!-- ======================================================== -->
-  <div class="border-b border-[#1F2438]">
-    <button
-      type="button"
-      class="book-accordion-btn w-full p-4 bg-[#111422]/60 hover:bg-[#15192B] transition-colors flex items-center justify-between text-left group"
-      data-target="section-shakespeare"
-      aria-expanded="false"
-    >
-      <div class="flex items-center gap-3">
-        <span class="accordion-chevron font-mono text-xs text-cyan-400 transition-transform duration-200">▶</span>
-        <span class="font-mono text-xs sm:text-sm text-cyan-400 font-bold tracking-wider">05 · William Shakespeare Collection</span>
-      </div>
-      <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyan-950/60 border border-cyan-800 text-cyan-300 font-medium">
-        7 Volumes
-      </span>
-    </button>
-
-    <div id="section-shakespeare" class="book-accordion-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F2438]">
       {shakespeareBooks.map((book) => <BookCard book={book} />)}
+      {philosophyBooks.map((book) => <BookCard book={book} />)}
     </div>
   </div>
 
